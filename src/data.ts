@@ -1,11 +1,40 @@
-import { Camera, Siren, Fence, CloudFog, Tractor, Building2, Sun, Warehouse, HardHat, Building, House } from 'lucide-react';
+import { Camera, ShieldCheck, Fence, CloudFog, Tractor, Building2, Sun, Warehouse, HardHat, Building, House } from 'lucide-react';
 
-export const company = { phone: '(16) 99362-3232', whatsapp: 'https://wa.me/5516993623232', instagram: 'https://www.instagram.com/queroseguranca/', email: 'contato@queroseguranca.com', addresses: ['Matriz: Avenida Doutor Paulo Borges de Oliveira, 1615 – Ituverava', 'Filial: R. Camargo Mmdc, 5901 – Vila Santa Terezinha – Franca'] };
+export const company = { phone: '(16) 99362-3232', whatsapp: 'https://wa.me/5516993623232', instagram: 'https://www.instagram.com/queroseguranca/', email: 'contato@queroseguranca.com', addresses: ['Matriz: Avenida Doutor Paulo Borges de Oliveira, 1615 – Ituverava/SP', 'Filial: Rua Camargo MMDC, 5901 – Vila Santa Terezinha – Franca/SP'] };
+const servicePhotos = {
+  camera: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1100&q=80',
+  alarm: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1100&q=80',
+  sensor: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1100&q=80',
+  fog: 'https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?auto=format&fit=crop&w=1100&q=80',
+  farm: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=80',
+  warehouse: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1100&q=80',
+};
+
 export const services = [
-  {title:'Monitoramento 24h com Inteligência Artificial', image:'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=80', icon:Camera, description:'Monitoramento contínuo com inteligência artificial para detectar ocorrências.'},
-  {title:'Sirene de alerta', image:'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=900&q=80', icon:Siren, description:'Sirene que avisa o meliante ao ser detectado por nossas câmeras.'},
-  {title:'Cabo sensor microfônico', image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80', icon:Fence, description:'Cabo sensor microfônico para proteger grandes perímetros.'},
-  {title:'Gerador de neblina', image:'https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?auto=format&fit=crop&w=900&q=80', icon:CloudFog, description:'Gerador de neblina para impedir a visão do meliante.'}
+  {
+    title: 'Inteligência artificial aplicada à prevenção', image: servicePhotos.camera, icon: ShieldCheck,
+    description: 'Monitoramento 24h com inteligência artificial para detectar situações suspeitas.',
+    details: 'As câmeras são integradas à central de monitoramento. A análise de vídeo ajuda a identificar movimentações que merecem atenção e fornece contexto para a equipe avaliar a ocorrência e acionar o protocolo combinado com o cliente.',
+    gallery: [servicePhotos.camera, servicePhotos.sensor],
+  },
+  {
+    title: 'Câmeras inteligentes, alarmes e sensores', image: servicePhotos.alarm, icon: Camera,
+    description: 'Sirene de alerta, câmeras e cabo sensor microfônico para proteger acessos e perímetros.',
+    details: 'O cabo sensor microfônico detecta vibrações no perímetro. Câmeras e alarmes complementam essa cobertura. Quando há uma detecção, o sistema pode enviar um alerta para avaliação e acionar a sirene de acordo com o projeto.',
+    gallery: [servicePhotos.alarm, servicePhotos.camera, servicePhotos.sensor],
+  },
+  {
+    title: 'Gerador de neblina e recursos de proteção', image: servicePhotos.fog, icon: CloudFog,
+    description: 'O gerador libera neblina para reduzir a visibilidade durante uma ocorrência.',
+    details: 'Em ambientes selecionados, o gerador de neblina pode ser integrado ao sistema de segurança. A equipe avalia as características do espaço, instala os equipamentos e configura o acionamento conforme as necessidades do local.',
+    gallery: [servicePhotos.fog, servicePhotos.warehouse],
+  },
+  {
+    title: 'Proteção de propriedades rurais, galpões e armazéns', image: servicePhotos.farm, icon: Fence,
+    description: 'Projetos sob medida para proteger entradas, perímetros e áreas de armazenamento.',
+    details: 'O projeto começa com o levantamento das áreas que precisam de proteção. A equipe considera acessos, estruturas e rotinas de operação para combinar monitoramento, sensores, câmeras e controle de acesso.',
+    gallery: [servicePhotos.farm, servicePhotos.warehouse, servicePhotos.sensor],
+  },
 ];
 export const segments = [
  {title:'Fazendas',image:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',icon:Tractor,description:'Proteção para entradas, sedes, galpões, maquinários, terreiros de café e lavouras.'},

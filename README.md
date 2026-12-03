@@ -13,3 +13,13 @@ O site continua sendo desenvolvido em React e Vite. O arquivo `_app.py` carrega 
 Após alterar o código React, execute `npm install` se necessário e depois `npm run build:streamlit`. Envie ao GitHub tanto as alterações no código quanto o conteúdo atualizado de `static/site`. Sem essa compilação, a versão exibida no Streamlit não será atualizada.
 
 Para testar localmente a versão Streamlit, instale as dependências com `pip install -r requirements.txt` e execute `streamlit run _app.py`. O desenvolvimento React continua disponível com `npm run dev`.
+
+## Avaliações do Google
+
+Para atualizar a nota geral, o total de avaliações e o link direto pelo Google Maps, configure `VITE_GOOGLE_MAPS_KEY` e `VITE_GOOGLE_PLACE_ID` em `.env.local` antes de iniciar o Vite ou gerar a compilação. Use o Place ID da ficha da Quero Segurança e uma chave de navegador com as APIs Maps JavaScript e Places (New) habilitadas. Restrinja a chave às URLs de teste e produção e mantenha `.env.local` fora do repositório.
+
+Sem essa configuração, a seção exibe a nota verificada com a data de consulta e o link para o perfil. Os três depoimentos selecionados aparecem em ambos os casos. Após configurar ou trocar os valores, reinicie o Vite e gere novamente a versão do Streamlit.
+
+## Cotações do Portal do Produtor
+
+No Vite, a página consulta os indicadores físicos de café e soja publicados pela Página Rural. A versão estática do Streamlit exibe o último boletim incorporado, com a data e o link para o indicador atualizado. Clima, câmbio e milho futuro são consultados pelos respectivos provedores também na versão estática.
