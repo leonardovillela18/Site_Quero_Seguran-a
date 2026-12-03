@@ -332,7 +332,17 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
   .hero-copy { padding-block: clamp(24px, 7vw, 40px); }
   .hero h1 { font-size: clamp(31px, 8.4vw, 48px); line-height: 1.06; letter-spacing: -.05em; }
   .hero-actions .button { font-size: 14px; min-height: 44px; max-width: 100%; white-space: normal; text-align: center; }
-  .hero-image { min-height: 0; aspect-ratio: 16 / 9; border-radius: 0; background-size: 100% 100%, contain; background-repeat: no-repeat; }
+  .hero-image {
+    width: min(88%, 600px);
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    margin: 4px auto 28px;
+    border: 0;
+    border-radius: 40% 16px 37% 16px / 35% 16px 36% 16px;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 6px -5px 0 #ffcc00;
+  }
   main section p, .footer-grid p { line-height: 1.55; }
   main .service-card h3 { font-size: 17px; }
   main .service-card p { font-size: 15px; }
