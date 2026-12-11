@@ -135,7 +135,7 @@ export function CompanyNumbers() {
 
       const start = performance.now();
       function count(now: number) {
-        const elapsed = reducedMotion.matches ? 1 : Math.min((now - start) / 900, 1);
+        const elapsed = reducedMotion.matches ? 1 : Math.min((now - start) / 1600, 1);
         setProgress(1 - (1 - elapsed) ** 2);
         if (elapsed < 1) frame = window.requestAnimationFrame(count);
       }
