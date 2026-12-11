@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Tractor, UsersRound, Warehouse } from 'lucide-react';
 import { company, segments } from './data';
 import { SectionWave } from './SectionWave';
@@ -111,14 +111,59 @@ export function ProtectionCarousel() {
   );
 }
 
+const companyNumbers = [
+  { value: 27, label: 'anos de história', icon: CalendarDays },
+  { value: 12, label: 'estados atendidos', icon: MapPin },
+  { value: 1500, suffix: '+', label: 'clientes', icon: UsersRound },
+];
+const numberFormat = new Intl.NumberFormat('pt-BR');
+
 export function CompanyNumbers() {
+  const panel = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState<number | null>(null);
+
+  useEffect(() => {
+    const target = panel.current;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!target || reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .25) return;
+      observer.disconnect();
+      if (reducedMotion.matches) return;
+
+      const start = performance.now();
+      function count(now: number) {
+        const elapsed = reducedMotion.matches ? 1 : Math.min((now - start) / 900, 1);
+        setProgress(1 - (1 - elapsed) ** 2);
+        if (elapsed < 1) frame = window.requestAnimationFrame(count);
+      }
+      setProgress(0);
+      frame = window.requestAnimationFrame(count);
+    }, { threshold: .25 });
+
+    observer.observe(target);
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <section className="container section">
+    <section className="container section" data-visible={progress === null ? undefined : ''}>
       <h2 className="section-title">Nossos números</h2>
-      <div className="number-panel">
-        <div><CalendarDays aria-hidden="true" /><strong>27</strong><span>anos de história</span></div>
-        <div><MapPin aria-hidden="true" /><strong>12</strong><span>estados atendidos</span></div>
-        <div><UsersRound aria-hidden="true" /><strong>1.500+</strong><span>clientes</span></div>
+      <div className="number-panel" ref={panel}>
+        {companyNumbers.map(({ value, suffix = '', label, icon: Icon }) => (
+          <div key={label}>
+            <Icon aria-hidden="true" />
+            <strong>
+              <span aria-hidden="true">{numberFormat.format(Math.floor(value * (progress ?? 1)))}{(progress ?? 1) === 1 ? suffix : ''}</span>
+              <span className="number-static">{numberFormat.format(value)}{suffix}</span>
+            </strong>
+            <span>{label}</span>
+          </div>
+        ))}
       </div>
     </section>
   );

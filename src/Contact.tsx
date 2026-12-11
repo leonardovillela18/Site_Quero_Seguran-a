@@ -1,9 +1,25 @@
 import { useState } from 'react';
 import { ArrowRight, Clock3, Mail, MapPin, Phone } from 'lucide-react';
-import { company } from './data';
+import { budgetPhone, budgetWhatsapp, company } from './data';
+
+const mapQuery = (address: string) => encodeURIComponent(address.replace(/^(Matriz|Filial): /, ''));
 
 function InstagramIcon(){return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>}
 function WhatsAppIcon(){return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0 12 12 0 0 0 1.6 18L0 24l6.1-1.6A12 12 0 0 0 12 24a12 12 0 0 0 8.5-20.5ZM12 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.6.9 1-3.5-.3-.4A10 10 0 1 1 12 22Zm5.5-7.5c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2l-1 1.2c-.1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.8-1.5.1-.2.1-.4 0-.6L9 7.2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3 1.8.8 2.5.9 3.4.8 1-.2 1.8-.8 2-1.5.3-.7.3-1.4.2-1.5Z"/></svg>}
+
+export function FloatingWhatsApp() {
+  return (
+    <a
+      className="floating-whatsapp"
+      href={budgetWhatsapp}
+      aria-label={`Solicitar orçamento pelo WhatsApp ${budgetPhone}`}
+      target="_blank"
+      rel="noreferrer"
+    >
+      <WhatsAppIcon />
+    </a>
+  );
+}
 
 export function Contact(){
  const [copied,setCopied]=useState(false);
@@ -12,16 +28,16 @@ export function Contact(){
   <div className="contact-content">
    <div className="contact-info">
     <div className="contact-panel-heading"><h3>Canais de relacionamento</h3><p>Escolha o canal de sua preferência.</p></div>
-    <a className="contact-card" href={company.whatsapp} target="_blank" rel="noreferrer"><span className="contact-icon"><WhatsAppIcon/></span><span><small>WHATSAPP</small><strong>{company.phone}</strong><em>Converse com nossa equipe</em></span><ArrowRight/></a>
+    <a className="contact-card" href={budgetWhatsapp} target="_blank" rel="noreferrer"><span className="contact-icon"><WhatsAppIcon/></span><span><small>ORÇAMENTOS NO WHATSAPP</small><strong>{budgetPhone}</strong><em>Converse com nossa equipe</em></span><ArrowRight/></a>
     <a className="contact-card" href={company.instagram} target="_blank" rel="noreferrer"><span className="contact-icon"><InstagramIcon/></span><span><small>INSTAGRAM</small><strong>@queroseguranca</strong><em>Acompanhe nossas novidades</em></span><ArrowRight/></a>
     <button className="contact-card" type="button" onClick={()=>navigator.clipboard.writeText(company.email).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),3000)}).catch(()=>window.prompt('Copie o e-mail:',company.email))}><span className="contact-icon"><Mail/></span><span><small>E-MAIL</small><strong>{company.email}</strong><em>{copied?'E-mail copiado!':'Clique para copiar o e-mail'}</em></span><ArrowRight/></button>
     <a className="contact-card" href={'tel:+55' + company.phone.replace(/\D/g, '')}><span className="contact-icon"><Phone/></span><span><small>TELEFONE</small><strong>{company.phone}</strong></span><ArrowRight/></a>
     <div className="contact-card contact-hours"><span className="contact-icon"><Clock3/></span><span><small>HORÁRIO DE ATENDIMENTO</small><strong>Das 8h às 18h</strong><em>Monitoramento 24h</em></span></div>
    </div>
    <div className="contact-location">
-    <div className="map-frame"><iframe title="Mapa da matriz Quero Segurança em Ituverava" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Avenida%20Doutor%20Paulo%20Borges%20de%20Oliveira%201615%20Ituverava&t=&z=15&ie=UTF8&iwloc=&output=embed"/></div>
-    <div className="contact-addresses"><h3><MapPin/> Matriz e filial</h3>{company.addresses.map(address=><a key={address} href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address.replace(/^(Matriz|Filial): /,''))} target="_blank" rel="noreferrer">{address}<span>Ver no Google Maps ↗</span></a>)}</div>
-    <div className="contact-action"><div><strong>Precisa de uma solução sob medida?</strong><p>Conte para nós o que você deseja proteger.</p></div><a className="button contact-diagnostic" href="#contato" data-diagnostic>Entre em contato conosco <ArrowRight size={17}/></a></div>
+    <div className="map-frame"><iframe title="Mapa da matriz Quero Segurança em Ituverava" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://maps.google.com/maps?q=${mapQuery(company.addresses[0])}&z=15&output=embed`}/></div>
+    <div className="contact-addresses"><h3><MapPin/> Matriz e filial</h3>{company.addresses.map(address=><a key={address} href={'https://www.google.com/maps/search/?api=1&query='+mapQuery(address)} target="_blank" rel="noreferrer">{address}<span>Ver no Google Maps ↗</span></a>)}</div>
+    <div className="contact-action"><div><strong>Precisa de uma solução sob medida?</strong><p>Conte para nós o que você deseja proteger.</p></div><a className="button contact-diagnostic" href={budgetWhatsapp} data-diagnostic>Solicitar orçamento <ArrowRight size={17}/></a></div>
    </div>
   </div>
  </div></section>

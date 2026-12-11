@@ -1,6 +1,8 @@
 import { Camera, ShieldCheck, Fence, CloudFog, Tractor, Building2, Sun, Warehouse, HardHat, Building, House } from 'lucide-react';
 
-export const company = { phone: '(16) 99362-3232', whatsapp: 'https://wa.me/5516993623232', instagram: 'https://www.instagram.com/queroseguranca/', email: 'contato@queroseguranca.com', addresses: ['Matriz: Avenida Doutor Paulo Borges de Oliveira, 1615 – Ituverava/SP', 'Filial: Rua Camargo MMDC, 5901 – Vila Santa Terezinha – Franca/SP'] };
+export const company = { phone: '(16) 99362-3232', whatsapp: 'https://wa.me/5516993623232', instagram: 'https://www.instagram.com/queroseguranca/', email: 'contato@queroseguranca.com', addresses: ['Matriz: Avenida Doutor Paulo Borges de Oliveira, 1605 – Ituverava/SP', 'Filial: Rua Camargo MMDC, 5901 – Vila Santa Terezinha – Franca/SP'] };
+export const budgetPhone = '(16) 99117-5858';
+export const budgetWhatsapp = `https://wa.me/55${budgetPhone.replace(/\D/g, '')}`;
 const servicePhoto = (id: string, local: string) => ({
   src: `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1100&q=80`,
   fallback: `${import.meta.env.BASE_URL}images/${local}.jpg`,

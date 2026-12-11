@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { company, services } from './data';
+import { budgetWhatsapp, company, services } from './data';
 import { Photo } from './Photo';
 export { GoogleReviews as SocialAndReviews } from './GoogleReviews';
 
@@ -68,8 +68,8 @@ export function SiteInteractions() {
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
-    const message = `Olá! Meu nome é ${values.get('nome')} e represento ${values.get('empresa')}. Gostaria de solicitar um diagnóstico gratuito para conhecer a solução de ${values.get('solucao')}. Podem me orientar sobre os próximos passos?`;
-    window.open(`${company.whatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    const message = `Olá! Meu nome é ${values.get('nome')} e represento ${values.get('empresa')}. Gostaria de solicitar um orçamento para ${values.get('solucao')}.`;
+    window.open(`${budgetWhatsapp}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     setModal(null);
   }
 
@@ -98,12 +98,12 @@ export function SiteInteractions() {
                 <p className="gallery-caption" aria-live="polite">Imagem ilustrativa {photo + 1} de {service.gallery.length}</p>
                 <h3>Como funciona</h3>
                 <p>{service.details}</p>
-                <a className="button" href={company.whatsapp} target="_blank" rel="noreferrer">Conversar no WhatsApp</a>
+                <a className="button" href={`${budgetWhatsapp}?text=${encodeURIComponent(`Olá! Gostaria de solicitar um orçamento para esta solução: ${service.title}.`)}`} target="_blank" rel="noreferrer">Solicitar orçamento</a>
               </>
             ) : (
               <>
                 <span className="modal-eyebrow">VAMOS CONVERSAR</span>
-                <h2 id="modal-title">Solicite seu diagnóstico</h2>
+                <h2 id="modal-title">Solicite seu orçamento</h2>
                 <p>Conte um pouco sobre você. Vamos preparar uma mensagem para nossa equipe no WhatsApp.</p>
                 <form onSubmit={submit}>
                   <label>Nome completo<input name="nome" autoComplete="name" required /></label>
@@ -113,7 +113,7 @@ export function SiteInteractions() {
                     {services.map(item => <option key={item.title}>{item.title}</option>)}
                     <option>Outra / Não sei ainda</option>
                   </select></label>
-                  <button className="button" type="submit">Solicitar diagnóstico</button>
+                  <button className="button" type="submit">Solicitar orçamento</button>
                 </form>
               </>
             )}
