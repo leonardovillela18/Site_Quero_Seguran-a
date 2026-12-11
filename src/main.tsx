@@ -84,7 +84,7 @@ function Header() {
 function useScrollReveal() {
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const items = document.querySelectorAll<HTMLElement>('main [data-reveal], .story-layout, .story-statement, .project-stage, .service-card, .timeline-detail, .client-logos, .agro-guide, .facility-grid figure');
+    const items = document.querySelectorAll<HTMLElement>('main [data-reveal], .project-stage, .service-card, .timeline-detail, .client-logos, .agro-guide, .facility-grid figure');
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -106,19 +106,7 @@ function App() {
       <ProducerPortal/>
       <PartnerProgram/>
       <Project/>
-      <section className="container section story-section" id="sobre">
-        <div className="story-layout">
-          <div className="story-copy">
-            <img className="story-logo" src={siteImage('logo.png')} alt="Quero Segurança" loading="lazy"/>
-            <SectionTitle>Nossa história</SectionTitle>
-            <h3>27 anos protegendo histórias e construindo confiança.</h3>
-            <p>Desde 2000, a Quero Segurança constrói uma trajetória marcada pelo empreendedorismo, dedicação e compromisso com seus clientes. Ao longo desses anos, evoluímos, ampliamos nossa estrutura e levamos soluções inteligentes de segurança para diferentes regiões do Brasil.</p>
-            <p>Hoje, vivemos uma nova fase, unindo a experiência de quem construiu essa história à visão de uma nova geração, representada por Barão e seu filho Guilherme. Seguimos com o mesmo propósito de proteger pessoas, patrimônios e negócios, buscando antecipar riscos e oferecer soluções em segurança.</p>
-          </div>
-          <img className="story-photo" src={siteImage('nossa-historia.jpg')} alt="Barão e Guilherme em uma fazenda de café" loading="lazy"/>
-        </div>
-        <p className="story-statement"><strong>27 anos de história.</strong> Uma nova geração, o mesmo compromisso com a segurança.</p>
-      </section>
+      <Timeline/>
       <ProtectionCarousel/>
       <section className="container section" id="solucoes">
         <SectionTitle>Nossas soluções</SectionTitle>
@@ -135,7 +123,6 @@ function App() {
         </div>
       </section>
       <CompanyNumbers/>
-      <Timeline/>
       <SocialAndReviews/>
       <section className="container client-section" id="clientes">
         <SectionTitle>Empresas que confiam na Quero Segurança</SectionTitle>

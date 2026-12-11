@@ -37,7 +37,17 @@ const chain = [
 ];
 
 const milestones = [
-  { year: '2000', title: 'A fundação', image: facilityPhoto('nossa-historia'), caption: 'Quero Segurança', events: ['Inauguração da Quero Segurança.'] },
+  {
+    year: '2000',
+    title: 'A fundação',
+    image: facilityPhoto('nossa-historia'),
+    caption: 'Barão e Guilherme em uma fazenda de café',
+    events: ['Inauguração da Quero Segurança.'],
+    history: [
+      'Desde 2000, a Quero Segurança constrói uma trajetória marcada pelo empreendedorismo, dedicação e compromisso com seus clientes. Ao longo desses anos, evoluímos, ampliamos nossa estrutura e levamos soluções inteligentes de segurança para diferentes regiões do Brasil.',
+      'Hoje, vivemos uma nova fase, unindo a experiência de quem construiu essa história à visão de uma nova geração, representada por Barão e seu filho Guilherme. Seguimos com o mesmo propósito de proteger pessoas, patrimônios e negócios, buscando antecipar riscos e oferecer soluções em segurança.',
+    ],
+  },
   { year: '2008', title: 'Expansão para Guaíra', image: facilityPhoto('showroom'), caption: 'Imagem ilustrativa de uma unidade comercial', events: ['Abertura da filial em Guaíra.'] },
   { year: '2017', title: 'Uma nova sede', image: photo('1486406146926-c627a92ad1ab'), fallback: facilityPhoto('showroom'), caption: 'Imagem ilustrativa de sede empresarial', events: ['Mudança da empresa para Ituverava, com foco no crescimento regional.'] },
   { year: '2020', title: 'Proteção inteligente', image: photo('1557597774-9d273605dfa9'), fallback: facilityPhoto('parceiro-indicador-detalhe'), caption: 'Imagem ilustrativa de segurança eletrônica', events: ['Início dos serviços com proteção inteligente.'] },
@@ -175,10 +185,10 @@ export function Timeline() {
   const entry = milestones[preview ?? selected];
 
   return (
-    <section className="container section" id="linha-do-tempo">
-      <h2 className="section-title">Nossa história — Linha do tempo</h2>
+    <section className="container section story-section" id="sobre" aria-labelledby="sobre-titulo">
+      <h2 className="section-title" id="sobre-titulo">Nossa história</h2>
       <p className="section-description">Explore os marcos da Quero Segurança de 2000 a 2027.</p>
-      <div className="timeline-track" onMouseLeave={() => setPreview(null)}>
+      <div className="timeline-track" id="linha-do-tempo" role="group" aria-label="Linha do tempo da Quero Segurança" onMouseLeave={() => setPreview(null)}>
         {milestones.map(({ year, title }, index) => (
           <button key={year} type="button" aria-pressed={index === selected} aria-controls="timeline-detail"
             className={entry.year === year ? 'active' : ''} onMouseEnter={() => setPreview(index)} onClick={() => setSelected(index)}>
@@ -192,8 +202,18 @@ export function Timeline() {
             <time dateTime={entry.year}>{entry.year}</time>
             <h3>{entry.title}</h3>
             <ul>{entry.events.map(event => <li key={event}>{event}</li>)}</ul>
+            {entry.history && (
+              <div className="timeline-history">
+                <h4>27 anos protegendo histórias e construindo confiança.</h4>
+                {entry.history.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                <p><strong>27 anos de história.</strong> Uma nova geração, o mesmo compromisso com a segurança.</p>
+              </div>
+            )}
           </div>
-          <figure><Photo src={entry.image} fallback={entry.fallback} alt="" loading="lazy" /><figcaption>{entry.caption}</figcaption></figure>
+          <figure>
+            <Photo className={entry.history ? 'timeline-foundation-photo' : undefined} src={entry.image} fallback={entry.fallback} alt="" loading="lazy" />
+            <figcaption>{entry.caption}</figcaption>
+          </figure>
         </div>
       </div>
     </section>
