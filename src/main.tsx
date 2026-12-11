@@ -8,7 +8,6 @@ import { Contact } from './Contact';
 import { ClientLogos } from './ClientLogos';
 import { CompanyNumbers, EventsAndNews, Facilities, Project, ProtectionCarousel, Timeline } from './Proposal';
 import { MarketOverview, ProducerPortal } from './ProducerPortal';
-import anniversaryImage from '../img/27-anos.jpg';
 
 const nav = [['Início','#inicio'],['Nossa história','#sobre'],['Portal Rural','#portal'],['Soluções','#solucoes'],['Clientes','#clientes'],['Contato','#contato']];
 const siteImage = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
@@ -20,17 +19,13 @@ function App() {
   return <>
     <Header/>
     <main>
-      <section className="hero market-hero" id="inicio">
-        <MarketOverview/>
-        <div className="market-hero-aside">
-          <div className="anniversary-image">
-            <img src={anniversaryImage} alt="27 anos" fetchPriority="high" width="1536" height="1024"/>
-          </div>
-          <div className="hero-actions">
+      <section className="market-hero" id="inicio">
+        <MarketOverview>
+          <div className="market-actions">
             <Button to="#solucoes">Conheça nossas soluções <ArrowRight size={17}/></Button>
             <Button outline>Fale com um especialista</Button>
           </div>
-        </div>
+        </MarketOverview>
       </section>
       <Project/>
       <section className="container section story-section" id="sobre">

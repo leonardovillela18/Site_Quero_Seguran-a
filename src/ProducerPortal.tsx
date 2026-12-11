@@ -1,6 +1,8 @@
 import { memo, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { CloudSun, Droplets, MapPin, Wind } from 'lucide-react';
 import cityData from './sp-municipios.json';
+import anniversaryImage from '../img/27-anos-dourado.png';
 
 const cities = cityData as [code: string, name: string, latitude: number, longitude: number, path: string][];
 const cityById = new Map(cities.map(city => [city[0], city]));
@@ -137,7 +139,7 @@ const physicalReference: PhysicalQuote[] = [
 ];
 const cornWidget = 'https://www.tradingview-widget.com/embed-widget/tickers/?locale=br#' + encodeURIComponent(JSON.stringify({
   symbols: [{ proName: 'BMFBOVESPA:CCM1!', title: 'Milho futuro (B3)' }],
-  colorTheme: 'dark', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 90,
+  colorTheme: 'light', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 90,
 }));
 
 function FarmQuotes() {
@@ -197,7 +199,7 @@ const forexWidgets = currencies.map(({ code, name }) => ({
   name,
   source: `https://www.tradingview-widget.com/embed-widget/tickers/?locale=br#${encodeURIComponent(JSON.stringify({
     symbols: [{ proName: `FX_IDC:${code}BRL`, title: code === 'USD' ? 'Dólar / real' : 'Euro / real' }],
-    colorTheme: 'dark', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 90,
+    colorTheme: 'light', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 90,
   }))}`,
 }));
 
@@ -257,10 +259,13 @@ function CurrencyQuotes() {
   );
 }
 
-export function MarketOverview() {
+export function MarketOverview({ children }: { children: ReactNode }) {
   return (
     <section className="hero-portal" id="cotacoes">
-      <h1>Cotações do <span>mercado</span></h1>
+      <header className="market-masthead">
+        <h1>Cotações do <span>mercado</span></h1>
+        <img src={anniversaryImage} alt="27 anos" fetchPriority="high" width="2172" height="724" />
+      </header>
       <section className="market-group" aria-labelledby="agro-market-title">
         <h2 id="agro-market-title">Cotações do agro</h2>
         <div className="market-grid farm-quote-grid"><FarmQuotes /></div>
@@ -296,10 +301,13 @@ export function MarketOverview() {
         </div>
         <div className="market-grid ptax-grid"><CurrencyQuotes /></div>
       </section>
-      <div className="market-sources" aria-label="Fontes das cotações agrícolas">
-        <a href="https://www.paginarural.com.br/indicadores" target="_blank" rel="noreferrer">Café e soja · CEPEA / Página Rural</a>
-        <a href="https://www.noticiasagricolas.com.br/cotacoes/milho/indicador-cepea-esalq-milho" target="_blank" rel="noreferrer">Milho disponível · CEPEA / Notícias Agrícolas</a>
-      </div>
+      <footer className="market-footer">
+        <div className="market-sources" aria-label="Fontes das cotações agrícolas">
+          <a href="https://www.paginarural.com.br/indicadores" target="_blank" rel="noreferrer">Café e soja · CEPEA / Página Rural</a>
+          <a href="https://www.noticiasagricolas.com.br/cotacoes/milho/indicador-cepea-esalq-milho" target="_blank" rel="noreferrer">Milho disponível · CEPEA / Notícias Agrícolas</a>
+        </div>
+        {children}
+      </footer>
     </section>
   );
 }
