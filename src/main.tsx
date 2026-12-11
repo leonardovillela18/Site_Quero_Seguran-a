@@ -7,9 +7,10 @@ import { SocialAndReviews, SiteInteractions } from './Extras';
 import { Contact } from './Contact';
 import { ClientLogos } from './ClientLogos';
 import { CompanyNumbers, EventsAndNews, Facilities, Project, ProtectionCarousel, Timeline } from './Proposal';
-import { ProducerPortal } from './ProducerPortal';
+import { MarketOverview, ProducerPortal } from './ProducerPortal';
+import anniversaryImage from '../img/27-anos.jpg';
 
-const nav = [['Início','#inicio'],['Portal Rural','#portal'],['Nossa história','#sobre'],['Soluções','#solucoes'],['Clientes','#clientes'],['Contato','#contato']];
+const nav = [['Início','#inicio'],['Nossa história','#sobre'],['Portal Rural','#portal'],['Soluções','#solucoes'],['Clientes','#clientes'],['Contato','#contato']];
 const siteImage = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
 function Logo(){return <a className="logo" href="#inicio" aria-label="Quero Segurança, início"><img src={siteImage('logo.png')} alt="Barão Quero Segurança"/></a>}
 function Button({children,to='#contato',outline=false}:{children:React.ReactNode,to?:string,outline?:boolean}){return <a className={'button '+(outline?'outline':'')} href={to}>{children}</a>}
@@ -22,7 +23,7 @@ function App() {
       <section className="hero" id="inicio">
         <div className="hero-copy">
           <div>
-            <ProducerPortal/>
+            <MarketOverview/>
             <div className="hero-actions">
               <Button to="#solucoes">Conheça nossas soluções <ArrowRight size={17}/></Button>
               <Button outline>Fale com um especialista</Button>
@@ -30,7 +31,7 @@ function App() {
           </div>
         </div>
         <div className="hero-image anniversary-image">
-          <img src={siteImage('28-anos.jpg')} alt="28 anos" fetchPriority="high" width="1536" height="1024"/>
+          <img src={anniversaryImage} alt="27 anos" fetchPriority="high" width="1536" height="1024"/>
         </div>
       </section>
       <Project/>
@@ -47,6 +48,7 @@ function App() {
         </div>
         <p className="story-statement"><strong>27 anos de história.</strong> Uma nova geração, o mesmo compromisso com a segurança.</p>
       </section>
+      <ProducerPortal/>
       <ProtectionCarousel/>
       <section className="container section" id="solucoes">
         <SectionTitle>Nossas soluções</SectionTitle>

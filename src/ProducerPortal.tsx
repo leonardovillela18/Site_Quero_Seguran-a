@@ -81,22 +81,19 @@ function WeatherPanel() {
   return (
     <div className="weather-panel">
       <div className="weather-map">
-        <h2><MapPin size={17} /> Tempo em São Paulo</h2>
+        <h3><MapPin size={21} /> Tempo em São Paulo</h3>
         <label htmlFor="forecast-city">Escolha um município</label>
         <select value={code} id="forecast-city" onChange={event => changeCity(event.target.value)}>
           {cities.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
-        <details className="portal-details">
-          <summary>Mapa dos municípios</summary>
-          <svg viewBox="0 0 680 430" role="img" aria-label="Mapa dos municípios paulistas. Use a lista de municípios para navegação por teclado."
-            onClick={event => {
-              const cityId = (event.target as Element).closest('[data-city]')?.getAttribute('data-city');
-              if (cityId) changeCity(cityId);
-            }}>
-            <CityShapes selected={code} />
-          </svg>
-          <a className="source-link" href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noreferrer">Mapa dos municípios · IBGE</a>
-        </details>
+        <svg viewBox="0 0 680 430" role="img" aria-label="Mapa dos municípios paulistas. Use a lista de municípios para navegação por teclado."
+          onClick={event => {
+            const cityId = (event.target as Element).closest('[data-city]')?.getAttribute('data-city');
+            if (cityId) changeCity(cityId);
+          }}>
+          <CityShapes selected={code} />
+        </svg>
+        <a className="source-link" href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noreferrer">Mapa dos municípios · IBGE</a>
       </div>
       <div className="weather-results" aria-live="polite" aria-atomic="true">
         <h3>{cityName}, SP</h3>
@@ -108,8 +105,7 @@ function WeatherPanel() {
               <span>{weatherLabel(weather.current.weather_code)}</span>
             </div>
             <p className="weather-wind"><Wind size={17} /> Vento de {Math.round(weather.current.wind_speed_10m)} km/h · {weather.current.time.slice(11)} (horário local)</p>
-            <details className="portal-details">
-            <summary>Próximos três dias</summary>
+            <h4>Próximos três dias</h4>
             <div className="forecast-days">
               {weather.daily.time.slice(1, 4).map((date, index) => {
                 const day = index + 1;
@@ -124,7 +120,6 @@ function WeatherPanel() {
                 );
               })}
             </div>
-            </details>
           </>
         ) : <p>{failed ? 'Previsão temporariamente indisponível.' : 'Consultando a previsão…'}</p>}
         {weather && failed && <p>Exibindo a última previsão recebida.</p>}
@@ -139,7 +134,9 @@ const marketPhoto = (name: string) => `${import.meta.env.BASE_URL}images/${name}
 const physicalReference: PhysicalQuote[] = [
   { name: 'Café arábica (SP)', price: '1.626,26', date: '02/12/2026' },
   { name: 'Soja (PR)', price: '159,37', date: '02/12/2026' },
+  { name: 'Milho (Campinas/SP)', price: '66,41', date: '09/12/2026' },
 ];
+const physicalPhotos = ['cafe-cotacao', 'soja-cotacao', 'milho-cotacao'];
 const cornWidget = 'https://www.tradingview-widget.com/embed-widget/tickers/?locale=br#' + encodeURIComponent(JSON.stringify({
   symbols: [{ proName: 'BMFBOVESPA:CCM1!', title: 'Milho futuro (B3)' }],
   colorTheme: 'dark', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 72,
@@ -162,14 +159,18 @@ function FarmQuotes() {
         const rows = Array.from(document.querySelectorAll('table tbody tr'));
         const date = document.querySelector('table tfoot')?.textContent?.match(/\d{2}\/\d{2}\/\d{4}/)?.[0];
         if (!date || controller.signal.aborted) return;
-        const labels = new Map([['Café', 'Café arábica (SP)'], ['Soja', 'Soja (PR)']]);
+        const labels = new Map([['Café', 'Café arábica (SP)'], ['Soja', 'Soja (PR)'], ['Milho', 'Milho (Campinas/SP)']]);
         const current = new Map<string, PhysicalQuote>();
         for (const row of rows) {
           const name = labels.get(row.children[0]?.textContent?.trim() ?? '');
           const price = row.children[2]?.textContent?.trim();
           if (name && price && /^\d+(?:\.\d{3})*,\d{2}$/.test(price)) current.set(name, { name, price, date });
         }
-        setPhysical(previous => previous.map(quote => current.get(quote.name) ?? quote));
+        const orderedDate = (value: string) => value.split('/').reverse().join('');
+        setPhysical(previous => previous.map(quote => {
+          const next = current.get(quote.name);
+          return next && orderedDate(next.date) >= orderedDate(quote.date) ? next : quote;
+        }));
       } catch {
         // Keep the published reference with its original date.
       }
@@ -184,18 +185,12 @@ function FarmQuotes() {
     <>
       {physical.map(({ name, price, date }, index) => (
         <article className="quote-tile" key={name}>
-          <img src={marketPhoto(index === 0 ? 'cafe-cotacao' : 'soja-cotacao')} alt="" loading="lazy" />
+          <img src={marketPhoto(physicalPhotos[index])} alt="" loading="lazy" />
           <div className="quote-content">
             <h4>{name}</h4><strong>R$ {price}</strong><small>Saca de 60 kg · {date}</small>
           </div>
         </article>
       ))}
-      <article className="quote-tile">
-        <img src={marketPhoto('milho-cotacao')} alt="" loading="lazy" />
-        <div className="quote-content quote-content-corn">
-          <iframe className="corn-quote" src={cornWidget} title="Cotação do milho futuro na B3" loading="lazy" />
-        </div>
-      </article>
     </>
   );
 }
@@ -268,11 +263,10 @@ function CurrencyQuotes() {
   );
 }
 
-export function ProducerPortal() {
+export function MarketOverview() {
   return (
-    <section className="hero-portal" id="portal">
-      <h1>Previsão e <span>cotações</span></h1>
-      <WeatherPanel />
+    <section className="hero-portal" id="cotacoes">
+      <h1>Cotações do <span>mercado</span></h1>
       <section className="hero-forex" aria-labelledby="forex-title">
         <div className="forex-heading">
           <h2 id="forex-title">Câmbio em tempo real</h2>
@@ -284,21 +278,37 @@ export function ProducerPortal() {
           ))}
         </div>
       </section>
-      <details className="portal-details hero-indicators">
-        <summary>Ver cotações do agro e boletins PTAX</summary>
-        <div className="market-panel">
-        <h3>Últimos boletins e milho futuro</h3>
-        <div className="quote-grid"><FarmQuotes /><CurrencyQuotes /></div>
+      <section className="market-panel" aria-labelledby="agro-market-title">
+        <h2 id="agro-market-title">Cotações do agro</h2>
+        <div className="quote-grid farm-quote-grid"><FarmQuotes /></div>
         <details className="quote-sources">
           <summary>Fontes das cotações</summary>
           <div>
             <a className="source-link" href="https://www.paginarural.com.br/indicadores" target="_blank" rel="noreferrer">Café e soja · CEPEA / Página Rural</a>
+            <a className="source-link" href="https://www.noticiasagricolas.com.br/cotacoes/milho/indicador-cepea-esalq-milho" target="_blank" rel="noreferrer">Milho disponível · CEPEA / Notícias Agrícolas</a>
             <a className="source-link" href="https://br.tradingview.com/symbols/BMFBOVESPA-CCM1!/" target="_blank" rel="noreferrer">Milho futuro · B3 / TradingView · 15 min de atraso</a>
             <a className="source-link" href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">PTAX · Banco Central</a>
           </div>
         </details>
-        </div>
+        <details className="quote-sources">
+          <summary>Milho futuro na B3</summary>
+          <iframe className="corn-quote" src={cornWidget} title="Cotação do milho futuro na B3" loading="lazy" />
+        </details>
+      </section>
+      <details className="quote-sources">
+        <summary>Boletins de câmbio PTAX</summary>
+        <div className="quote-grid"><CurrencyQuotes /></div>
       </details>
+    </section>
+  );
+}
+
+export function ProducerPortal() {
+  return (
+    <section className="container section" id="portal">
+      <h2 className="section-title">Portal do Produtor Rural</h2>
+      <p className="section-description">Consulte a temperatura e a previsão do tempo no seu município.</p>
+      <WeatherPanel />
     </section>
   );
 }
