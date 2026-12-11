@@ -20,18 +20,16 @@ function App() {
   return <>
     <Header/>
     <main>
-      <section className="hero" id="inicio">
-        <div className="hero-copy">
-          <div>
-            <MarketOverview/>
-            <div className="hero-actions">
-              <Button to="#solucoes">Conheça nossas soluções <ArrowRight size={17}/></Button>
-              <Button outline>Fale com um especialista</Button>
-            </div>
+      <section className="hero market-hero" id="inicio">
+        <MarketOverview/>
+        <div className="market-hero-aside">
+          <div className="anniversary-image">
+            <img src={anniversaryImage} alt="27 anos" fetchPriority="high" width="1536" height="1024"/>
           </div>
-        </div>
-        <div className="hero-image anniversary-image">
-          <img src={anniversaryImage} alt="27 anos" fetchPriority="high" width="1536" height="1024"/>
+          <div className="hero-actions">
+            <Button to="#solucoes">Conheça nossas soluções <ArrowRight size={17}/></Button>
+            <Button outline>Fale com um especialista</Button>
+          </div>
         </div>
       </section>
       <Project/>

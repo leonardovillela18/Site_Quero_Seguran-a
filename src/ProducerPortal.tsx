@@ -130,16 +130,14 @@ function WeatherPanel() {
 }
 
 type PhysicalQuote = { name: string; price: string; date: string };
-const marketPhoto = (name: string) => `${import.meta.env.BASE_URL}images/${name}.jpg`;
 const physicalReference: PhysicalQuote[] = [
   { name: 'Café arábica (SP)', price: '1.626,26', date: '02/12/2026' },
   { name: 'Soja (PR)', price: '159,37', date: '02/12/2026' },
   { name: 'Milho (Campinas/SP)', price: '66,41', date: '09/12/2026' },
 ];
-const physicalPhotos = ['cafe-cotacao', 'soja-cotacao', 'milho-cotacao'];
 const cornWidget = 'https://www.tradingview-widget.com/embed-widget/tickers/?locale=br#' + encodeURIComponent(JSON.stringify({
   symbols: [{ proName: 'BMFBOVESPA:CCM1!', title: 'Milho futuro (B3)' }],
-  colorTheme: 'dark', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 72,
+  colorTheme: 'dark', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 90,
 }));
 
 function FarmQuotes() {
@@ -183,12 +181,11 @@ function FarmQuotes() {
 
   return (
     <>
-      {physical.map(({ name, price, date }, index) => (
-        <article className="quote-tile" key={name}>
-          <img src={marketPhoto(physicalPhotos[index])} alt="" loading="lazy" />
-          <div className="quote-content">
-            <h4>{name}</h4><strong>R$ {price}</strong><small>Saca de 60 kg · {date}</small>
-          </div>
+      {physical.map(({ name, price, date }) => (
+        <article className="market-quote" key={name}>
+          <h3>{name}</h3>
+          <strong>R$ {price}</strong>
+          <small>Saca de 60 kg · {date}</small>
         </article>
       ))}
     </>
@@ -199,8 +196,8 @@ const currencies = [{ code: 'USD', name: 'Dólar dos EUA' }, { code: 'EUR', name
 const forexWidgets = currencies.map(({ code, name }) => ({
   name,
   source: `https://www.tradingview-widget.com/embed-widget/tickers/?locale=br#${encodeURIComponent(JSON.stringify({
-    symbols: [{ proName: `FX_IDC:${code}BRL`, title: `${name} / real` }],
-    colorTheme: 'light', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 72,
+    symbols: [{ proName: `FX_IDC:${code}BRL`, title: code === 'USD' ? 'Dólar / real' : 'Euro / real' }],
+    colorTheme: 'dark', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 90,
   }))}`,
 }));
 
@@ -249,13 +246,10 @@ function CurrencyQuotes() {
       {currencies.map(({ code, name }) => {
         const quote = quotes[code];
         return (
-          <article className="quote-tile quote-tile-currency" key={code}>
-            <img src={marketPhoto(code === 'USD' ? 'dolar-cotacao' : 'euro-cotacao')} alt="" loading="lazy" />
-            <div className="quote-content">
-              <h4>{name} ({code})</h4>
-              <strong>{quote ? currencyFormat.format(quote.cotacaoVenda) : quote === null ? 'Indisponível' : 'Consultando…'}</strong>
-              {quote && <small>Venda · {shortDate.format(new Date(`${quote.dataHoraCotacao.slice(0, 10)}T12:00:00-03:00`))} às {quote.dataHoraCotacao.slice(11, 16)}</small>}
-            </div>
+          <article className="market-quote market-quote-ptax" key={code}>
+            <h3>{name} ({code})</h3>
+            <strong>{quote ? currencyFormat.format(quote.cotacaoVenda) : quote === null ? 'Indisponível' : 'Consultando…'}</strong>
+            {quote && <small>Venda · {shortDate.format(new Date(`${quote.dataHoraCotacao.slice(0, 10)}T12:00:00-03:00`))} às {quote.dataHoraCotacao.slice(11, 16)}</small>}
           </article>
         );
       })}
@@ -267,38 +261,45 @@ export function MarketOverview() {
   return (
     <section className="hero-portal" id="cotacoes">
       <h1>Cotações do <span>mercado</span></h1>
-      <section className="hero-forex" aria-labelledby="forex-title">
-        <div className="forex-heading">
-          <h2 id="forex-title">Câmbio em tempo real</h2>
-          <a href="https://br.tradingview.com/markets/currencies/" target="_blank" rel="noreferrer">TradingView</a>
-        </div>
-        <div className="forex-grid">
-          {forexWidgets.map(({ name, source }) => (
-            <iframe key={name} src={source} title={`Cotação do ${name} frente ao real, TradingView`} />
-          ))}
-        </div>
-      </section>
-      <section className="market-panel" aria-labelledby="agro-market-title">
+      <section className="market-group" aria-labelledby="agro-market-title">
         <h2 id="agro-market-title">Cotações do agro</h2>
-        <div className="quote-grid farm-quote-grid"><FarmQuotes /></div>
-        <details className="quote-sources">
-          <summary>Fontes das cotações</summary>
-          <div>
-            <a className="source-link" href="https://www.paginarural.com.br/indicadores" target="_blank" rel="noreferrer">Café e soja · CEPEA / Página Rural</a>
-            <a className="source-link" href="https://www.noticiasagricolas.com.br/cotacoes/milho/indicador-cepea-esalq-milho" target="_blank" rel="noreferrer">Milho disponível · CEPEA / Notícias Agrícolas</a>
-            <a className="source-link" href="https://br.tradingview.com/symbols/BMFBOVESPA-CCM1!/" target="_blank" rel="noreferrer">Milho futuro · B3 / TradingView · 15 min de atraso</a>
-            <a className="source-link" href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">PTAX · Banco Central</a>
-          </div>
-        </details>
-        <details className="quote-sources">
-          <summary>Milho futuro na B3</summary>
-          <iframe className="corn-quote" src={cornWidget} title="Cotação do milho futuro na B3" loading="lazy" />
-        </details>
+        <div className="market-grid farm-quote-grid"><FarmQuotes /></div>
       </section>
-      <details className="quote-sources">
-        <summary>Boletins de câmbio PTAX</summary>
-        <div className="quote-grid"><CurrencyQuotes /></div>
-      </details>
+      <div className="market-live">
+        <section className="market-group" aria-labelledby="forex-title">
+          <div className="market-heading">
+            <h2 id="forex-title">Câmbio em tempo real</h2>
+            <a href="https://br.tradingview.com/markets/currencies/" target="_blank" rel="noreferrer">TradingView</a>
+          </div>
+          <div className="market-grid forex-grid">
+            {forexWidgets.map(({ name, source }) => (
+              <div className="market-widget" key={name}>
+                <iframe src={source} title={`Cotação do ${name} frente ao real, TradingView`} />
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="market-group" aria-labelledby="corn-title">
+          <div className="market-heading">
+            <h2 id="corn-title">Milho futuro na B3</h2>
+            <a href="https://br.tradingview.com/symbols/BMFBOVESPA-CCM1!/" target="_blank" rel="noreferrer" title="Dados da B3 com 15 minutos de atraso">Atraso de 15 min</a>
+          </div>
+          <div className="market-widget">
+            <iframe src={cornWidget} title="Cotação do milho futuro na B3" />
+          </div>
+        </section>
+      </div>
+      <section className="market-group" aria-labelledby="ptax-title">
+        <div className="market-heading">
+          <h2 id="ptax-title">Últimos boletins PTAX</h2>
+          <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">Banco Central</a>
+        </div>
+        <div className="market-grid ptax-grid"><CurrencyQuotes /></div>
+      </section>
+      <div className="market-sources" aria-label="Fontes das cotações agrícolas">
+        <a href="https://www.paginarural.com.br/indicadores" target="_blank" rel="noreferrer">Café e soja · CEPEA / Página Rural</a>
+        <a href="https://www.noticiasagricolas.com.br/cotacoes/milho/indicador-cepea-esalq-milho" target="_blank" rel="noreferrer">Milho disponível · CEPEA / Notícias Agrícolas</a>
+      </div>
     </section>
   );
 }
