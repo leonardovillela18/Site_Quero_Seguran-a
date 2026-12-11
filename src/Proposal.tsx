@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Tractor, UsersRound, Warehouse } from 'lucide-react';
 import { company, segments } from './data';
+import { SectionWave } from './SectionWave';
 
 const photo = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1800&q=85`;
 const facilityPhoto = (name: string) => `${import.meta.env.BASE_URL}images/${name}.jpg`;
@@ -80,6 +81,7 @@ export function ProtectionCarousel() {
   return (
     <section className="section" aria-labelledby="protecao">
       <div className="container"><h2 className="section-title" id="protecao">Proteção do Campo ao Armazém</h2></div>
+      <SectionWave />
       <div className="wide-slide protection-slide">
         <img key={slide.image} src={slide.image} alt={slide.alt} loading="lazy" />
         <button type="button" className="slide-arrow previous" aria-label="Imagem anterior" onClick={() => move(-1)}><ChevronLeft /></button>
@@ -93,6 +95,7 @@ export function ProtectionCarousel() {
           ))}
         </div>
       </div>
+      <SectionWave reverse />
     </section>
   );
 }
@@ -144,6 +147,7 @@ export function Timeline() {
 export function Project() {
   return (
       <section id="projeto" className="project-band">
+        <SectionWave />
         <div className="container section">
           <div className="project-launch">
             <img src={facilityPhoto('projeto-campo-armazem')} alt="Lavoura de café e estrada que leva ao armazém" loading="lazy"/>
@@ -165,6 +169,7 @@ export function Project() {
             ))}
           </div>
         </div>
+        <SectionWave reverse />
       </section>
   );
 }

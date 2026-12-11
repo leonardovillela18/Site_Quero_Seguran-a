@@ -203,7 +203,35 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 .number-panel strong { color: #ffcc00; font-size: clamp(30px, 6.5vw, 74px); line-height: 1; letter-spacing: -.045em; font-weight: 900; }
 .number-panel span { font-size: clamp(13px, 2vw, 19px); font-weight: 650; }
 
-.project-band { margin-top: 42px; padding: 26px 0 44px; background: #101d2a; color: white; }
+.project-band { background: #101d2a; color: white; }
+.section-wave {
+  --wave-light: #fff;
+  --wave-dark: #101d2a;
+  position: relative;
+  isolation: isolate;
+  height: clamp(40px, 6.5vw, 104px);
+  overflow: hidden;
+  background: var(--wave-light);
+}
+.section-wave::before, .section-wave::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.section-wave::before {
+  background: linear-gradient(103deg, #fff2cd, #efc85b 30%, #d5d7d8 57%, #dbe2e9);
+  clip-path: polygon(0 22%, 16% 45%, 30% 58%, 45% 41%, 63% 27%, 81% 24%, 100% 7%, 100% 100%, 0 100%);
+  clip-path: shape(from 0 22%, curve to 30% 58% with 13% 43% / 24% 64%, curve to 63% 27% with 42% 44% / 54% 22%, curve to 100% 7% with 77% 34% / 92% 20%, line to 100% 100%, line to 0 100%, close);
+}
+.section-wave::after {
+  bottom: -2px;
+  background: linear-gradient(180deg, #385163 0%, var(--wave-dark) 87%);
+  clip-path: polygon(0 86%, 12% 73%, 26% 60%, 42% 48%, 58% 35%, 74% 25%, 89% 13%, 100% 2%, 100% 100%, 0 100%);
+  clip-path: shape(from 0 86%, curve to 42% 48% with 12% 72% / 25% 62%, curve to 100% 2% with 62% 30% / 83% 22%, line to 100% 100%, line to 0 100%, close);
+}
+.section-wave-reverse { transform: rotate(180deg); }
+.section-wave-footer { --wave-light: #f4f6f8; --wave-dark: #091722; }
 .project-band > div > p { max-width: 740px; line-height: 1.6; color: #e3e8ed; }
 .project-stage { position: relative; isolation: isolate; min-height: 265px; display: flex; align-items: flex-end; border-radius: 16px; overflow: hidden; background: #263544; }
 .project-stage img, .project-stage::after { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
