@@ -8,6 +8,7 @@ import expoCafeLogo from '../img/eventos/ExpoCafé.jpeg';
 import farmersShowLogo from "../img/eventos/Farmers'Show.jpeg";
 import fetecLogo from '../img/eventos/Fetec.jpeg';
 import simCafeLogo from '../img/eventos/SimCafé.jpeg';
+import companyFrontPhoto from '../img/frente_emp.jpeg';
 
 const photo = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1800&q=85`;
 const facilityPhoto = (name: string) => `${import.meta.env.BASE_URL}images/${name}.jpg`;
@@ -51,10 +52,8 @@ const projectStages = [
 ];
 
 const facilities = [
-  { title: 'Fachada e showroom', image: facilityPhoto('showroom') },
-  { title: 'Sala de reuniões', image: facilityPhoto('reunioes') },
-  { title: 'Central de monitoramento', image: monitoringPhoto },
-  { title: 'Espaço de demonstração', image: facilityPhoto('demonstracao') },
+  { title: 'Fachada da Quero Segurança', image: companyFrontPhoto, alt: '' },
+  { title: 'Central de monitoramento', image: monitoringPhoto, alt: 'Equipe na central com painel de câmeras e estações de trabalho' },
 ];
 const events = [
   { month: 'Março', number: '03', items: [
@@ -183,16 +182,15 @@ export function Facilities() {
   return (
       <section className="container section" id="estrutura">
         <h2 className="section-title">Nossa estrutura</h2>
-        <p>As instalações inauguradas em 2026 incluem showroom, sala de reuniões e espaços para demonstração do gerador de neblina e do cabo sensor microfônico. A central conta com 15 monitores, cinco baias, porta blindada e reconhecimento facial.</p>
+        <p>A central conta com 15 monitores, cinco baias, porta blindada e reconhecimento facial.</p>
         <div className="facility-grid">
-          {facilities.map(({ title, image }) => (
-            <figure key={title} className={image === monitoringPhoto ? 'monitoring-facility' : undefined}>
-              <img src={image} alt={image === monitoringPhoto ? 'Equipe na central de monitoramento com painel de câmeras e estações de trabalho' : ''} loading="lazy" />
+          {facilities.map(({ title, image, alt }) => (
+            <figure key={title}>
+              <img src={image} alt={alt} loading="lazy" />
               <figcaption>{title}</figcaption>
             </figure>
           ))}
         </div>
-        <p className="facility-note">Foto da central de monitoramento da empresa. As demais imagens são ilustrativas.</p>
       </section>
   );
 }

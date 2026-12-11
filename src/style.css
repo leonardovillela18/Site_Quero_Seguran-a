@@ -307,11 +307,11 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 .timeline-content { display: grid; align-items: center; grid-template-columns: 1fr .8fr; gap: 22px; }
 .timeline-content figure { margin: 0; }
 .timeline-content img { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #e7ebee; }
-.timeline-content figcaption, .facility-note { font-size: 13px; color: #55616e; margin: 8px 0 0; }
+.timeline-content figcaption { font-size: 13px; color: #55616e; margin: 8px 0 0; }
 
-.facility-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.facility-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 900px; }
 .facility-grid figure { margin: 0; overflow: hidden; border-radius: 14px; border: 1px solid #e2e7ec; background: #fff; }
-.facility-grid img { width: 100%; aspect-ratio: 4 / 3; background: #f4f6f8; }
+.facility-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #f4f6f8; }
 .facility-grid figcaption { padding: 13px; font-weight: 750; }
 
 .site-dialog { position: fixed; inset: 0; border: 0; width: min(92vw, 620px); max-height: 90dvh; margin: auto; color: #101827; padding: 0; }
@@ -374,7 +374,7 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 
 @media (max-width: 767px) {
   .story-layout, .weather-panel { grid-template-columns: 1fr; }
-  .facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facility-grid { grid-template-columns: 1fr; max-width: 440px; }
   .timeline-content { grid-template-columns: 1fr; }
   .quote-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quote-tile { grid-column: auto; min-height: 145px; }
@@ -425,8 +425,7 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
   .protection-caption p { font-size: 16px; }
   .protection-caption h3 { font-size: clamp(25px, 6vw, 36px); }
   .protection-slide > .slide-arrow { top: clamp(70px, 26vw, 196px); }
-  .solution-gallery img, .timeline-content img, .facility-grid img { object-fit: contain; }
-  .facility-grid img { background-color: #f4f6f8; }
+  .solution-gallery img, .timeline-content img { object-fit: contain; }
   .gallery-caption { font-size: 14px; }
   .modal-card h2 { font-size: clamp(22px, 5.4vw, 28px); overflow-wrap: anywhere; }
   .modal-card .button { max-width: 100%; white-space: normal; }
@@ -641,7 +640,6 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 .project-launch h2 { color: #ffcc00; font-size: clamp(18px, 2.3vw, 28px); margin: 0 0 10px; }
 .project-launch p { color: #fff; font-size: clamp(23px, 3.5vw, 44px); line-height: 1.13; font-weight: 900; text-transform: uppercase; margin: 0 0 20px; }
 .project-launch small { display: block; color: #fff; margin-top: 10px; }
-.facility-grid .monitoring-facility img { object-fit: cover; object-position: center 52%; }
 .agro-guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
 .agro-guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); border-radius: 14px; background: #f4f6f8; overflow: hidden; }
 .agro-guide img { width: 100%; height: 100%; min-height: 160px; object-fit: cover; }
