@@ -83,7 +83,7 @@ function Header() {
 function useScrollReveal() {
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const items = document.querySelectorAll<HTMLElement>('main [data-reveal], .story-layout, .story-statement, .project-stage, .service-card, .number-panel, .timeline-detail, .client-logos, .fair-month, .agro-guide, .facility-grid figure');
+    const items = document.querySelectorAll<HTMLElement>('main [data-reveal], .story-layout, .story-statement, .project-stage, .service-card, .number-panel, .timeline-detail, .client-logos, .agro-guide, .facility-grid figure');
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;

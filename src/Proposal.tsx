@@ -161,7 +161,6 @@ export function ProjectLaunch() {
         <div className="project-hero-copy">
           <p>A partir de <time dateTime="2027-01-04">4 de janeiro de 2027</time>, inicia o maior sistema de proteção eletrônica.</p>
           <h1>Projeto Seguro <strong>Do Campo ao Armazém</strong></h1>
-          <a className="button" href="#projeto">Conheça o projeto</a>
         </div>
         <img src={projectPhoto} alt="Lavoura de café e estrada que leva ao armazém" width="1536" height="1024" fetchPriority="high" />
       </div>
@@ -235,28 +234,39 @@ export function Facilities() {
 }
 
 function FairCalendar() {
+  const [selectedMonth, setSelectedMonth] = useState(0);
+  const { month, items } = events[selectedMonth];
+
   return (
     <section className="section" id="eventos" aria-labelledby="eventos-titulo">
       <div className="container">
         <h2 className="section-title" id="eventos-titulo">Eventos e feiras</h2>
         <p className="section-description">Agenda prevista para 2027</p>
-        <div className="fair-calendar">
-          {events.map(({ month, number, items }) => (
-            <section className="fair-month" key={number} aria-labelledby={`eventos-2027-${number}`}>
-              <h3 id={`eventos-2027-${number}`}>
-                <CalendarDays aria-hidden="true" />
-                <time dateTime={`2027-${number}`}>{month}</time>
-              </h3>
-              <ul className="fair-list" role="list">
-                {items.map(({ name, image }) => (
-                  <li key={name} className="fair-card">
-                    <img src={image} alt="" loading="lazy" />
-                    <h4>{name}</h4>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+        <div className="fair-calendar" data-reveal>
+          <div className="fair-months" role="group" aria-label="Meses com eventos em 2027">
+            {events.map(({ month: label, number }, index) => (
+              <button
+                key={number}
+                type="button"
+                className="button"
+                aria-pressed={selectedMonth === index}
+                aria-controls="eventos-mes"
+                onClick={() => setSelectedMonth(index)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div id="eventos-mes" className="fair-month" aria-live="polite" aria-atomic="true">
+            <ul className="fair-list" role="list" aria-label={`Eventos de ${month} de 2027`}>
+              {items.map(({ name, image }) => (
+                <li key={name} className="fair-card">
+                  <img src={image} alt="" loading="lazy" />
+                  <h3>{name}</h3>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
