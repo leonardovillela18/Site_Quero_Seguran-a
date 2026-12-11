@@ -182,14 +182,46 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 .slide-story { padding-top: 22px; }
 .slide-story h3 { font-size: clamp(24px, 3vw, 36px); margin-bottom: 8px; }
 .slide-story p { max-width: 760px; color: #4d5968; line-height: 1.55; margin-bottom: 4px; }
-.event-year { margin-bottom: 12px; }
-.month-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
-.fair-events { margin-bottom: 20px; }
-.fair-list { margin: 12px 0 0; padding: 0; list-style: none; }
-.fair-card { overflow: hidden; border: 1px solid #dde3e9; border-radius: 14px; background: white; }
-.fair-card img { width: 100%; aspect-ratio: 16 / 9; background: #f4f6f8; }
-.fair-card h4 { margin: 0; padding: 15px 17px; font-size: 18px; }
-.fair-note { display: block; margin-top: 8px; color: #55616e; }
+.fair-calendar { display: grid; gap: 16px; margin-top: 24px; }
+.fair-month {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid #e2e7ec;
+  border-radius: 18px;
+  background: #f4f6f8;
+}
+.fair-month h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 18px; }
+.fair-month h3 svg { flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 10px; background: #ffcc00; }
+.fair-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fair-card {
+  display: grid;
+  grid-template-columns: clamp(100px, 12vw, 148px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 2vw, 20px);
+  padding: 10px 14px 10px 10px;
+  border: 1px solid #e2e7ec;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 10px #1018270a;
+}
+.fair-card img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 8px; background: #f4f6f8; }
+.fair-card h4 { margin: 0; font-size: clamp(16px, 1.7vw, 21px); line-height: 1.2; overflow-wrap: anywhere; }
+@media (max-width: 950px) {
+  .fair-month { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+@media (max-width: 620px) {
+  .fair-list { grid-template-columns: minmax(0, 1fr); }
+}
 .number-panel {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -393,8 +425,8 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
   .protection-caption p { font-size: 16px; }
   .protection-caption h3 { font-size: clamp(25px, 6vw, 36px); }
   .protection-slide > .slide-arrow { top: clamp(70px, 26vw, 196px); }
-  .solution-gallery img, .timeline-content img, .facility-grid img, .fair-card img { object-fit: contain; }
-  .fair-card img, .facility-grid img { background-color: #f4f6f8; }
+  .solution-gallery img, .timeline-content img, .facility-grid img { object-fit: contain; }
+  .facility-grid img { background-color: #f4f6f8; }
   .gallery-caption { font-size: 14px; }
   .modal-card h2 { font-size: clamp(22px, 5.4vw, 28px); overflow-wrap: anywhere; }
   .modal-card .button { max-width: 100%; white-space: normal; }
@@ -412,7 +444,6 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
   .timeline-track button:nth-child(4n + 1)::before { left: 50%; }
   .timeline-track button:nth-child(4n)::before { right: 50%; }
   .timeline-track small { overflow-wrap: anywhere; }
-  .month-controls .button { min-height: 44px; }
   .contact-action .contact-diagnostic { max-width: 100%; }
   .contact-location .contact-addresses { overflow-wrap: anywhere; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }

@@ -2,6 +2,12 @@ import { useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Tractor, UsersRound, Warehouse } from 'lucide-react';
 import { company, segments } from './data';
 import { SectionWave } from './SectionWave';
+import altaCafeLogo from '../img/eventos/Alta Café.png';
+import coffeeShowLogo from '../img/eventos/Coffee Show.png';
+import expoCafeLogo from '../img/eventos/ExpoCafé.jpeg';
+import farmersShowLogo from "../img/eventos/Farmers'Show.jpeg";
+import fetecLogo from '../img/eventos/Fetec.jpeg';
+import simCafeLogo from '../img/eventos/SimCafé.jpeg';
 
 const photo = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1800&q=85`;
 const facilityPhoto = (name: string) => `${import.meta.env.BASE_URL}images/${name}.jpg`;
@@ -50,18 +56,17 @@ const facilities = [
   { title: 'Central de monitoramento', image: monitoringPhoto },
   { title: 'Espaço de demonstração', image: facilityPhoto('demonstracao') },
 ];
-const fairImage = photo('1540575467063-178a50c2df87');
 const events = [
-  { month: 'Março', items: [
-    { name: 'Coffee Show', image: coffeePhoto },
-    { name: 'Sim Café', image: photo('1501339847302-ac426a4a7cbb') },
+  { month: 'Março', number: '03', items: [
+    { name: 'Coffee Show', image: coffeeShowLogo },
+    { name: 'SimCafé', image: simCafeLogo },
   ] },
-  { month: 'Abril', items: [{ name: 'FETEC', image: fairImage }] },
-  { month: 'Setembro', items: [
-    { name: 'Alta Café', image: facilityPhoto('nossa-historia') },
-    { name: 'Farmers Show', image: facilityPhoto('soja-cotacao') },
+  { month: 'Abril', number: '04', items: [{ name: 'FETEC Agro', image: fetecLogo }] },
+  { month: 'Setembro', number: '09', items: [
+    { name: 'Alta Café', image: altaCafeLogo },
+    { name: 'Farmers’ Show', image: farmersShowLogo },
   ] },
-  { month: 'Outubro', items: [{ name: 'Expocafé', image: farmPhoto }] },
+  { month: 'Outubro', number: '10', items: [{ name: 'ExpoCafé Ibiraci', image: expoCafeLogo }] },
 ];
 
 const news = [
@@ -193,29 +198,28 @@ export function Facilities() {
 }
 
 function FairCalendar() {
-  const [index, setIndex] = useState(0);
-  const month = events[index];
-
   return (
-    <section className="section" id="eventos">
+    <section className="section" id="eventos" aria-labelledby="eventos-titulo">
       <div className="container">
-        <h2 className="section-title">Eventos e feiras</h2>
-        <h3 className="event-year">Agenda prevista para 2027</h3>
-        <div className="month-controls" aria-label="Meses com eventos em 2027">
-          {events.map(({ month: label }, position) => (
-            <button key={label} type="button" className={position === index ? 'button' : 'button outline'} aria-pressed={position === index} onClick={() => setIndex(position)}>{label}</button>
+        <h2 className="section-title" id="eventos-titulo">Eventos e feiras</h2>
+        <p className="section-description">Agenda prevista para 2027</p>
+        <div className="fair-calendar">
+          {events.map(({ month, number, items }) => (
+            <section className="fair-month" key={number} aria-labelledby={`eventos-2027-${number}`}>
+              <h3 id={`eventos-2027-${number}`}>
+                <CalendarDays aria-hidden="true" />
+                <time dateTime={`2027-${number}`}>{month}</time>
+              </h3>
+              <ul className="fair-list" role="list">
+                {items.map(({ name, image }) => (
+                  <li key={name} className="fair-card">
+                    <img src={image} alt="" loading="lazy" />
+                    <h4>{name}</h4>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </div>
-        <div className="fair-events" aria-live="polite" aria-atomic="true">
-          <ul className="proposal-grid fair-list" aria-label={`Eventos de ${month.month} de 2027`}>
-            {month.items.map(({ name, image }) => (
-              <li key={name} className="fair-card">
-                <img src={image} alt="" loading="lazy" />
-                <h4>{name}</h4>
-              </li>
-            ))}
-          </ul>
-          <small className="fair-note">Imagens ilustrativas.</small>
         </div>
       </div>
     </section>
