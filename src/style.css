@@ -508,7 +508,7 @@ main section[id], #protecao, #cotacoes { scroll-margin-top: 88px; }
   padding-left: 8px;
   border-left: 1px solid #dadfe4;
 }
-.header .nav { gap: clamp(10px, 1.35vw, 22px); }
+.header .nav { gap: clamp(10px, 1.05vw, 18px); font-size: 15px; line-height: 1.25; }
 .header .nav a { position: relative; padding-block: 10px; }
 .header .nav a[aria-current] { color: #765900; }
 .header .nav a[aria-current]::after {
@@ -653,14 +653,19 @@ main section[id], #protecao, #cotacoes { scroll-margin-top: 88px; }
   [data-visible] { animation: reveal-section .5s ease-out both; }
 }
 
+@media (min-width: 1101px) {
+  .header-inner { width: min(94%, 1280px); }
+  .header .nav { justify-content: flex-end; }
+  .header .nav a { white-space: nowrap; }
+}
 @media (min-width: 1101px) and (max-width: 1240px) {
   .header-inner { gap: 14px; }
   .header .logo { --header-logo-width: 150px; }
-  .header .nav { gap: 11px; }
+  .header .nav { gap: 10px; font-size: 14px; }
 }
 @media (max-width: 1100px) {
   main section[id], #protecao, #cotacoes { scroll-margin-top: 76px; }
-  .header .nav { gap: 2px; }
+  .header .nav { gap: 2px; font-size: 16px; }
   .header .nav a[aria-current]::after { right: auto; width: 32px; }
   .nav-location {
     display: block;
