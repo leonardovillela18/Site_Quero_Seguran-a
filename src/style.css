@@ -137,16 +137,17 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
   .stats.proposal-grid > div, .stats.proposal-grid > div:nth-child(2) { border-right: 0; }
 }
 
-.story-section { padding-top: 55px; }
+.story-section { padding-top: 55px; container-type: inline-size; }
 .story-statement {
   margin: 22px 0 0;
-  padding: clamp(16px, 3vw, 38px);
+  padding: clamp(12px, 3vw, 38px) clamp(8px, 2.5cqi, 32px);
   border-radius: 16px;
   background: #101d2a;
   color: #fff;
-  font-size: clamp(15px, 2.15vw, 30px);
+  font-size: min(30px, 2.35cqi);
   line-height: 1.35;
   font-weight: 650;
+  white-space: nowrap;
 }
 .story-statement strong { color: #ffcc00; }
 
