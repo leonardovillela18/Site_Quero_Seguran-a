@@ -53,7 +53,12 @@ const projectStages = [
 
 const facilities = [
   { title: 'Fachada da Quero Segurança', image: companyFrontPhoto, alt: '' },
-  { title: 'Central de monitoramento', image: monitoringPhoto, alt: 'Equipe na central com painel de câmeras e estações de trabalho' },
+  {
+    title: 'Central de monitoramento',
+    image: monitoringPhoto,
+    alt: 'Equipe na central com painel de câmeras e estações de trabalho',
+    description: '15 monitores, cinco baias, porta blindada e reconhecimento facial.',
+  },
 ];
 const events = [
   { month: 'Março', number: '03', items: [
@@ -180,18 +185,24 @@ export function Project() {
 
 export function Facilities() {
   return (
-      <section className="container section" id="estrutura">
-        <h2 className="section-title">Nossa estrutura</h2>
-        <p>A central conta com 15 monitores, cinco baias, porta blindada e reconhecimento facial.</p>
+    <section className="facility-band" id="estrutura" aria-labelledby="estrutura-titulo">
+      <SectionWave />
+      <div className="container facility-gallery">
+        <h2 className="section-title" id="estrutura-titulo">Conheça nossa estrutura</h2>
         <div className="facility-grid">
-          {facilities.map(({ title, image, alt }) => (
+          {facilities.map(({ title, image, alt, description }) => (
             <figure key={title}>
-              <img src={image} alt={alt} loading="lazy" />
-              <figcaption>{title}</figcaption>
+              <div className="facility-frame"><img src={image} alt={alt} loading="lazy" /></div>
+              <figcaption>
+                <h3>{title}</h3>
+                {description && <p>{description}</p>}
+              </figcaption>
             </figure>
           ))}
         </div>
-      </section>
+      </div>
+      <SectionWave reverse />
+    </section>
   );
 }
 

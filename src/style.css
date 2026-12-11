@@ -236,7 +236,7 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 .number-panel strong { color: #ffcc00; font-size: clamp(30px, 6.5vw, 74px); line-height: 1; letter-spacing: -.045em; font-weight: 900; }
 .number-panel span { font-size: clamp(13px, 2vw, 19px); font-weight: 650; }
 
-.project-band { background: #101d2a; color: white; }
+.project-band, .facility-band { background: #101d2a; color: white; }
 .section-wave {
   --wave-light: #fff;
   --wave-dark: #101d2a;
@@ -309,10 +309,34 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 .timeline-content img { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #e7ebee; }
 .timeline-content figcaption { font-size: 13px; color: #55616e; margin: 8px 0 0; }
 
-.facility-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 900px; }
-.facility-grid figure { margin: 0; overflow: hidden; border-radius: 14px; border: 1px solid #e2e7ec; background: #fff; }
-.facility-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #f4f6f8; }
-.facility-grid figcaption { padding: 13px; font-weight: 750; }
+.facility-band { margin-top: clamp(28px, 5vw, 64px); }
+.facility-gallery { max-width: 970px; padding-block: clamp(24px, 4vw, 56px); }
+.facility-gallery .section-title { font-size: clamp(28px, 4vw, 44px); margin-bottom: clamp(24px, 4vw, 44px); }
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(32px, 7vw, 96px);
+}
+.facility-grid figure { min-width: 0; margin: 0; }
+.facility-grid figure:nth-child(2) { margin-top: clamp(32px, 6vw, 76px); }
+.facility-frame {
+  padding: clamp(7px, 1.2vw, 14px);
+  border: 1px solid #708696;
+  border-radius: 22px;
+  background: linear-gradient(150deg, #3b5367, #1a2b3c 70%);
+  box-shadow: 0 18px 36px #08111c70;
+}
+.facility-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #101d2a;
+}
+.facility-grid figcaption { margin: 22px 0 0; padding-left: 14px; border-left: 3px solid #ffcc00; }
+.facility-grid h3 { margin: 0; font-size: clamp(18px, 2.2vw, 25px); }
+.facility-grid figcaption p { margin: 7px 0 0; color: #dbe4ec; line-height: 1.5; }
 
 .site-dialog { position: fixed; inset: 0; border: 0; width: min(92vw, 620px); max-height: 90dvh; margin: auto; color: #101827; padding: 0; }
 .site-dialog::backdrop { background: #08111cbd; }
@@ -374,7 +398,9 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 
 @media (max-width: 767px) {
   .story-layout, .weather-panel { grid-template-columns: 1fr; }
-  .facility-grid { grid-template-columns: 1fr; max-width: 440px; }
+  .facility-gallery { max-width: 440px; }
+  .facility-grid { grid-template-columns: 1fr; }
+  .facility-grid figure:nth-child(2) { margin-top: 0; }
   .timeline-content { grid-template-columns: 1fr; }
   .quote-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quote-tile { grid-column: auto; min-height: 145px; }
