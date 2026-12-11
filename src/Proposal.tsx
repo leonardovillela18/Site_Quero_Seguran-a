@@ -157,12 +157,16 @@ export function Timeline() {
 export function ProjectLaunch() {
   return (
     <section id="inicio" className="project-hero">
-      <div className="container project-hero-layout">
-        <div className="project-hero-copy">
-          <p>A partir de <time dateTime="2027-01-04">4 de janeiro de 2027</time>, inicia o maior sistema de proteção eletrônica.</p>
-          <h1>Projeto Seguro <strong>Do Campo ao Armazém</strong></h1>
+      <div className="project-hero-stage">
+        <div className="container project-hero-layout">
+          <div className="project-hero-copy">
+            <p>A partir de <time dateTime="2027-01-04">4 de janeiro de 2027</time>, inicia o maior sistema de proteção eletrônica.</p>
+            <h1>Projeto Seguro <strong>do Campo ao Armazém</strong></h1>
+          </div>
         </div>
-        <img src={projectPhoto} alt="Lavoura de café e estrada que leva ao armazém" width="1536" height="1024" fetchPriority="high" />
+        <div className="project-hero-photo">
+          <img src={projectPhoto} alt="Lavoura de café e estrada que leva ao armazém" width="1536" height="1024" fetchPriority="high" />
+        </div>
       </div>
       <SectionWave reverse />
     </section>
