@@ -206,7 +206,6 @@ export function Timeline() {
               <div className="timeline-history">
                 <h4>27 anos protegendo histórias e construindo confiança.</h4>
                 {entry.history.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-                <p><strong>27 anos de história.</strong> Uma nova geração, o mesmo compromisso com a segurança.</p>
               </div>
             )}
           </div>
@@ -216,6 +215,7 @@ export function Timeline() {
           </figure>
         </div>
       </div>
+      <p className="story-statement"><strong>27 anos de história.</strong> Uma nova geração, o mesmo compromisso com a segurança.</p>
     </section>
   );
 }

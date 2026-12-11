@@ -12,10 +12,17 @@ import { SectionWave } from './SectionWave';
 import { Photo } from './Photo';
 import anniversaryImage from '../img/27-anos-dourado.png';
 
-const nav = [['Início','#inicio'],['Portal do Produtor','#portal'],['Parceiros','#parceiros'],['Nossa história','#sobre'],['Soluções','#solucoes'],['Clientes','#clientes'],['Eventos','#eventos'],['Estrutura','#estrutura'],['Contato','#contato']];
+const nav = [
+  ['Projeto Seguro', '#inicio'],
+  ['Nossa história', '#sobre'],
+  ['Serviços', '#protecao'],
+  ['Eventos', '#eventos'],
+  ['Notícias', '#noticias'],
+  ['Contatos', '#contato'],
+];
 const sectionLinks = new Map([
   ...nav.map(([, href]) => [href.slice(1), href] as const),
-  ['projeto', '#inicio'], ['protecao', '#solucoes'], ['linha-do-tempo', '#sobre'], ['noticias', '#eventos'],
+  ['linha-do-tempo', '#sobre'], ['solucoes', '#protecao'],
 ]);
 const siteImage = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
 function Logo({ anniversary = false }: { anniversary?: boolean }) {

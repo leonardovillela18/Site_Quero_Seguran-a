@@ -138,6 +138,17 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 }
 
 .story-section { padding-top: 55px; }
+.story-statement {
+  margin: 22px 0 0;
+  padding: clamp(16px, 3vw, 38px);
+  border-radius: 16px;
+  background: #101d2a;
+  color: #fff;
+  font-size: clamp(15px, 2.15vw, 30px);
+  line-height: 1.35;
+  font-weight: 650;
+}
+.story-statement strong { color: #ffcc00; }
 
 .wide-slide { position: relative; isolation: isolate; background: #101d2a; height: clamp(230px, 40vw, 580px); }
 .wide-slide img, .solution-gallery img { width: 100%; height: 100%; object-fit: cover; animation: reveal-photo .4s ease both; }
