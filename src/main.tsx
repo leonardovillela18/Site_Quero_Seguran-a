@@ -9,6 +9,7 @@ import { ClientLogos } from './ClientLogos';
 import { CompanyNumbers, EventsAndNews, Facilities, PartnerProgram, Project, ProjectLaunch, ProtectionCarousel, Timeline } from './Proposal';
 import { ProducerPortal } from './ProducerPortal';
 import { SectionWave } from './SectionWave';
+import { Photo } from './Photo';
 import anniversaryImage from '../img/27-anos-dourado.png';
 
 const nav = [['Início','#inicio'],['Portal do Produtor','#portal'],['Parceiros','#parceiros'],['Nossa história','#sobre'],['Soluções','#solucoes'],['Clientes','#clientes'],['Eventos','#eventos'],['Estrutura','#estrutura'],['Contato','#contato']];
@@ -126,7 +127,7 @@ function App() {
         <div className="service-grid">
           {services.map(service => (
             <a className="service-card" href="#contato" key={service.title}>
-              <img src={service.image} alt="" loading="lazy"/>
+              <Photo {...service.image} alt="" loading="lazy" />
               <div><h3>{service.title}</h3><span className="circle"><ArrowRight size={19}/></span></div>
               <p>{service.description}</p>
             </a>

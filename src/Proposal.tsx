@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Tractor, UsersRound, Warehouse } from 'lucide-react';
 import { company, segments } from './data';
 import { SectionWave } from './SectionWave';
+import { Photo } from './Photo';
 import altaCafeLogo from '../img/eventos/Alta Café.png';
 import coffeeShowLogo from '../img/eventos/Coffee Show.png';
 import expoCafeLogo from '../img/eventos/ExpoCafé.jpeg';
@@ -38,18 +39,18 @@ const chain = [
 const milestones = [
   { year: '2000', title: 'A fundação', image: facilityPhoto('nossa-historia'), caption: 'Quero Segurança', events: ['Inauguração da Quero Segurança.'] },
   { year: '2008', title: 'Expansão para Guaíra', image: facilityPhoto('showroom'), caption: 'Imagem ilustrativa de uma unidade comercial', events: ['Abertura da filial em Guaíra.'] },
-  { year: '2017', title: 'Uma nova sede', image: photo('1486406146926-c627a92ad1ab'), caption: 'Imagem ilustrativa de sede empresarial', events: ['Mudança da empresa para Ituverava, com foco no crescimento regional.'] },
-  { year: '2020', title: 'Proteção inteligente', image: photo('1557597774-9d273605dfa9'), caption: 'Imagem ilustrativa de segurança eletrônica', events: ['Início dos serviços com proteção inteligente.'] },
-  { year: '2023', title: 'Expansão para Franca', image: photo('1540575467063-178a50c2df87'), caption: 'Imagem ilustrativa de evento', events: ['Abertura da filial em Franca para ampliar a atuação em 12 estados.', 'Início da participação como expositora em feiras do café e na ANDAV.'] },
+  { year: '2017', title: 'Uma nova sede', image: photo('1486406146926-c627a92ad1ab'), fallback: facilityPhoto('showroom'), caption: 'Imagem ilustrativa de sede empresarial', events: ['Mudança da empresa para Ituverava, com foco no crescimento regional.'] },
+  { year: '2020', title: 'Proteção inteligente', image: photo('1557597774-9d273605dfa9'), fallback: facilityPhoto('parceiro-indicador-detalhe'), caption: 'Imagem ilustrativa de segurança eletrônica', events: ['Início dos serviços com proteção inteligente.'] },
+  { year: '2023', title: 'Expansão para Franca', image: photo('1540575467063-178a50c2df87'), fallback: facilityPhoto('carrossel-cafe'), caption: 'Imagem ilustrativa', events: ['Abertura da filial em Franca para ampliar a atuação em 12 estados.', 'Início da participação como expositora em feiras do café e na ANDAV.'] },
   { year: '2024', title: 'Presença em Ribeirão Preto', image: facilityPhoto('reunioes'), caption: 'Imagem ilustrativa de espaço corporativo', events: ['Mudança dos diretores para Ribeirão Preto.'] },
   { year: '2026', title: 'Novas instalações', image: monitoringPhoto, caption: 'Central de monitoramento da Quero Segurança', events: ['Inauguração do showroom, sala de reuniões e espaços para demonstração do gerador de neblina e do cabo sensor microfônico.', 'Central com 15 monitores profissionais, cinco baias de trabalho, porta blindada e controle de acesso por reconhecimento facial.', 'Filiação e patrocínio à AMSC.'] },
-  { year: '2027', title: 'Do campo ao armazém', image: truckPhoto, caption: 'Imagem ilustrativa de transporte de cargas', events: ['Lançamento do Projeto Seguro do Campo ao Armazém, previsto para 4 de janeiro.', 'Participação prevista em seis feiras, com monitoramento dos eventos.'] },
+  { year: '2027', title: 'Do campo ao armazém', image: truckPhoto, fallback: facilityPhoto('carrossel-transporte'), caption: 'Imagem ilustrativa de transporte de cargas', events: ['Lançamento do Projeto Seguro do Campo ao Armazém, previsto para 4 de janeiro.', 'Participação prevista em seis feiras, com monitoramento dos eventos.'] },
 ];
 
 const projectStages = [
-  { title: 'Propriedades rurais', image: segments[0].image, icon: Tractor, text: 'Proteção de acessos, sedes, galpões e áreas de produção.' },
-  { title: 'Estradas', image: truckPhoto, icon: MapPin, text: 'Monitoramento dos acessos e das estradas que fazem parte do trajeto.' },
-  { title: 'Transporte e armazéns', image: segments[3].image, icon: Warehouse, text: 'Rastreamento da carga até o armazém e proteção dos pontos de armazenamento.' },
+  { title: 'Propriedades rurais', image: segments[0].image, fallback: facilityPhoto('carrossel-fazenda'), icon: Tractor, text: 'Proteção de acessos, sedes, galpões e áreas de produção.' },
+  { title: 'Estradas', image: truckPhoto, fallback: facilityPhoto('carrossel-transporte'), icon: MapPin, text: 'Monitoramento dos acessos e das estradas que fazem parte do trajeto.' },
+  { title: 'Transporte e armazéns', image: segments[3].image, fallback: facilityPhoto('projeto-campo-armazem'), icon: Warehouse, text: 'Rastreamento da carga até o armazém e proteção dos pontos de armazenamento.' },
 ];
 
 const facilities = [
@@ -63,21 +64,21 @@ const facilities = [
 ];
 const events = [
   { month: 'Março', number: '03', items: [
-    { name: 'Coffee Show', image: coffeeShowLogo },
-    { name: 'SimCafé', image: simCafeLogo },
+    { name: 'Coffee Show', image: coffeeShowLogo, width: 955, height: 956 },
+    { name: 'SimCafé', image: simCafeLogo, width: 1024, height: 1024 },
   ] },
-  { month: 'Abril', number: '04', items: [{ name: 'FETEC Agro', image: fetecLogo }] },
+  { month: 'Abril', number: '04', items: [{ name: 'FETEC Agro', image: fetecLogo, width: 1024, height: 1024 }] },
   { month: 'Setembro', number: '09', items: [
-    { name: 'Alta Café', image: altaCafeLogo },
-    { name: 'Farmers’ Show', image: farmersShowLogo },
+    { name: 'Alta Café', image: altaCafeLogo, width: 1024, height: 533 },
+    { name: 'Farmers’ Show', image: farmersShowLogo, width: 1024, height: 1024 },
   ] },
-  { month: 'Outubro', number: '10', items: [{ name: 'ExpoCafé Ibiraci', image: expoCafeLogo }] },
+  { month: 'Outubro', number: '10', items: [{ name: 'ExpoCafé Ibiraci', image: expoCafeLogo, width: 1024, height: 1024 }] },
 ];
 
 const news = [
-  { source: 'Conab', date: '02/12/2026', title: 'Plantio da soja alcança 80,4% da área nos estados acompanhados', text: 'O levantamento para a safra 2026/27 aponta que a semeadura chegou a 98% no Rio Grande do Sul.', url: 'https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/progresso-de-safra/acompanhamento-das-lavouras-23-11-a-29-11-26/desempenho-de-mercado#page=1', image: farmPhoto },
-  { source: 'Conab', date: '02/12/2026', title: 'Café robusta recua em Londres com avanço da colheita no Vietnã', text: 'O boletim aponta comportamentos diferentes para robusta e arábica no mercado brasileiro em dezembro.', url: 'https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/progresso-de-safra/acompanhamento-das-lavouras-23-11-a-29-11-26/desempenho-de-mercado#page=1', image: coffeePhoto },
-  { source: 'Banco do Brasil', date: '30/11/2026', title: 'Mercado de milho acompanha o câmbio e as vendas dos Estados Unidos', text: 'O BBCast Agro analisa os fatores externos e como um real mais fraco pode influenciar as exportações brasileiras.', url: 'https://www.youtube.com/watch?v=m-8I2kZbAX4&t=77s', image: truckPhoto },
+  { source: 'Conab', date: '02/12/2026', title: 'Plantio da soja alcança 80,4% da área nos estados acompanhados', text: 'O levantamento para a safra 2026/27 aponta que a semeadura chegou a 98% no Rio Grande do Sul.', url: 'https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/progresso-de-safra/acompanhamento-das-lavouras-23-11-a-29-11-26/desempenho-de-mercado#page=1', image: farmPhoto, fallback: facilityPhoto('soja-cotacao') },
+  { source: 'Conab', date: '02/12/2026', title: 'Café robusta recua em Londres com avanço da colheita no Vietnã', text: 'O boletim aponta comportamentos diferentes para robusta e arábica no mercado brasileiro em dezembro.', url: 'https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/progresso-de-safra/acompanhamento-das-lavouras-23-11-a-29-11-26/desempenho-de-mercado#page=1', image: coffeePhoto, fallback: facilityPhoto('cafe-cotacao') },
+  { source: 'Banco do Brasil', date: '30/11/2026', title: 'Mercado de milho acompanha o câmbio e as vendas dos Estados Unidos', text: 'O BBCast Agro analisa os fatores externos e como um real mais fraco pode influenciar as exportações brasileiras.', url: 'https://www.youtube.com/watch?v=m-8I2kZbAX4&t=77s', image: truckPhoto, fallback: facilityPhoto('milho-cotacao') },
 ];
 
 export function ProtectionCarousel() {
@@ -147,7 +148,7 @@ export function Timeline() {
             <h3>{entry.title}</h3>
             <ul>{entry.events.map(event => <li key={event}>{event}</li>)}</ul>
           </div>
-          <figure><img src={entry.image} alt="" loading="lazy" /><figcaption>{entry.caption}</figcaption></figure>
+          <figure><Photo src={entry.image} fallback={entry.fallback} alt="" loading="lazy" /><figcaption>{entry.caption}</figcaption></figure>
         </div>
       </div>
     </section>
@@ -160,7 +161,7 @@ export function ProjectLaunch() {
       <div className="project-hero-stage">
         <div className="container project-hero-layout">
           <div className="project-hero-copy">
-            <p>A partir de <time dateTime="2027-01-04">4 de janeiro de 2027</time>, inicia o maior sistema de proteção eletrônica.</p>
+            <p>A partir de <time dateTime="2027-01-04">4 de janeiro de 2027</time>, entra em operação o maior sistema de proteção eletrônica.</p>
             <h1>Projeto Seguro <strong>do Campo ao Armazém</strong></h1>
           </div>
         </div>
@@ -180,11 +181,11 @@ export function PartnerProgram() {
       <div className="container partner-layout" data-reveal>
         <figure className="partner-photos">
           <img src={facilityPhoto('parceiro-indicador')} alt="Técnico instalando uma câmera de segurança em um galpão rural" width="1536" height="1024" loading="lazy" />
-          <img src={facilityPhoto('parceiro-indicador-detalhe')} alt="Detalhe da montagem de uma câmera de segurança" loading="lazy" />
+          <img src={facilityPhoto('parceiro-indicador-detalhe')} alt="Detalhe da montagem de uma câmera de segurança" width="1254" height="1254" loading="lazy" />
         </figure>
         <div>
           <h2 className="section-title" id="parceiros-titulo">Seja nosso Parceiro Indicador</h2>
-          <p>Ganhe mensalidades recorrentes todo mês com suas indicações.</p>
+          <p>Ganhe mensalidades recorrentes com suas indicações.</p>
           <a className="button" href={`${company.whatsapp}?text=${encodeURIComponent('Olá! Quero saber como ser Parceiro Indicador do Projeto Seguro Do Campo ao Armazém.')}`} target="_blank" rel="noreferrer">Quero ser Parceiro Indicador</a>
         </div>
       </div>
@@ -201,9 +202,9 @@ export function Project() {
           <h2 className="section-title">Proteção em todas as etapas do agronegócio</h2>
           <p>Uma iniciativa da Quero Segurança que reúne tecnologia, inteligência artificial, monitoramento e parcerias para fortalecer a prevenção de furtos e roubos no agronegócio.</p>
           <div className="proposal-grid">
-            {projectStages.map(({ title, image, icon: Icon, text }) => (
+            {projectStages.map(({ title, image, fallback, icon: Icon, text }) => (
               <article className="project-stage" key={title}>
-                <img src={image} alt="" loading="lazy" />
+                <Photo src={image} fallback={fallback} alt="" loading="lazy" />
                 <div><Icon aria-hidden="true" /><h3>{title}</h3><p>{text}</p></div>
               </article>
             ))}
@@ -242,10 +243,8 @@ function FairCalendar() {
   const { month, items } = events[selectedMonth];
 
   return (
-    <section className="section" id="eventos" aria-labelledby="eventos-titulo">
+    <section className="section" id="eventos" aria-label="Eventos e feiras de 2027">
       <div className="container">
-        <h2 className="section-title" id="eventos-titulo">Eventos e feiras</h2>
-        <p className="section-description">Agenda prevista para 2027</p>
         <div className="fair-calendar" data-reveal>
           <div className="fair-months" role="group" aria-label="Meses com eventos em 2027">
             {events.map(({ month: label, number }, index) => (
@@ -261,12 +260,11 @@ function FairCalendar() {
               </button>
             ))}
           </div>
-          <div id="eventos-mes" className="fair-month" aria-live="polite" aria-atomic="true">
+          <div id="eventos-mes" aria-live="polite" aria-atomic="true">
             <ul className="fair-list" role="list" aria-label={`Eventos de ${month} de 2027`}>
-              {items.map(({ name, image }) => (
-                <li key={name} className="fair-card">
-                  <img src={image} alt="" loading="lazy" />
-                  <h3>{name}</h3>
+              {items.map(({ name, image, width, height }) => (
+                <li key={name}>
+                  <img src={image} alt={name} width={width} height={height} loading="lazy" />
                 </li>
               ))}
             </ul>
@@ -302,7 +300,7 @@ export function EventsAndNews() {
         <div className="proposal-grid">
           {news.map(item => (
             <a className="service-card agro-story" key={item.title} href={item.url} target="_blank" rel="noreferrer">
-              <img src={item.image} alt="" loading="lazy" />
+              <Photo src={item.image} fallback={item.fallback} alt="" loading="lazy" />
               <div><small>{item.source} · {item.date}</small><h3>{item.title}</h3></div>
               <p>{item.text}</p>
             </a>

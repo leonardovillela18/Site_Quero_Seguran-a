@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { company, services } from './data';
+import { Photo } from './Photo';
 export { GoogleReviews as SocialAndReviews } from './GoogleReviews';
 
 export function SiteInteractions() {
@@ -90,7 +91,7 @@ export function SiteInteractions() {
                 <span className="modal-eyebrow">NOSSAS SOLUÇÕES</span>
                 <h2 id="modal-title">{service.title}</h2>
                 <div className="solution-gallery">
-                  <img key={photo} src={service.gallery[photo]} alt="Imagem ilustrativa da solução" />
+                  <Photo key={photo} {...service.gallery[photo]} alt="Imagem ilustrativa da solução" />
                   <button type="button" className="slide-arrow previous" aria-label="Imagem anterior" onClick={() => movePhoto(-1)}><ChevronLeft /></button>
                   <button type="button" className="slide-arrow next" aria-label="Próxima imagem" onClick={() => movePhoto(1)}><ChevronRight /></button>
                 </div>

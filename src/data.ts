@@ -1,13 +1,17 @@
 import { Camera, ShieldCheck, Fence, CloudFog, Tractor, Building2, Sun, Warehouse, HardHat, Building, House } from 'lucide-react';
 
 export const company = { phone: '(16) 99362-3232', whatsapp: 'https://wa.me/5516993623232', instagram: 'https://www.instagram.com/queroseguranca/', email: 'contato@queroseguranca.com', addresses: ['Matriz: Avenida Doutor Paulo Borges de Oliveira, 1615 – Ituverava/SP', 'Filial: Rua Camargo MMDC, 5901 – Vila Santa Terezinha – Franca/SP'] };
+const servicePhoto = (id: string, local: string) => ({
+  src: `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1100&q=80`,
+  fallback: `${import.meta.env.BASE_URL}images/${local}.jpg`,
+});
 const servicePhotos = {
-  camera: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1100&q=80',
-  alarm: 'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1100&q=80',
-  sensor: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1100&q=80',
-  fog: 'https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?auto=format&fit=crop&w=1100&q=80',
-  farm: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=80',
-  warehouse: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1100&q=80',
+  camera: servicePhoto('1557597774-9d273605dfa9', 'parceiro-indicador-detalhe'),
+  alarm: servicePhoto('1582139329536-e7284fece509', 'monitoramento'),
+  sensor: servicePhoto('1558618666-fcd25c85cd64', 'parceiro-indicador'),
+  fog: servicePhoto('1485236715568-ddc5ee6ca227', 'demonstracao'),
+  farm: servicePhoto('1500382017468-9049fed747ef', 'carrossel-fazenda'),
+  warehouse: servicePhoto('1586528116311-ad8dd3c8310d', 'projeto-campo-armazem'),
 };
 
 export const services = [
