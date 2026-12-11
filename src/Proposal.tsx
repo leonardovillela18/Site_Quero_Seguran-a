@@ -16,6 +16,7 @@ const farmPhoto = photo('1500382017468-9049fed747ef');
 const coffeePhoto = photo('1447933601403-0c6688de566e');
 const truckPhoto = photo('1601584115197-04ecc0da31d7');
 const monitoringPhoto = facilityPhoto('central-monitoramento-empresa');
+const projectPhoto = facilityPhoto('projeto-campo-armazem');
 const chain = [
   {
     title: 'A fazenda', image: facilityPhoto('carrossel-fazenda'),
@@ -153,21 +154,48 @@ export function Timeline() {
   );
 }
 
+export function ProjectLaunch() {
+  return (
+    <section id="inicio" className="project-hero">
+      <div className="container project-hero-layout">
+        <div className="project-hero-copy">
+          <p>A partir de <time dateTime="2027-01-04">4 de janeiro de 2027</time>, inicia o maior sistema de proteção eletrônica.</p>
+          <h1>Projeto Seguro <strong>Do Campo ao Armazém</strong></h1>
+          <a className="button" href="#projeto">Conheça o projeto</a>
+        </div>
+        <img src={projectPhoto} alt="Lavoura de café e estrada que leva ao armazém" width="1536" height="1024" fetchPriority="high" />
+      </div>
+      <SectionWave reverse />
+    </section>
+  );
+}
+
+export function PartnerProgram() {
+  return (
+    <section className="partner-band" id="parceiros" aria-labelledby="parceiros-titulo">
+      <SectionWave />
+      <div className="container partner-layout" data-reveal>
+        <figure className="partner-photos">
+          <img src={facilityPhoto('parceiro-indicador')} alt="Técnico instalando uma câmera de segurança em um galpão rural" width="1536" height="1024" loading="lazy" />
+          <img src={facilityPhoto('parceiro-indicador-detalhe')} alt="Detalhe da montagem de uma câmera de segurança" loading="lazy" />
+        </figure>
+        <div>
+          <h2 className="section-title" id="parceiros-titulo">Seja nosso Parceiro Indicador</h2>
+          <p>Ganhe mensalidades recorrentes todo mês com suas indicações.</p>
+          <a className="button" href={`${company.whatsapp}?text=${encodeURIComponent('Olá! Quero saber como ser Parceiro Indicador do Projeto Seguro Do Campo ao Armazém.')}`} target="_blank" rel="noreferrer">Quero ser Parceiro Indicador</a>
+        </div>
+      </div>
+      <SectionWave reverse />
+    </section>
+  );
+}
+
 export function Project() {
   return (
       <section id="projeto" className="project-band">
         <SectionWave />
         <div className="container section">
-          <div className="project-launch">
-            <img src={facilityPhoto('projeto-campo-armazem')} alt="Lavoura de café e estrada que leva ao armazém" loading="lazy"/>
-            <div className="project-launch-copy">
-              <h2>Projeto Seguro do Campo ao Armazém</h2>
-              <p>A partir de 4 de janeiro de 2027 iniciará um projeto de segurança nunca visto antes!</p>
-              <a className="button" href={`${company.whatsapp}?text=${encodeURIComponent('Olá! Quero saber como ser Parceiro Indicador do Projeto Seguro do Campo ao Armazém.')}`} target="_blank" rel="noreferrer">Seja nosso Parceiro Indicador</a>
-              <small>Ganhe mensalidades recorrentes (todo mês)</small>
-            </div>
-          </div>
-          <h3>Protegendo o agronegócio em todas as etapas.</h3>
+          <h2 className="section-title">Proteção em todas as etapas do agronegócio</h2>
           <p>Uma iniciativa da Quero Segurança que reúne tecnologia, inteligência artificial, monitoramento e parcerias para fortalecer a prevenção de furtos e roubos no agronegócio.</p>
           <div className="proposal-grid">
             {projectStages.map(({ title, image, icon: Icon, text }) => (

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { services, company } from './data';
@@ -6,28 +6,104 @@ import './style.css';
 import { SocialAndReviews, SiteInteractions } from './Extras';
 import { Contact } from './Contact';
 import { ClientLogos } from './ClientLogos';
-import { CompanyNumbers, EventsAndNews, Facilities, Project, ProtectionCarousel, Timeline } from './Proposal';
-import { MarketOverview, ProducerPortal } from './ProducerPortal';
+import { CompanyNumbers, EventsAndNews, Facilities, PartnerProgram, Project, ProjectLaunch, ProtectionCarousel, Timeline } from './Proposal';
+import { ProducerPortal } from './ProducerPortal';
 import { SectionWave } from './SectionWave';
+import anniversaryImage from '../img/27-anos-dourado.png';
 
-const nav = [['Início','#inicio'],['Nossa história','#sobre'],['Portal Rural','#portal'],['Soluções','#solucoes'],['Clientes','#clientes'],['Contato','#contato']];
+const nav = [['Início','#inicio'],['Portal do Produtor','#portal'],['Parceiros','#parceiros'],['Nossa história','#sobre'],['Soluções','#solucoes'],['Clientes','#clientes'],['Eventos','#eventos'],['Estrutura','#estrutura'],['Contato','#contato']];
+const sectionLinks = new Map([
+  ...nav.map(([, href]) => [href.slice(1), href] as const),
+  ['projeto', '#inicio'], ['protecao', '#solucoes'], ['linha-do-tempo', '#sobre'], ['noticias', '#eventos'],
+]);
 const siteImage = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
-function Logo(){return <a className="logo" href="#inicio" aria-label="Quero Segurança, início"><img src={siteImage('logo.png')} alt="Barão Quero Segurança"/></a>}
-function Button({children,to='#contato',outline=false}:{children:React.ReactNode,to?:string,outline?:boolean}){return <a className={'button '+(outline?'outline':'')} href={to}>{children}</a>}
-function Header(){const [open,setOpen]=useState(false);return <header className="header"><div className="container header-inner"><Logo/><button className="menu-toggle" aria-label={open?'Fechar menu':'Abrir menu'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav className={open?'nav open':'nav'} aria-label="Navegação principal">{nav.map(([label,url])=><a key={url} href={url} onClick={()=>setOpen(false)}>{label}</a>)}<a className="button" href="#contato" onClick={()=>setOpen(false)}>Solicitar diagnóstico</a></nav></div></header>}
+function Logo({ anniversary = false }: { anniversary?: boolean }) {
+  return (
+    <a className="logo" href="#inicio" aria-label={anniversary ? 'Quero Segurança, 27 anos, início' : 'Quero Segurança, início'}>
+      <img src={siteImage('logo.png')} alt="Barão Quero Segurança" />
+      {anniversary && <img className="logo-anniversary" src={anniversaryImage} alt="27 anos" />}
+    </a>
+  );
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('#inicio');
+
+  useEffect(() => {
+    const header = document.querySelector('.header');
+    const sections = Array.from(document.querySelectorAll('main [id]')).filter(element => sectionLinks.has(element.id));
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const marker = (header?.getBoundingClientRect().bottom ?? 0) + Math.min(120, window.innerHeight * .15);
+      let current = '#inicio';
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > marker) break;
+        current = sectionLinks.get(section.id) ?? current;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = '#contato';
+      setActive(current);
+    }
+
+    function schedule() {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    }
+
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const sizeObserver = new ResizeObserver(schedule);
+    sizeObserver.observe(document.body);
+    return () => {
+      sizeObserver.disconnect();
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+
+  return (
+    <header className="header">
+      <div className="container header-inner">
+        <Logo anniversary />
+        <span className="nav-location" aria-hidden="true">{nav.find(([, href]) => active === href)?.[0]}</span>
+        <button type="button" className="menu-toggle" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <nav id="main-nav" className={open ? 'nav open' : 'nav'} aria-label="Navegação principal">
+          {nav.map(([label, href]) => (
+            <a key={href} href={href} aria-current={active === href ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function useScrollReveal() {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const items = document.querySelectorAll<HTMLElement>('main [data-reveal], .story-layout, .story-statement, .project-stage, .service-card, .number-panel, .timeline-detail, .client-logos, .fair-month, .agro-guide, .facility-grid figure');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute('data-visible', '');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .08 });
+    for (const item of items) observer.observe(item);
+    return () => observer.disconnect();
+  }, []);
+}
 function SectionTitle({children}:{children:React.ReactNode}){return <h2 className="section-title">{children}</h2>}
 function App() {
+  useScrollReveal();
   return <>
     <Header/>
     <main>
-      <section className="market-hero" id="inicio">
-        <MarketOverview>
-          <div className="market-actions">
-            <Button to="#solucoes">Conheça nossas soluções <ArrowRight size={17}/></Button>
-            <Button outline>Fale com um especialista</Button>
-          </div>
-        </MarketOverview>
-      </section>
+      <ProjectLaunch/>
+      <ProducerPortal/>
+      <PartnerProgram/>
       <Project/>
       <section className="container section story-section" id="sobre">
         <div className="story-layout">
@@ -42,7 +118,6 @@ function App() {
         </div>
         <p className="story-statement"><strong>27 anos de história.</strong> Uma nova geração, o mesmo compromisso com a segurança.</p>
       </section>
-      <ProducerPortal/>
       <ProtectionCarousel/>
       <section className="container section" id="solucoes">
         <SectionTitle>Nossas soluções</SectionTitle>

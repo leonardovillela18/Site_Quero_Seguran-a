@@ -1,13 +1,6 @@
 import { memo, useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
-import { ArrowLeftRight, ChartNoAxesColumnIncreasing, CloudSun, Droplets, ExternalLink, Landmark, Leaf, MapPin, Wheat, Wind } from 'lucide-react';
+import { CloudSun, Droplets, MapPin, Wind } from 'lucide-react';
 import cityData from './sp-municipios.json';
-import anniversaryImage from '../img/27-anos-dourado.png';
-import coffeeIcon from '../img/cotacao-cafe.png';
-import soyIcon from '../img/cotacao-soja.png';
-import cornIcon from '../img/cotacao-milho.png';
-import dollarFlag from '../img/moeda-eua.png';
-import euroFlag from '../img/moeda-ue.png';
 
 const cities = cityData as [code: string, name: string, latitude: number, longitude: number, path: string][];
 const cityById = new Map(cities.map(city => [city[0], city]));
@@ -23,7 +16,7 @@ type Forecast = {
   daily: { time: string[]; weather_code: number[]; temperature_2m_max: number[]; temperature_2m_min: number[]; precipitation_probability_max: (number | null)[] };
 };
 type Exchange = { cotacaoVenda: number; dataHoraCotacao: string };
-type QuoteState = Partial<Record<'USD' | 'EUR', Exchange | null>>;
+type QuoteState = Record<'USD' | 'EUR', Exchange>;
 
 function weatherLabel(code: number) {
   if (code === 0) return 'Céu limpo';
@@ -86,7 +79,7 @@ function WeatherPanel() {
   }
 
   return (
-    <div className="weather-panel">
+    <div className="weather-panel" data-reveal>
       <div className="weather-map">
         <h3><MapPin size={21} /> Tempo em São Paulo</h3>
         <label htmlFor="forecast-city">Escolha um município</label>
@@ -111,6 +104,7 @@ function WeatherPanel() {
               <strong>{Math.round(weather.current.temperature_2m)} °C</strong>
               <span>{weatherLabel(weather.current.weather_code)}</span>
             </div>
+            {weather.daily.precipitation_probability_max[0] != null && <p className="weather-wind"><Droplets size={17} aria-hidden="true" /> Chance de chuva hoje: {weather.daily.precipitation_probability_max[0]}%</p>}
             <p className="weather-wind"><Wind size={17} /> Vento de {Math.round(weather.current.wind_speed_10m)} km/h · {weather.current.time.slice(11)} (horário local)</p>
             <h4>Próximos três dias</h4>
             <div className="forecast-days">
@@ -136,17 +130,14 @@ function WeatherPanel() {
   );
 }
 
-type PhysicalQuote = { name: string; price: string; date: string };
+type PhysicalQuote = { name: string; market: string; unit: string; price: string; date: string; source: string };
+
 const physicalReference: PhysicalQuote[] = [
-  { name: 'Café arábica (SP)', price: '1.626,26', date: '02/12/2026' },
-  { name: 'Soja (PR)', price: '159,37', date: '02/12/2026' },
-  { name: 'Milho (Campinas/SP)', price: '66,41', date: '09/12/2026' },
+  { name: 'Café arábica', market: 'Franca/SP · Tipo 6 duro', unit: 'saca de 60 kg', price: '1.730,00', date: '09/12/2026', source: 'https://www.agrolink.com.br/cotacoes/sp/franca' },
+  { name: 'Soja', market: 'Paraná', unit: 'saca de 60 kg', price: '161,07', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/soja.aspx' },
+  { name: 'Milho', market: 'Campinas/SP', unit: 'saca de 60 kg', price: '66,42', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/milho.aspx' },
+  { name: 'Boi gordo', market: 'Indicador CEPEA/ESALQ', unit: 'arroba de 15 kg', price: '396,35', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/boi-gordo.aspx' },
 ];
-const cropIcons = [coffeeIcon, soyIcon, cornIcon];
-const cornWidget = 'https://www.tradingview-widget.com/embed-widget/tickers/?locale=br#' + encodeURIComponent(JSON.stringify({
-  symbols: [{ proName: 'BMFBOVESPA:CCM1!', title: 'Milho futuro (B3)' }],
-  colorTheme: 'light', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 90,
-}));
 
 function FarmQuotes() {
   const [physical, setPhysical] = useState(physicalReference);
@@ -165,17 +156,16 @@ function FarmQuotes() {
         const rows = Array.from(document.querySelectorAll('table tbody tr'));
         const date = document.querySelector('table tfoot')?.textContent?.match(/\d{2}\/\d{2}\/\d{4}/)?.[0];
         if (!date || controller.signal.aborted) return;
-        const labels = new Map([['Café', 'Café arábica (SP)'], ['Soja', 'Soja (PR)'], ['Milho', 'Milho (Campinas/SP)']]);
-        const current = new Map<string, PhysicalQuote>();
+        const current = new Map<string, Pick<PhysicalQuote, 'price' | 'date'>>();
         for (const row of rows) {
-          const name = labels.get(row.children[0]?.textContent?.trim() ?? '');
+          const name = row.children[0]?.textContent?.trim();
           const price = row.children[2]?.textContent?.trim();
-          if (name && price && /^\d+(?:\.\d{3})*,\d{2}$/.test(price)) current.set(name, { name, price, date });
+          if ((name === 'Soja' || name === 'Milho') && price && /^\d+(?:\.\d{3})*,\d{2}$/.test(price)) current.set(name, { price, date });
         }
         const orderedDate = (value: string) => value.split('/').reverse().join('');
         setPhysical(previous => previous.map(quote => {
           const next = current.get(quote.name);
-          return next && orderedDate(next.date) >= orderedDate(quote.date) ? next : quote;
+          return next && orderedDate(next.date) >= orderedDate(quote.date) ? { ...quote, ...next } : quote;
         }));
       } catch {
         // Keep the published reference with its original date.
@@ -187,41 +177,30 @@ function FarmQuotes() {
     return () => { controller.abort(); window.clearInterval(timer); };
   }, []);
 
-  return (
-    <>
-      {physical.map(({ name, price, date }, index) => (
-        <article className="market-quote" key={name}>
-          <span className="crop-icon"><img src={cropIcons[index]} alt="" /></span>
-          <div className="market-quote-copy">
-            <h3>{name}</h3>
-            <strong>R$ {price}</strong>
-            <small>Saca de 60 kg · {date}</small>
-          </div>
-        </article>
-      ))}
-    </>
-  );
+  return physical.map(({ name, market, unit, price, date, source }) => (
+    <article className="producer-quote" key={name}>
+      <h3>{name}</h3>
+      <span>{market}</span>
+      <strong>R$ {price}</strong>
+      <small>{unit} · <a href={source} target="_blank" rel="noreferrer" aria-label={`Fonte da cotação de ${name}, ${date}`}>{date}</a></small>
+    </article>
+  ));
 }
 
 const currencies = [
-  { code: 'USD', name: 'Dólar dos EUA', flag: dollarFlag },
-  { code: 'EUR', name: 'Euro', flag: euroFlag },
+  { code: 'USD', name: 'Dólar' },
+  { code: 'EUR', name: 'Euro' },
 ] as const;
-const forexWidgets = currencies.map(({ code, name, flag }) => ({
-  name,
-  flag,
-  source: `https://www.tradingview-widget.com/embed-widget/tickers/?locale=br#${encodeURIComponent(JSON.stringify({
-    symbols: [{ proName: `FX_IDC:${code}BRL`, title: code === 'USD' ? 'Dólar / real' : 'Euro / real' }],
-    colorTheme: 'light', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 90,
-  }))}`,
-}));
 
 function usDate(date: Date) {
   return new Intl.DateTimeFormat('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(date).replace(/\//g, '-');
 }
 
 function CurrencyQuotes() {
-  const [quotes, setQuotes] = useState<QuoteState>({});
+  const [quotes, setQuotes] = useState<QuoteState>({
+    USD: { cotacaoVenda: 5.7344, dataHoraCotacao: '2026-12-10' },
+    EUR: { cotacaoVenda: 6.1834, dataHoraCotacao: '2026-12-10' },
+  });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -247,7 +226,12 @@ function CurrencyQuotes() {
         } catch {
           // Keep the last successful quote with its original date.
         }
-        if (!controller.signal.aborted) setQuotes(previous => ({ ...previous, [code]: quote ?? previous[code] ?? null }));
+        if (!controller.signal.aborted && quote) {
+          const received = quote;
+          setQuotes(previous => received.dataHoraCotacao >= previous[code].dataHoraCotacao
+            ? { ...previous, [code]: received }
+            : previous);
+        }
       }));
     }
 
@@ -256,102 +240,28 @@ function CurrencyQuotes() {
     return () => { controller.abort(); window.clearInterval(timer); };
   }, []);
 
-  return (
-    <>
-      {currencies.map(({ code, name, flag }) => {
-        const quote = quotes[code];
-        return (
-          <article className="market-quote market-quote-ptax" key={code}>
-            <img className="market-flag" src={flag} alt="" />
-            <div className="market-quote-copy">
-              <h3>{name} ({code})</h3>
-              <strong>{quote ? currencyFormat.format(quote.cotacaoVenda) : quote === null ? 'Indisponível' : 'Consultando…'}</strong>
-              {quote && <small>Venda · {shortDate.format(new Date(`${quote.dataHoraCotacao.slice(0, 10)}T12:00:00-03:00`))} às {quote.dataHoraCotacao.slice(11, 16)}</small>}
-            </div>
-          </article>
-        );
-      })}
-    </>
-  );
-}
-
-export function MarketOverview({ children }: { children: ReactNode }) {
-  return (
-    <section className="hero-portal" id="cotacoes">
-      <header className="market-masthead">
-        <div className="market-intro">
-          <h1>Cotações do <span>mercado</span></h1>
-          <p>Acompanhe o agro, o câmbio em tempo real e o mercado futuro.</p>
-        </div>
-        <div className="market-anniversary">
-          <div className="market-landscape" aria-hidden="true" />
-          <div className="market-anniversary-mark">
-            <img src={anniversaryImage} alt="27 anos" fetchPriority="high" width="2172" height="724" />
-            <Wheat aria-hidden="true" />
-          </div>
-        </div>
-      </header>
-      <section className="market-group market-agro" aria-labelledby="agro-market-title">
-        <div className="market-heading">
-          <Leaf className="market-heading-icon" aria-hidden="true" />
-          <h2 id="agro-market-title">Cotações do agro</h2>
-        </div>
-        <div className="market-grid farm-quote-grid"><FarmQuotes /></div>
-      </section>
-      <div className="market-live">
-        <section className="market-group" aria-labelledby="forex-title">
-          <div className="market-heading">
-            <ArrowLeftRight className="market-heading-icon" aria-hidden="true" />
-            <h2 id="forex-title">Câmbio em tempo real</h2>
-            <a href="https://br.tradingview.com/markets/currencies/" target="_blank" rel="noreferrer">TradingView <ExternalLink size={13} aria-hidden="true" /></a>
-          </div>
-          <div className="market-grid forex-grid">
-            {forexWidgets.map(({ name, source, flag }) => (
-              <div className="market-widget" key={name}>
-                <img className="market-flag" src={flag} alt="" />
-                <iframe src={source} title={`Cotação do ${name} frente ao real, TradingView`} />
-              </div>
-            ))}
-          </div>
-        </section>
-        <section className="market-group" aria-labelledby="corn-title">
-          <div className="market-heading">
-            <ChartNoAxesColumnIncreasing className="market-heading-icon" aria-hidden="true" />
-            <h2 id="corn-title">Milho futuro na B3</h2>
-            <a href="https://br.tradingview.com/symbols/BMFBOVESPA-CCM1!/" target="_blank" rel="noreferrer" title="Dados da B3 com 15 minutos de atraso">Atraso de 15 min</a>
-          </div>
-          <div className="market-widget">
-            <ChartNoAxesColumnIncreasing className="market-future-icon" aria-hidden="true" />
-            <iframe src={cornWidget} title="Cotação do milho futuro na B3" />
-          </div>
-        </section>
-      </div>
-      <section className="market-group market-ptax" aria-labelledby="ptax-title">
-        <div className="market-heading">
-          <Landmark className="market-heading-icon" aria-hidden="true" />
-          <div>
-            <h2 id="ptax-title">Últimos boletins PTAX</h2>
-            <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">Banco Central</a>
-          </div>
-        </div>
-        <div className="market-grid ptax-grid"><CurrencyQuotes /></div>
-      </section>
-      <footer className="market-footer">
-        <div className="market-sources" aria-label="Fontes das cotações agrícolas">
-          <a href="https://www.paginarural.com.br/indicadores" target="_blank" rel="noreferrer">Café e soja · CEPEA / Página Rural</a>
-          <a href="https://www.noticiasagricolas.com.br/cotacoes/milho/indicador-cepea-esalq-milho" target="_blank" rel="noreferrer">Milho disponível · CEPEA / Notícias Agrícolas</a>
-        </div>
-        {children}
-      </footer>
-    </section>
-  );
+  return currencies.map(({ code, name }) => {
+    const quote = quotes[code];
+    return (
+      <article className="producer-quote" key={code}>
+        <h3>{name}</h3>
+        <span>PTAX · Venda</span>
+        <strong>{currencyFormat.format(quote.cotacaoVenda)}</strong>
+        <small>{quote.dataHoraCotacao.slice(0, 10).split('-').reverse().join('/')}</small>
+      </article>
+    );
+  });
 }
 
 export function ProducerPortal() {
   return (
-    <section className="container section" id="portal">
-      <h2 className="section-title">Portal do Produtor Rural</h2>
-      <p className="section-description">Consulte a temperatura e a previsão do tempo no seu município.</p>
+    <section className="container section producer-portal" id="portal" aria-labelledby="portal-titulo">
+      <h2 className="section-title" id="portal-titulo">Portal do Produtor</h2>
+      <div id="cotacoes" className="producer-quote-grid" aria-label="Cotações agrícolas e de câmbio" data-reveal>
+        <FarmQuotes />
+        <CurrencyQuotes />
+      </div>
+      <p className="producer-quote-note">Cotações agrícolas de referência, com a data de cada valor. <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">Câmbio · Banco Central</a></p>
       <WeatherPanel />
     </section>
   );
