@@ -1,8 +1,13 @@
 import { memo, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { CloudSun, Droplets, MapPin, Wind } from 'lucide-react';
+import { ArrowLeftRight, ChartNoAxesColumnIncreasing, CloudSun, Droplets, ExternalLink, Landmark, Leaf, MapPin, Wheat, Wind } from 'lucide-react';
 import cityData from './sp-municipios.json';
 import anniversaryImage from '../img/27-anos-dourado.png';
+import coffeeIcon from '../img/cotacao-cafe.png';
+import soyIcon from '../img/cotacao-soja.png';
+import cornIcon from '../img/cotacao-milho.png';
+import dollarFlag from '../img/moeda-eua.png';
+import euroFlag from '../img/moeda-ue.png';
 
 const cities = cityData as [code: string, name: string, latitude: number, longitude: number, path: string][];
 const cityById = new Map(cities.map(city => [city[0], city]));
@@ -137,6 +142,7 @@ const physicalReference: PhysicalQuote[] = [
   { name: 'Soja (PR)', price: '159,37', date: '02/12/2026' },
   { name: 'Milho (Campinas/SP)', price: '66,41', date: '09/12/2026' },
 ];
+const cropIcons = [coffeeIcon, soyIcon, cornIcon];
 const cornWidget = 'https://www.tradingview-widget.com/embed-widget/tickers/?locale=br#' + encodeURIComponent(JSON.stringify({
   symbols: [{ proName: 'BMFBOVESPA:CCM1!', title: 'Milho futuro (B3)' }],
   colorTheme: 'light', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 90,
@@ -183,20 +189,27 @@ function FarmQuotes() {
 
   return (
     <>
-      {physical.map(({ name, price, date }) => (
+      {physical.map(({ name, price, date }, index) => (
         <article className="market-quote" key={name}>
-          <h3>{name}</h3>
-          <strong>R$ {price}</strong>
-          <small>Saca de 60 kg · {date}</small>
+          <span className="crop-icon"><img src={cropIcons[index]} alt="" /></span>
+          <div className="market-quote-copy">
+            <h3>{name}</h3>
+            <strong>R$ {price}</strong>
+            <small>Saca de 60 kg · {date}</small>
+          </div>
         </article>
       ))}
     </>
   );
 }
 
-const currencies = [{ code: 'USD', name: 'Dólar dos EUA' }, { code: 'EUR', name: 'Euro' }] as const;
-const forexWidgets = currencies.map(({ code, name }) => ({
+const currencies = [
+  { code: 'USD', name: 'Dólar dos EUA', flag: dollarFlag },
+  { code: 'EUR', name: 'Euro', flag: euroFlag },
+] as const;
+const forexWidgets = currencies.map(({ code, name, flag }) => ({
   name,
+  flag,
   source: `https://www.tradingview-widget.com/embed-widget/tickers/?locale=br#${encodeURIComponent(JSON.stringify({
     symbols: [{ proName: `FX_IDC:${code}BRL`, title: code === 'USD' ? 'Dólar / real' : 'Euro / real' }],
     colorTheme: 'light', isTransparent: true, locale: 'br', showSymbolLogo: false, width: '100%', height: 90,
@@ -245,13 +258,16 @@ function CurrencyQuotes() {
 
   return (
     <>
-      {currencies.map(({ code, name }) => {
+      {currencies.map(({ code, name, flag }) => {
         const quote = quotes[code];
         return (
           <article className="market-quote market-quote-ptax" key={code}>
-            <h3>{name} ({code})</h3>
-            <strong>{quote ? currencyFormat.format(quote.cotacaoVenda) : quote === null ? 'Indisponível' : 'Consultando…'}</strong>
-            {quote && <small>Venda · {shortDate.format(new Date(`${quote.dataHoraCotacao.slice(0, 10)}T12:00:00-03:00`))} às {quote.dataHoraCotacao.slice(11, 16)}</small>}
+            <img className="market-flag" src={flag} alt="" />
+            <div className="market-quote-copy">
+              <h3>{name} ({code})</h3>
+              <strong>{quote ? currencyFormat.format(quote.cotacaoVenda) : quote === null ? 'Indisponível' : 'Consultando…'}</strong>
+              {quote && <small>Venda · {shortDate.format(new Date(`${quote.dataHoraCotacao.slice(0, 10)}T12:00:00-03:00`))} às {quote.dataHoraCotacao.slice(11, 16)}</small>}
+            </div>
           </article>
         );
       })}
@@ -263,22 +279,36 @@ export function MarketOverview({ children }: { children: ReactNode }) {
   return (
     <section className="hero-portal" id="cotacoes">
       <header className="market-masthead">
-        <h1>Cotações do <span>mercado</span></h1>
-        <img src={anniversaryImage} alt="27 anos" fetchPriority="high" width="2172" height="724" />
+        <div className="market-intro">
+          <h1>Cotações do <span>mercado</span></h1>
+          <p>Acompanhe o agro, o câmbio em tempo real e o mercado futuro.</p>
+        </div>
+        <div className="market-anniversary">
+          <div className="market-landscape" aria-hidden="true" />
+          <div className="market-anniversary-mark">
+            <img src={anniversaryImage} alt="27 anos" fetchPriority="high" width="2172" height="724" />
+            <Wheat aria-hidden="true" />
+          </div>
+        </div>
       </header>
-      <section className="market-group" aria-labelledby="agro-market-title">
-        <h2 id="agro-market-title">Cotações do agro</h2>
+      <section className="market-group market-agro" aria-labelledby="agro-market-title">
+        <div className="market-heading">
+          <Leaf className="market-heading-icon" aria-hidden="true" />
+          <h2 id="agro-market-title">Cotações do agro</h2>
+        </div>
         <div className="market-grid farm-quote-grid"><FarmQuotes /></div>
       </section>
       <div className="market-live">
         <section className="market-group" aria-labelledby="forex-title">
           <div className="market-heading">
+            <ArrowLeftRight className="market-heading-icon" aria-hidden="true" />
             <h2 id="forex-title">Câmbio em tempo real</h2>
-            <a href="https://br.tradingview.com/markets/currencies/" target="_blank" rel="noreferrer">TradingView</a>
+            <a href="https://br.tradingview.com/markets/currencies/" target="_blank" rel="noreferrer">TradingView <ExternalLink size={13} aria-hidden="true" /></a>
           </div>
           <div className="market-grid forex-grid">
-            {forexWidgets.map(({ name, source }) => (
+            {forexWidgets.map(({ name, source, flag }) => (
               <div className="market-widget" key={name}>
+                <img className="market-flag" src={flag} alt="" />
                 <iframe src={source} title={`Cotação do ${name} frente ao real, TradingView`} />
               </div>
             ))}
@@ -286,18 +316,23 @@ export function MarketOverview({ children }: { children: ReactNode }) {
         </section>
         <section className="market-group" aria-labelledby="corn-title">
           <div className="market-heading">
+            <ChartNoAxesColumnIncreasing className="market-heading-icon" aria-hidden="true" />
             <h2 id="corn-title">Milho futuro na B3</h2>
             <a href="https://br.tradingview.com/symbols/BMFBOVESPA-CCM1!/" target="_blank" rel="noreferrer" title="Dados da B3 com 15 minutos de atraso">Atraso de 15 min</a>
           </div>
           <div className="market-widget">
+            <ChartNoAxesColumnIncreasing className="market-future-icon" aria-hidden="true" />
             <iframe src={cornWidget} title="Cotação do milho futuro na B3" />
           </div>
         </section>
       </div>
-      <section className="market-group" aria-labelledby="ptax-title">
+      <section className="market-group market-ptax" aria-labelledby="ptax-title">
         <div className="market-heading">
-          <h2 id="ptax-title">Últimos boletins PTAX</h2>
-          <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">Banco Central</a>
+          <Landmark className="market-heading-icon" aria-hidden="true" />
+          <div>
+            <h2 id="ptax-title">Últimos boletins PTAX</h2>
+            <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">Banco Central</a>
+          </div>
         </div>
         <div className="market-grid ptax-grid"><CurrencyQuotes /></div>
       </section>
