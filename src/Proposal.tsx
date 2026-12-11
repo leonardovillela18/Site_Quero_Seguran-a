@@ -243,8 +243,9 @@ function FairCalendar() {
   const { month, items } = events[selectedMonth];
 
   return (
-    <section className="section" id="eventos" aria-label="Eventos e feiras de 2027">
+    <section className="section" id="eventos" aria-labelledby="eventos-titulo">
       <div className="container">
+        <h2 className="section-title" id="eventos-titulo">Eventos e Feiras</h2>
         <div className="fair-calendar" data-reveal>
           <div className="fair-months" role="group" aria-label="Meses com eventos em 2027">
             {events.map(({ month: label, number }, index) => (
