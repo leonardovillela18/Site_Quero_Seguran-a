@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build",
+    "build": "tsc --noEmit && vite build",
     "lint": "tsc --noEmit",
-    "build:streamlit": "tsc -b && vite build --base=./ --outDir static/site"
+    "build:streamlit": "tsc --noEmit && vite build --base=./ --outDir static/site",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",

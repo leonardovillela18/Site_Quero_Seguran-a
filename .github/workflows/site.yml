@@ -1,0 +1,84 @@
+name: Site Quero Segurança
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publicar a versão na Hostinger
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.24.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test --if-present
+      - run: npm run build
+      - run: python3 scripts/hostinger.py validate dist
+
+  production:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production
+    concurrency:
+      group: quero-seguranca-hostinger-production
+      cancel-in-progress: false
+    env:
+      RELEASE: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Confirmar ativação do pipeline
+        if: vars.HOSTINGER_DEPLOY_ENABLED != 'true'
+        run: exit 1
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.24.0'
+          cache: npm
+      - run: npm ci
+      - name: Compilar versão com caminhos próprios
+        env:
+          VITE_GOOGLE_MAPS_KEY: ${{ secrets.VITE_GOOGLE_MAPS_KEY }}
+          VITE_GOOGLE_PLACE_ID: ${{ vars.VITE_GOOGLE_PLACE_ID }}
+        run: npm run build -- --base="/_qs-releases/$RELEASE/"
+      - name: Validar artefatos de produção
+        run: python3 scripts/hostinger.py validate dist --release "$RELEASE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: site-${{ env.RELEASE }}
+          path: dist/
+          if-no-files-found: error
+      - name: Publicar e verificar por HTTPS
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+        run: python3 scripts/hostinger.py publish dist --release "$RELEASE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && hashFiles('previous-index.html') != ''
+        with:
+          name: rollback-${{ env.RELEASE }}
+          path: previous-index.html
+          if-no-files-found: error

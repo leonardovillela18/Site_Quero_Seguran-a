@@ -1,5 +1,7 @@
 # Quero Segurança — publicação no Streamlit
 
+Para desenvolvimento local, migração e publicação na Hostinger, consulte [docs/DEPLOY.md](docs/DEPLOY.md).
+
 O site continua sendo desenvolvido em React e Vite. O arquivo `_app.py` carrega no Streamlit a versão compilada em `static/site`, que deve ser enviada ao GitHub junto com os demais arquivos do projeto.
 
 ## Publicar
