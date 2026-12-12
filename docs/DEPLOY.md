@@ -79,7 +79,7 @@ Header always set Cache-Control "no-store"
 
 ## Git e GitHub Actions
 
-Revise `git status`, `git diff` e a lista de arquivos do commit. Use `git add` com caminhos explícitos e `git commit -m "Prepara deploy do site na Hostinger"`. Envie a branch ou abra PR após autorização. Quando integrado à `main`, PRs e pushes executam validação. A publicação exige disparo manual e o ambiente `production`.
+Revise `git status`, `git diff` e a lista de arquivos do commit. Use `git add` com caminhos explícitos e `git commit -m "Prepara deploy do site na Hostinger"`. Envie a branch ou abra PR após autorização. PRs com destino à `main` só executam validação. Pushes e execuções manuais na `main` também podem publicar no ambiente `production`.
 
 No GitHub, abra **Settings → Environments → New environment**, crie `production` e limite a branch à `main`. Configure revisores quando disponíveis no plano. Dentro do ambiente, abra **Environment secrets → Add secret** e cadastre:
 
@@ -92,9 +92,15 @@ No GitHub, abra **Settings → Environments → New environment**, crie `product
 | `FTP_REMOTE_DIR` | Raiz confirmada via FTPS, `/` apenas se a auditoria confirmar |
 | `VITE_GOOGLE_MAPS_KEY` | Opcional, chave de navegador restrita |
 
-Em **Environment variables**, cadastre `VITE_GOOGLE_PLACE_ID` se usar a chave opcional. Após validar o primeiro corte e obter aprovação, cadastre `HOSTINGER_DEPLOY_ENABLED=true`. O workflow exige que a versão inicial já esteja ativa. Em **Actions → Site Quero Segurança → Run workflow**, selecione `main` e marque **Publicar a versão na Hostinger** para publicar. Sem essa opção, o workflow só compila e valida.
+Cadastre `VITE_GOOGLE_PLACE_ID` em **Environment variables** se quiser consultar a nota, o total e o link de avaliações em tempo real com a chave opcional. O site já exibe a nota registrada, os depoimentos e o link público sem essas configurações.
 
-O runner valida os artefatos, envia somente os recursos permitidos para uma pasta nova, compara cada recurso por HTTPS e troca a entrada com renomeação FTPS. O workflow serializa publicações, guarda o artefato da build e registra a entrada anterior para recuperação. As versões anteriores ficam disponíveis. Se falhar antes da troca, confira status do runner, credenciais, diretório, certificado, permissão, tipos de conteúdo, cache e espaço disponível. Se falhar durante a troca ou após ela, consulte a entrada ativa por FTPS e por HTTPS. Uma falha do runner pode ocorrer depois de o arquivo de entrada já ter mudado. Pause novas execuções enquanto recupera a versão anterior.
+1. Para o primeiro deploy pelo Actions após a migração, deixe `HOSTINGER_AUTO_DEPLOY_ENABLED` ausente ou com valor `false` em **Settings → Secrets and variables → Actions → Variables**, no nível do repositório.
+2. Defina `HOSTINGER_DEPLOY_ENABLED=true` no ambiente `production`. Em **Actions → Site Quero Segurança → Run workflow**, selecione `main` e marque **Publicar a versão na Hostinger**. Com a opção desmarcada, a execução só compila e valida.
+3. Após confirmar o sucesso do deploy manual, defina `HOSTINGER_AUTO_DEPLOY_ENABLED=true` no repositório. Os próximos pushes na `main` poderão publicar enquanto `HOSTINGER_DEPLOY_ENABLED` estiver ativo. Para bloquear publicações manuais e automáticas, defina `HOSTINGER_DEPLOY_ENABLED=false`.
+
+O runner valida os artefatos, verifica os recursos na pasta da nova versão por HTTPS e troca `_qs-current.html` com renomeação FTPS. O workflow serializa publicações e guarda a build e a entrada anterior como artefatos. O script prepara e verifica uma cópia remota da entrada anterior antes da troca. Em caso de falha durante ou após a ativação, ele reconecta por FTPS, confirma a entrada ativa e restaura a cópia anterior quando a entrada ainda é a desta publicação. A execução registra a falha mesmo se a restauração for bem-sucedida. Se o runner for encerrado abruptamente, confira a entrada ativa e use o artefato de rollback se necessário.
+
+Cada publicação usa URLs novas para seus recursos, então arquivos em cache de versões anteriores continuam associados àquelas versões. A home deve responder com `Cache-Control: no-store`. O script compara o HTML com e sem parâmetro, incluindo uma solicitação comum para `/`. Se a CDN devolver HTML divergente, o deploy falha e tenta restaurar a entrada. Se a restauração for confirmada por FTPS mas a CDN continuar entregando HTML divergente, confira os cabeçalhos e, se necessário, invalide o cache de `/` no hPanel antes de tentar novamente. [Como funciona o cache da Hostinger CDN](https://www.hostinger.com/support/how-hostinger-cdn-caching-works/)
 
 ## Rollback
 

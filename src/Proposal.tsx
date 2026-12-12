@@ -3,12 +3,12 @@ import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Tractor, UsersRound, W
 import { company, segments } from './data';
 import { SectionWave } from './SectionWave';
 import { Photo } from './Photo';
-import altaCafeLogo from '../img/eventos/Alta Café.png';
-import coffeeShowLogo from '../img/eventos/Coffee Show.png';
-import expoCafeLogo from '../img/eventos/ExpoCafé.jpeg';
-import farmersShowLogo from "../img/eventos/Farmers'Show.jpeg";
+import altaCafeLogo from '../img/eventos/alta-cafe.png';
+import coffeeShowLogo from '../img/eventos/coffee-show.png';
+import expoCafeLogo from '../img/eventos/expo-cafe.jpeg';
+import farmersShowLogo from "../img/eventos/farmers-show.jpeg";
 import fetecLogo from '../img/eventos/Fetec.jpeg';
-import simCafeLogo from '../img/eventos/SimCafé.jpeg';
+import simCafeLogo from '../img/eventos/sim-cafe.jpeg';
 import companyFrontPhoto from '../img/frente_emp.jpeg';
 
 const photo = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1800&q=85`;

@@ -1,4 +1,4 @@
-"""Read-only FTPS backup and manually authorized static release publishing."""
+"""Read-only FTPS backup and static release publishing."""
 
 import argparse
 import ftplib
@@ -23,6 +23,7 @@ from urllib.request import Request, urlopen
 
 
 ORIGIN = "https://queroseguranca.com.br"
+PUBLISH_HOST = "srv1530.hstgr.io"
 ENTRY = "_qs-current.html"
 RELEASES = "_qs-releases"
 ASSET = re.compile(r"(assets|images)/[A-Za-z0-9_.-]+")
@@ -92,8 +93,11 @@ def connect(host, port, username, password, root):
         raise
 
 
-def verify_http(path, expected, expected_types, image=False):
-    request = Request(ORIGIN + path, headers={"Cache-Control": "no-cache", "Accept-Encoding": "identity"})
+def verify_http(path, expected, expected_types, image=False, revalidate=True):
+    headers = {"Accept-Encoding": "identity"}
+    if revalidate:
+        headers["Cache-Control"] = "no-cache"
+    request = Request(ORIGIN + path, headers=headers)
     with urlopen(request, timeout=30) as response:
         if response.url != request.full_url or response.headers.get_content_type() not in expected_types:
             raise ValueError(f"URL ou Content-Type inesperado: {path}")
@@ -114,7 +118,8 @@ def verify_http(path, expected, expected_types, image=False):
             ):
                 raise ValueError(f"Resposta sem assinatura de imagem válida: {path}")
         elif response.read(len(expected) + 1) != expected:
-            raise ValueError(f"Conteúdo diferente do artefato: {path}")
+            cache_status = response.headers.get("x-hcdn-cache-status", "ausente")
+            raise ValueError(f"Conteúdo diferente do artefato: {path} (cache CDN: {cache_status})")
 
 
 def upload_resources(ftp, release, files, resume=False):
@@ -308,31 +313,74 @@ def first_publish(open_connection, baseline, release, entry, files):
         raise
 
 
-def publish(ftp, directory, release, entry, files):
-    current = io.BytesIO()
-    ftp.retrbinary(f"RETR {ENTRY}", current.write)
-    parser = EntryReferences()
-    parser.feed(current.getvalue().decode("utf-8"))
-    if not re.fullmatch(
-        rf"/{RELEASES}/[0-9a-f]{{40}}-[1-9][0-9]*-[1-9][0-9]*/assets/[A-Za-z0-9_.-]+\.js",
-        parser.references.get("js", ""),
-    ):
-        raise ValueError("A entrada ativa não corresponde a uma versão do novo site")
-    verify_http(f"/?qs-check={release}", current.getvalue(), {"text/html"})
-    verify_http("/", current.getvalue(), {"text/html"})
+def verify_home(entry):
+    verify_http(f"/?qs-check={time.time_ns()}", entry, {"text/html"})
+    verify_http("/", entry, {"text/html"}, revalidate=False)
 
-    upload_resources(ftp, release, files)
 
-    (directory.parent / "previous-index.html").write_bytes(current.getvalue())
-    temporary = f"_qs-pending-{release}.html"
-    ftp.storbinary(f"STOR {temporary}", io.BytesIO(entry))
-    staged = io.BytesIO()
-    ftp.retrbinary(f"RETR {temporary}", staged.write)
-    if staged.getvalue() != entry:
-        raise ValueError("A entrada enviada difere da build")
-    ftp.rename(temporary, ENTRY)
-    verify_http(f"/?qs-check=activated-{release}", entry, {"text/html"})
-    verify_http("/", entry, {"text/html"})
+def restore_entry(open_connection, rollback, previous, entry):
+    with open_connection() as ftp:
+        active = retrieve(ftp, ENTRY)
+        if active == previous:
+            return
+        if active != entry:
+            raise ValueError("A entrada ativa mudou. Restauração automática interrompida.")
+        if retrieve(ftp, rollback) != previous:
+            raise ValueError("A cópia remota para restauração diverge da entrada anterior.")
+        try:
+            ftp.rename(rollback, ENTRY)
+        except (ftplib.Error, OSError, EOFError) as error:
+            # Confirm the result even if the server applied the rename and lost the reply.
+            ftp.close()
+            with open_connection() as check:
+                if retrieve(check, ENTRY) != previous:
+                    raise error
+            return
+        if retrieve(ftp, ENTRY) != previous:
+            raise ValueError("O servidor não confirmou a restauração da entrada anterior.")
+
+
+def publish(open_connection, directory, release, entry, files):
+    pending = f".qs-pending-{release}"
+    rollback = f".qs-rollback-entry-{release}"
+    activation_attempted = False
+    try:
+        with open_connection() as ftp:
+            previous = retrieve(ftp, ENTRY)
+            parser = EntryReferences()
+            parser.feed(previous.decode("utf-8"))
+            if not re.fullmatch(
+                rf"/{RELEASES}/[0-9a-f]{{40}}-[1-9][0-9]*-[1-9][0-9]*/assets/[A-Za-z0-9_.-]+\.js",
+                parser.references.get("js", ""),
+            ):
+                raise ValueError("A entrada ativa não corresponde a uma versão do novo site")
+            verify_home(previous)
+            (directory.parent / "previous-index.html").write_bytes(previous)
+
+            upload_resources(ftp, release, files)
+            checked_upload(ftp, pending, entry)
+            checked_upload(ftp, rollback, previous)
+            if retrieve(ftp, ENTRY) != previous:
+                raise ValueError("A entrada ativa mudou durante a preparação. Publicação interrompida.")
+            activation_attempted = True
+            ftp.rename(pending, ENTRY)
+            if retrieve(ftp, ENTRY) != entry:
+                raise ValueError("O servidor não confirmou a ativação da nova entrada.")
+        verify_home(entry)
+    except (Exception, KeyboardInterrupt) as publish_error:
+        if activation_attempted:
+            try:
+                restore_entry(open_connection, rollback, previous, entry)
+            except Exception as rollback_error:
+                raise ValueError(f"Falha na publicação ({publish_error}). "
+                                 f"Restauração FTPS pendente: {rollback_error}") from publish_error
+            try:
+                verify_home(previous)
+            except Exception as http_error:
+                raise ValueError(f"Falha na publicação ({publish_error}). Entrada anterior confirmada "
+                                 f"via FTPS, mas a verificação HTTPS falhou: {http_error}") from publish_error
+            print("Entrada anterior confirmada via FTPS e HTTPS.", flush=True)
+        raise
     print(f"Versão ativa e verificada: {release}")
 
 
@@ -591,11 +639,16 @@ def main():
         settings = {name: os.environ.get(name) for name in required}
         if not all(settings.values()):
             raise ValueError("Configure as cinco variáveis FTPS no ambiente production")
-        with connect(
-            settings["FTP_HOST"], int(settings["FTP_PORT"]), settings["FTP_USERNAME"],
-            settings["FTP_PASSWORD"], settings["FTP_REMOTE_DIR"],
-        ) as ftp:
-            publish(ftp, args.directory, args.release, entry, files)
+        if settings["FTP_HOST"] != PUBLISH_HOST:
+            raise ValueError(f"Configure FTP_HOST como {PUBLISH_HOST} para validar o certificado FTPS")
+
+        def open_connection():
+            return connect(
+                PUBLISH_HOST, int(settings["FTP_PORT"]), settings["FTP_USERNAME"],
+                settings["FTP_PASSWORD"], settings["FTP_REMOTE_DIR"],
+            )
+
+        publish(open_connection, args.directory, args.release, entry, files)
 
 
 if __name__ == "__main__":
