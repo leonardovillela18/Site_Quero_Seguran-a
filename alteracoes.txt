@@ -1,0 +1,23 @@
+tela principal:
+- aumenta "4 de janeiro de 2027"
+- colocar o Armazém ao lado de AO
+
+tela de cotações:
+- colocar ícones nas informações para identificação
+
+tela de serviços:
+- colocar sirene com áudio
+- trocar imagens
+
+tela de linha do tempo:
+- colocar as imagens
+
+Proteção do campo ao armazém
+- colocar os 3 pilares juntos com a informação
+
+Avaliações
+- colocar igual a imagem do google
+- ícone reclame aqui
+
+Eventos
+- colocar datas dos eventos embaixo

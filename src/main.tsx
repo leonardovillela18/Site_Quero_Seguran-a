@@ -1,6 +1,7 @@
+import sirenAudio from '../img/servicos/sirene.mp3';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X, Siren, ShieldCheck } from 'lucide-react';
 import { services, company, budgetWhatsapp } from './data';
 import './style.css';
 import { SocialAndReviews, SiteInteractions } from './Extras';
@@ -103,6 +104,28 @@ function useScrollReveal() {
   }, []);
 }
 function SectionTitle({children}:{children:React.ReactNode}){return <h2 className="section-title">{children}</h2>}
+function SirenButton() {
+  const audio = React.useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function toggle() {
+    const sound = audio.current;
+    if (!sound) return;
+    if (!sound.paused) {
+      sound.pause();
+      sound.currentTime = 0;
+      return;
+    }
+    setFailed(false);
+    try { await sound.play(); } catch { setFailed(true); }
+  }
+  return <>
+    <audio ref={audio} src={sirenAudio} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+    <button type="button" className="siren" onClick={toggle}><Siren size={19} aria-hidden="true"/>{playing ? 'Parar sirene' : 'Escute nossa sirene'}</button>
+    {failed && <p role="alert">Não foi possível tocar a sirene.</p>}
+  </>;
+}
+
 function App() {
   useScrollReveal();
   return <>
@@ -120,11 +143,12 @@ function App() {
         <p>Usamos inteligência artificial para identificar situações suspeitas nas entradas, nos galpões, nos terreirões e na sede da propriedade. Desenvolvemos soluções para empresas, indústrias, propriedades rurais e armazéns.</p>
         <div className="service-grid">
           {services.map(service => (
-            <a className="service-card" href="#contato" key={service.title}>
+            <article className="service-card" key={service.title}>
               <Photo {...service.image} alt="" loading="lazy" />
-              <div><h3>{service.title}</h3><span className="circle"><ArrowRight size={19}/></span></div>
+              <div><h3><a href="#contato">{service.title}</a></h3><span className="circle"><ArrowRight size={19}/></span></div>
               <p>{service.description}</p>
-            </a>
+              {service.siren && <SirenButton/>}
+            </article>
           ))}
         </div>
       </section>
@@ -141,6 +165,8 @@ function App() {
     </main>
     <FloatingWhatsApp />
     <SectionWave footer />
-    <footer><div className="container footer-grid"><div><Logo/><p>27 anos de história. Uma nova geração, o mesmo compromisso com a segurança.</p></div><div><h4>Navegação</h4>{nav.map(([n,u])=><a key={u} href={u}>{n}</a>)}</div><div><h4>Soluções</h4>{services.map(s=><a key={s.title} href="#solucoes">{s.title}</a>)}</div><div><h4>Contato</h4><a href={company.whatsapp}>{company.phone}</a><a href={'mailto:'+company.email}>{company.email}</a><a className="footer-contact" href={budgetWhatsapp}>Pedir orçamento no WhatsApp</a></div></div><div className="container copyright">© 2026 Quero Segurança (Barão). Todos os direitos reservados.</div></footer><SiteInteractions/></>}
+    <footer><div className="container footer-grid"><div><Logo/><p>27 anos de história. Uma nova geração, o mesmo compromisso com a segurança.</p></div><div><h4>Navegação</h4>{nav.map(([n,u])=><a key={u} href={u}>{n}</a>)}</div><div><h4>Soluções</h4>{services.map(s=><a key={s.title} href="#solucoes">{s.title}</a>)}</div><div><h4>Contato</h4><a href={company.whatsapp}>{company.phone}</a><a href={'mailto:'+company.email}>{company.email}</a><a className="footer-contact" href={budgetWhatsapp}>Pedir orçamento no WhatsApp</a></div></div><div className="container copyright">© 2026 Quero Segurança (Barão). Todos os direitos reservados.
+      {window.location.protocol === 'https:' && <span className="secure-site"><ShieldCheck size={18}/>Site seguro · Conexão criptografada via HTTPS</span>}
+    </div></footer><SiteInteractions/></>}
 
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);

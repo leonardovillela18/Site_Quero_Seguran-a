@@ -1,3 +1,6 @@
+import fogImage from '../img/servicos/gerador_neblina.jpeg';
+import alarmImage from '../img/servicos/cameras_intligentes.jpg';
+import cameraImage from '../img/servicos/inteligencia_artificial.png';
 import { Camera, ShieldCheck, Fence, CloudFog, Tractor, Building2, Sun, Warehouse, HardHat, Building, House } from 'lucide-react';
 
 export const company = { phone: '(16) 99362-3232', whatsapp: 'https://wa.me/5516993623232', instagram: 'https://www.instagram.com/queroseguranca/', email: 'contato@queroseguranca.com', addresses: ['Matriz: Avenida Doutor Paulo Borges de Oliveira, 1605 – Ituverava/SP', 'Filial: Rua Camargo MMDC, 5901 – Vila Santa Terezinha – Franca/SP'] };
@@ -8,26 +11,26 @@ const servicePhoto = (id: string, local: string) => ({
   fallback: `${import.meta.env.BASE_URL}images/${local}.jpg`,
 });
 const servicePhotos = {
-  camera: servicePhoto('1557597774-9d273605dfa9', 'parceiro-indicador-detalhe'),
-  alarm: servicePhoto('1582139329536-e7284fece509', 'monitoramento'),
+  camera: { src: cameraImage },
+  alarm: { src: alarmImage },
   sensor: servicePhoto('1558618666-fcd25c85cd64', 'parceiro-indicador'),
-  fog: servicePhoto('1485236715568-ddc5ee6ca227', 'demonstracao'),
+  fog: { src: fogImage },
   farm: servicePhoto('1500382017468-9049fed747ef', 'carrossel-fazenda'),
   warehouse: servicePhoto('1586528116311-ad8dd3c8310d', 'projeto-campo-armazem'),
 };
 
 export const services = [
   {
+    title: 'Câmeras inteligentes, alarmes e sensores', image: servicePhotos.alarm, icon: Camera, siren: true,
+    description: 'Sirene de alerta, câmeras e cabo sensor microfônico para proteger acessos e perímetros.',
+    details: 'O cabo sensor microfônico detecta vibrações no perímetro. Câmeras e alarmes complementam essa cobertura. Quando há uma detecção, o sistema pode enviar um alerta para avaliação e acionar a sirene de acordo com o projeto.',
+    gallery: [servicePhotos.alarm, servicePhotos.camera, servicePhotos.sensor],
+  },
+  {
     title: 'Inteligência artificial aplicada à prevenção', image: servicePhotos.camera, icon: ShieldCheck,
     description: 'Monitoramento 24h com inteligência artificial para detectar situações suspeitas.',
     details: 'As câmeras são integradas à central de monitoramento. A análise de vídeo ajuda a identificar movimentações que merecem atenção e fornece contexto para a equipe avaliar a ocorrência e acionar o protocolo combinado com o cliente.',
     gallery: [servicePhotos.camera, servicePhotos.sensor],
-  },
-  {
-    title: 'Câmeras inteligentes, alarmes e sensores', image: servicePhotos.alarm, icon: Camera,
-    description: 'Sirene de alerta, câmeras e cabo sensor microfônico para proteger acessos e perímetros.',
-    details: 'O cabo sensor microfônico detecta vibrações no perímetro. Câmeras e alarmes complementam essa cobertura. Quando há uma detecção, o sistema pode enviar um alerta para avaliação e acionar a sirene de acordo com o projeto.',
-    gallery: [servicePhotos.alarm, servicePhotos.camera, servicePhotos.sensor],
   },
   {
     title: 'Gerador de neblina e recursos de proteção', image: servicePhotos.fog, icon: CloudFog,

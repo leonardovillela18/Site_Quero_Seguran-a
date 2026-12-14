@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Tractor, UsersRound, Warehouse } from 'lucide-react';
+import { CalendarDays, MapPin, Tractor, UsersRound, Warehouse } from 'lucide-react';
 import { company, segments } from './data';
 import { SectionWave } from './SectionWave';
 import { Photo } from './Photo';
@@ -11,6 +11,16 @@ import fetecLogo from '../img/eventos/Fetec.jpeg';
 import simCafeLogo from '../img/eventos/sim-cafe.jpeg';
 import companyFrontPhoto from '../img/frente_emp.jpeg';
 
+import year2017 from '../img/tempo/2017.png';
+import year2020 from '../img/tempo/2020.png';
+import year2023 from '../img/tempo/2023.png';
+import year2024 from '../img/tempo/2024.png';
+import year2026 from '../img/tempo/2026.png';
+import year2027 from '../img/tempo/2027.png';
+import pillar1 from '../img/3_pilares/pilar 1.png';
+import pillar2 from '../img/3_pilares/pilar 2.png';
+import pillar3 from '../img/3_pilares/pilar 3.png';
+
 const photo = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1800&q=85`;
 const facilityPhoto = (name: string) => `${import.meta.env.BASE_URL}images/${name}.jpg`;
 const farmPhoto = photo('1500382017468-9049fed747ef');
@@ -18,24 +28,6 @@ const coffeePhoto = photo('1447933601403-0c6688de566e');
 const truckPhoto = photo('1601584115197-04ecc0da31d7');
 const monitoringPhoto = facilityPhoto('central-monitoramento-empresa');
 const projectPhoto = facilityPhoto('projeto-campo-armazem');
-const chain = [
-  {
-    title: 'A fazenda', image: facilityPhoto('carrossel-fazenda'),
-    alt: 'Lavoura de café e terreirões de secagem ao lado dos galpões da fazenda',
-    description: 'A proteção começa na propriedade. O projeto considera entradas, lavouras, sedes, galpões e terreirões para acompanhar a movimentação e proteger os pontos mais importantes de cada fazenda.',
-  },
-  {
-    title: 'O café', image: facilityPhoto('carrossel-cafe'),
-    alt: 'Xícara com o logotipo da Quero Segurança cercada por grãos de café',
-    description: 'Da secagem à armazenagem, cada etapa exige atenção. Monitoramento e controle de acesso ajudam a cuidar dos lotes e a identificar situações suspeitas durante a rotina da produção.',
-  },
-  {
-    title: 'O transporte', image: facilityPhoto('carrossel-transporte'),
-    alt: 'Caminhão chegando ao armazém com carro de escolta e símbolos de rastreamento e seguro',
-    description: 'Escolta, rastreamento satelital e seguro de carga fazem parte da proteção no trajeto até o armazém. O monitoramento acompanha rotas, paradas e chegadas.',
-  },
-];
-
 const milestones = [
   {
     year: '2000',
@@ -49,12 +41,12 @@ const milestones = [
     ],
   },
   { year: '2008', title: 'Expansão para Guaíra', image: facilityPhoto('showroom'), caption: 'Imagem ilustrativa de uma unidade comercial', events: ['Abertura da filial em Guaíra.'] },
-  { year: '2017', title: 'Uma nova sede', image: photo('1486406146926-c627a92ad1ab'), fallback: facilityPhoto('showroom'), caption: 'Imagem ilustrativa de sede empresarial', events: ['Mudança da empresa para Ituverava, com foco no crescimento regional.'] },
-  { year: '2020', title: 'Proteção inteligente', image: photo('1557597774-9d273605dfa9'), fallback: facilityPhoto('parceiro-indicador-detalhe'), caption: 'Imagem ilustrativa de segurança eletrônica', events: ['Início dos serviços com proteção inteligente.'] },
-  { year: '2023', title: 'Expansão para Franca', image: photo('1540575467063-178a50c2df87'), fallback: facilityPhoto('carrossel-cafe'), caption: 'Imagem ilustrativa', events: ['Abertura da filial em Franca para ampliar a atuação em 12 estados.', 'Início da participação como expositora em feiras do café e na ANDAV.'] },
-  { year: '2024', title: 'Presença em Ribeirão Preto', image: facilityPhoto('reunioes'), caption: 'Imagem ilustrativa de espaço corporativo', events: ['Mudança dos diretores para Ribeirão Preto.'] },
-  { year: '2026', title: 'Novas instalações', image: monitoringPhoto, caption: 'Central de monitoramento da Quero Segurança', events: ['Inauguração do showroom, sala de reuniões e espaços para demonstração do gerador de neblina e do cabo sensor microfônico.', 'Central com 15 monitores profissionais, cinco baias de trabalho, porta blindada e controle de acesso por reconhecimento facial.', 'Filiação e patrocínio à AMSC.'] },
-  { year: '2027', title: 'Do campo ao armazém', image: truckPhoto, fallback: facilityPhoto('carrossel-transporte'), caption: 'Imagem ilustrativa de transporte de cargas', events: ['Lançamento do Projeto Seguro do Campo ao Armazém, previsto para 4 de janeiro.', 'Participação prevista em seis feiras, com monitoramento dos eventos.'] },
+  { year: '2017', title: 'Uma nova sede', image: year2017, caption: 'Uma nova sede', events: ['Mudança da empresa para Ituverava, com foco no crescimento regional.'] },
+  { year: '2020', title: 'Proteção inteligente', image: year2020, caption: 'Proteção inteligente', events: ['Início dos serviços com proteção inteligente.'] },
+  { year: '2023', title: 'Expansão para Franca', image: year2023, caption: 'Expansão para Franca', events: ['Abertura da filial em Franca para ampliar a atuação em 12 estados.', 'Início da participação como expositora em feiras do café e na ANDAV.'] },
+  { year: '2024', title: 'Presença em Ribeirão Preto', image: year2024, caption: 'Presença em Ribeirão Preto', events: ['Mudança dos diretores para Ribeirão Preto.'] },
+  { year: '2026', title: 'Novas instalações', image: year2026, caption: 'Novas instalações', events: ['Inauguração do showroom, sala de reuniões e espaços para demonstração do gerador de neblina e do cabo sensor microfônico.', 'Central com 15 monitores profissionais, cinco baias de trabalho, porta blindada e controle de acesso por reconhecimento facial.', 'Filiação e patrocínio à AMSC.'] },
+  { year: '2027', title: 'Do campo ao armazém', image: year2027, caption: 'Do campo ao armazém', events: ['Lançamento do Projeto Seguro do Campo ao Armazém, previsto para 4 de janeiro.', 'Participação prevista em seis feiras, com monitoramento dos eventos.'] },
 ];
 
 const projectStages = [
@@ -74,15 +66,15 @@ const facilities = [
 ];
 const events = [
   { month: 'Março', number: '03', items: [
-    { name: 'Coffee Show', image: coffeeShowLogo, width: 955, height: 956 },
-    { name: 'SimCafé', image: simCafeLogo, width: 1024, height: 1024 },
+    { name: 'Coffee Show', image: coffeeShowLogo, days: '2 a 4', width: 955, height: 956 },
+    { name: 'SimCafé', image: simCafeLogo, days: '9 a 11', width: 1024, height: 1024 },
   ] },
-  { month: 'Abril', number: '04', items: [{ name: 'FETEC Agro', image: fetecLogo, width: 1024, height: 1024 }] },
+  { month: 'Abril', number: '04', items: [{ name: 'FETEC Agro', image: fetecLogo, days: '7 a 9', width: 1024, height: 1024 }] },
   { month: 'Setembro', number: '09', items: [
-    { name: 'Alta Café', image: altaCafeLogo, width: 1024, height: 533 },
-    { name: 'Farmers’ Show', image: farmersShowLogo, width: 1024, height: 1024 },
+    { name: 'Alta Café', image: altaCafeLogo, days: '14 a 16', width: 1024, height: 533 },
+    { name: 'Farmers’ Show', image: farmersShowLogo, days: '16 a 18', width: 1024, height: 1024 },
   ] },
-  { month: 'Outubro', number: '10', items: [{ name: 'ExpoCafé Ibiraci', image: expoCafeLogo, width: 1024, height: 1024 }] },
+  { month: 'Outubro', number: '10', items: [{ name: 'ExpoCafé Ibiraci', image: expoCafeLogo, days: '19 a 21', width: 1024, height: 1024 }] },
 ];
 
 const news = [
@@ -91,28 +83,22 @@ const news = [
   { source: 'Banco do Brasil', date: '30/11/2026', title: 'Mercado de milho acompanha o câmbio e as vendas dos Estados Unidos', text: 'O BBCast Agro analisa os fatores externos e como um real mais fraco pode influenciar as exportações brasileiras.', url: 'https://www.youtube.com/watch?v=m-8I2kZbAX4&t=77s', image: truckPhoto, fallback: facilityPhoto('milho-cotacao') },
 ];
 
+const pillars = [pillar1, pillar2, pillar3];
+
 export function ProtectionCarousel() {
-  const [index, setIndex] = useState(0);
-  const slide = chain[index];
-
-  function move(direction: number) {
-    setIndex(current => (current + direction + chain.length) % chain.length);
-  }
-
+  const [active, setActive] = useState<number | null>(null);
   return (
     <section className="section" aria-labelledby="protecao">
-      <div className="container"><h2 className="section-title" id="protecao">Proteção do Campo ao Armazém</h2></div>
+      <div className="container"><h2 className="section-title" id="protecao">Os 3 pilares da proteção do campo ao armazém</h2></div>
       <SectionWave />
-      <div className="wide-slide protection-slide">
-        <img key={slide.image} src={slide.image} alt={slide.alt} loading="lazy" />
-        <button type="button" className="slide-arrow previous" aria-label="Imagem anterior" onClick={() => move(-1)}><ChevronLeft /></button>
-        <button type="button" className="slide-arrow next" aria-label="Próxima imagem" onClick={() => move(1)}><ChevronRight /></button>
-        <div className="protection-caption" aria-live="polite" aria-atomic="true">
-          <div className="container"><h3>{slide.title}</h3><p>{slide.description}</p></div>
-        </div>
-        <div className="slide-dots">
-          {chain.map((item, position) => (
-            <button key={item.title} type="button" aria-label={item.title} aria-pressed={position === index} onClick={() => setIndex(position)} />
+      <div className="pillar-band">
+        <div className="container pillars">
+          {pillars.map((image, i) => (
+            <button key={image} type="button" aria-pressed={active === i}
+              onClick={() => setActive(active === i ? null : i)}>
+              <img src={image} alt="" loading="lazy" />
+              <span>{projectStages[i].title}</span>
+            </button>
           ))}
         </div>
       </div>
@@ -210,8 +196,8 @@ export function Timeline() {
             )}
           </div>
           <figure>
-            <Photo className={entry.history ? 'timeline-foundation-photo' : undefined} src={entry.image} fallback={entry.fallback} alt="" loading="lazy" />
-            <figcaption>{entry.caption}</figcaption>
+            <Photo className={entry.history ? 'timeline-foundation-photo' : undefined} src={entry.image} alt="" loading="lazy" />
+            {entry.caption !== entry.title && <figcaption>{entry.caption}</figcaption>}
           </figure>
         </div>
       </div>
@@ -328,9 +314,10 @@ function FairCalendar() {
           </div>
           <div id="eventos-mes" aria-live="polite" aria-atomic="true">
             <ul className="fair-list" role="list" aria-label={`Eventos de ${month} de 2027`}>
-              {items.map(({ name, image, width, height }) => (
+              {items.map(({ name, image, days, width, height }) => (
                 <li key={name}>
                   <img src={image} alt={name} width={width} height={height} loading="lazy" />
+                  <strong>{days} de {month.toLowerCase()}</strong>
                 </li>
               ))}
             </ul>
@@ -349,14 +336,14 @@ export function EventsAndNews() {
         <h2 className="section-title">Notícias do Agro</h2>
         <div className="agro-guides">
           <article className="agro-guide">
-            <img src={chain[0].image} alt="" loading="lazy"/>
+            <img src={facilityPhoto('carrossel-fazenda')} alt="" loading="lazy"/>
             <div>
               <h3>Dicas sobre proteção para fazendas</h3>
               <p>Identifique os pontos que precisam de atenção, como entradas, galpões, terreirões e a sede. Combine controle de acesso, iluminação e alertas para acompanhar a movimentação durante e fora do expediente.</p>
             </div>
           </article>
           <article className="agro-guide">
-            <img src={chain[2].image} alt="" loading="lazy"/>
+            <img src={facilityPhoto('carrossel-transporte')} alt="" loading="lazy"/>
             <div>
               <h3>Rastreamento e monitoramento de cargas de café</h3>
               <p>Acompanhe a rota da fazenda ao armazém, registre as paradas e confirme a chegada da carga. O rastreamento satelital ajuda a identificar desvios e avisar a equipe responsável.</p>
