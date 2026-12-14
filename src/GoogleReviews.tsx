@@ -93,7 +93,7 @@ export function GoogleReviews() {
 
   return (
     <section id="avaliacoes" className="reviews-section">
-      <div className="reviews-dark">
+      <div className="reviews-google">
         <div className="container">
           <p className="reviews-label">Depoimentos</p>
           <h2>A experiência de quem<br />confia na Quero Segurança</h2>

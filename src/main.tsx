@@ -76,8 +76,7 @@ function Header() {
     <header className="header">
       <div className="container header-inner">
         <Logo anniversary />
-        <span className="nav-location" aria-hidden="true">{nav.find(([, href]) => active === href)?.[0]}</span>
-        <button type="button" className="menu-toggle" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <button type="button" className="menu-toggle" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{open ? <X size={32} strokeWidth={2.75} /> : <Menu size={32} strokeWidth={2.75} />}</button>
         <nav id="main-nav" className={open ? 'nav open' : 'nav'} aria-label="Navegação principal">
           {nav.map(([label, href]) => (
             <a key={href} href={href} aria-current={active === href ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>
