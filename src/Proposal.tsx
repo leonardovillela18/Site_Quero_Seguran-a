@@ -17,9 +17,9 @@ import year2023 from '../img/tempo/2023.png';
 import year2024 from '../img/tempo/2024.png';
 import year2026 from '../img/tempo/2026.png';
 import year2027 from '../img/tempo/2027.png';
-import pillar1 from '../img/3_pilares/pilar 1.png';
-import pillar2 from '../img/3_pilares/pilar 2.png';
-import pillar3 from '../img/3_pilares/pilar 3.png';
+import pillar1 from '../img/3_pilares/pilar_1.png';
+import pillar2 from '../img/3_pilares/pilar_2.png';
+import pillar3 from '../img/3_pilares/pilar_3.png';
 
 const photo = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1800&q=85`;
 const facilityPhoto = (name: string) => `${import.meta.env.BASE_URL}images/${name}.jpg`;

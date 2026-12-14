@@ -1,4 +1,4 @@
-import sirenAudio from '../img/servicos/sirene.mp3';
+import sirenAudio from '../img/servicos/sirene.mp3?inline';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowRight, Menu, X, Siren, ShieldCheck } from 'lucide-react';
