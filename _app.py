@@ -1,5 +1,6 @@
 """Entrada do Streamlit Community Cloud para o site React compilado."""
 
+from hashlib import sha256
 from pathlib import Path
 
 import streamlit as st
@@ -27,4 +28,5 @@ st.html("""
   footer {visibility:hidden;}
 </style>
 """)
-st.iframe("/app/static/site/index.html", height=800, alt="Site Quero Segurança")
+version = sha256(SITE.read_bytes()).hexdigest()[:12]
+st.iframe(f"/app/static/site/index.html?v={version}", height=800, alt="Site Quero Segurança")

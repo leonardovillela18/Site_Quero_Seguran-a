@@ -21,7 +21,7 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 @media(max-width:767px){section[id]{scroll-margin-top:82px}.logo img{width:140px;height:58px}.muralha{grid-template-columns:1fr;gap:24px;padding-top:45px}.muralha-image{min-height:210px}.client-names{grid-template-columns:repeat(2,1fr)}.nav{position:absolute}.service-card p{padding:0 13px 15px;font-size:13px}}
 .hours-highlight{display:flex;align-items:center;gap:14px;margin-top:18px;padding:18px 24px;background:#fff8d6;border-radius:12px}.hours-highlight svg{color:#b98e00}.hours-highlight strong,.hours-highlight span{display:block}.hours-highlight span{font-size:14px;color:#56616d;margin-top:4px}
 .social-section{padding-top:55px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.social-section p,.reviews-section>p{color:#596474;line-height:1.5}.social-profile{display:inline-flex;align-items:center;gap:8px;font-weight:700}.social-post{min-height:170px;border-radius:15px;background:linear-gradient(120deg,#111c2a,#354152);color:white;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:28px}.social-post svg,.social-post span{color:#ffcc00}.social-post:hover{transform:translateY(-3px)}.social-post span{font-size:14px;font-weight:700}
-.reviews-section{padding-top:50px}.reviews-link{background:#f7f8fa;border-radius:15px;padding:25px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}.reviews-link p{margin:0;flex:1;min-width:200px}.review-stars{display:flex;color:#eeb900;gap:3px}.review-stars svg{fill:currentColor;width:20px}
+.reviews-section{padding-top:50px;background:#fff}.reviews-link{background:#f7f8fa;border-radius:15px;padding:25px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}.reviews-link p{margin:0;flex:1;min-width:200px}.review-stars{display:flex;color:#eeb900;gap:3px}.review-stars svg{fill:currentColor;width:20px}
 .modal-backdrop{position:fixed;z-index:200;inset:0;background:#07111dcc;display:flex;align-items:center;justify-content:center;padding:20px}.modal-card{position:relative;background:white;border-radius:18px;padding:36px;width:min(100%,510px);max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 20px 65px #0004}.modal-card h2{font-size:28px;line-height:1.1;margin:10px 35px 12px 0}.modal-card h3{margin-top:24px}.modal-card p{line-height:1.6;color:#56616d}.modal-eyebrow{font-size:12px;font-weight:800;letter-spacing:1.2px;color:#927000}.modal-close{position:absolute;top:20px;right:20px;border:0;border-radius:50%;background:#f0f2f4;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}.modal-card label{display:block;font-size:14px;font-weight:700;margin:15px 0}.modal-card input,.modal-card select{display:block;width:100%;border:1px solid #d8dce2;border-radius:8px;margin-top:8px;padding:12px;background:#fff}.modal-card form>.button{margin-top:8px}.copy-toast{position:fixed;z-index:250;bottom:25px;right:25px;background:#101827;color:#fff;padding:14px 20px;border-radius:10px;box-shadow:0 5px 20px #0003}
 @media(max-width:767px){.social-section{grid-template-columns:1fr;gap:12px;padding-top:40px}.modal-card{padding:28px 22px}.reviews-link{align-items:flex-start;flex-direction:column;gap:14px}.reviews-link p{min-width:0}}
 .nav{font-size:16px;gap:30px}
@@ -363,7 +363,7 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 .review-summary:hover span:last-child, .review-card button:hover { text-decoration: underline; color: #101827; }
 .rating-stars { display: flex; gap: 2px; color: #e9a300; }
 .review-summary .rating-stars svg { width: 26px; height: 26px; }
-.review-card { background: #f7f8fa; border: 1px solid #e2e7ec; padding: 20px; border-radius: 12px; font-size: 15px; line-height: 1.5; }
+.review-card { background: #fff; border: 1px solid #e2e7ec; padding: 20px; border-radius: 12px; font-size: 15px; line-height: 1.5; }
 .review-card h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; margin: 0 0 14px; }
 .review-card h3 img { margin-left: auto; }
 .review-card h3 span { display: grid; place-items: center; color: white; background: #5865b6; border-radius: 50%; flex: 0 0 38px; height: 38px; font-size: 19px; font-weight: 500; }
@@ -525,6 +525,8 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
 
 @media (max-width: 1100px) {
   .header { height: 72px; }
+  .header-inner > .nav-location,
+  .header-inner > .nav:not(.open) { display: none; }
   .menu-toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; color: #102b50; cursor: pointer; }
   .nav {
     display: none;
