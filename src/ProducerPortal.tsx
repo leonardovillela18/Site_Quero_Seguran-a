@@ -130,13 +130,13 @@ function WeatherPanel() {
   );
 }
 
-type PhysicalQuote = { name: string; market: string; unit: string; price: string; date: string; source: string };
+type PhysicalQuote = { icon: string; name: string; market: string; unit: string; price: string; date: string; source: string };
 
 const physicalReference: PhysicalQuote[] = [
-  { name: 'Café arábica', market: 'Franca/SP · Tipo 6 duro', unit: 'saca de 60 kg', price: '1.730,00', date: '09/12/2026', source: 'https://www.agrolink.com.br/cotacoes/sp/franca' },
-  { name: 'Soja', market: 'Paraná', unit: 'saca de 60 kg', price: '161,07', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/soja.aspx' },
-  { name: 'Milho', market: 'Campinas/SP', unit: 'saca de 60 kg', price: '66,42', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/milho.aspx' },
-  { name: 'Boi gordo', market: 'Indicador CEPEA/ESALQ', unit: 'arroba de 15 kg', price: '396,35', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/boi-gordo.aspx' },
+  { icon: '☕', name: 'Café arábica', market: 'Franca/SP · Tipo 6 duro', unit: 'saca de 60 kg', price: '1.730,00', date: '09/12/2026', source: 'https://www.agrolink.com.br/cotacoes/sp/franca' },
+  { icon: '🫛', name: 'Soja', market: 'Paraná', unit: 'saca de 60 kg', price: '161,07', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/soja.aspx' },
+  { icon: '🌽', name: 'Milho', market: 'Campinas/SP', unit: 'saca de 60 kg', price: '66,42', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/milho.aspx' },
+  { icon: '🐮', name: 'Boi gordo', market: 'Indicador CEPEA/ESALQ', unit: 'arroba de 15 kg', price: '396,35', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/boi-gordo.aspx' },
 ];
 
 function FarmQuotes() {
@@ -177,9 +177,9 @@ function FarmQuotes() {
     return () => { controller.abort(); window.clearInterval(timer); };
   }, []);
 
-  return physical.map(({ name, market, unit, price, date, source }) => (
+  return physical.map(({ icon, name, market, unit, price, date, source }) => (
     <article className="producer-quote" key={name}>
-      <h3>{name}</h3>
+      <h3><span aria-hidden="true">{icon}</span>{name}</h3>
       <span>{market}</span>
       <strong>R$ {price}</strong>
       <small>{unit} · <a href={source} target="_blank" rel="noreferrer" aria-label={`Fonte da cotação de ${name}, ${date}`}>{date}</a></small>
@@ -194,6 +194,30 @@ const currencies = [
 
 function usDate(date: Date) {
   return new Intl.DateTimeFormat('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(date).replace(/\//g, '-');
+}
+
+function CurrencyFlags({ code }: { code: keyof QuoteState }) {
+  return (
+    <svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true">
+      {code === 'USD' ? (
+        <g>
+          <path fill="white" d="M0 1h26v16H0z" />
+          <path stroke="#bf2643" strokeWidth="1.4" d="M0 2h26M0 4.8h26M0 7.6h26M0 10.4h26M0 13.2h26M0 16h26" />
+          <path fill="#273867" d="M0 1h12v9H0z" />
+          <path stroke="white" strokeDasharray="1 2" d="M1 3h11M1 5h11M1 7h11" />
+        </g>
+      ) : (
+        <g>
+          <path fill="#003399" d="M0 1h26v16H0z" />
+          {Array.from({ length: 12 }, (_, i) => <circle key={i} transform={`rotate(${i * 30} 13 9)`} cx="13" cy="3.6" r=".85" fill="#fc0" />)}
+        </g>
+      )}
+      <rect x="17" y="6" width="26" height="17" rx="2" fill="#009c3b" stroke="white" />
+      <path fill="#ffdf00" d="M19 14.5 30 8l11 6.5L30 21z" />
+      <circle cx="30" cy="14.5" r="4" fill="#002776" />
+      <path stroke="white" fill="none" d="M26.2 13q4 0 7.5 3" />
+    </svg>
+  );
 }
 
 function CurrencyQuotes() {
@@ -244,7 +268,7 @@ function CurrencyQuotes() {
     const quote = quotes[code];
     return (
       <article className="producer-quote" key={code}>
-        <h3>{name}</h3>
+        <h3><CurrencyFlags code={code} />{name}</h3>
         <span>PTAX · Venda</span>
         <strong>{currencyFormat.format(quote.cotacaoVenda)}</strong>
         <small>{quote.dataHoraCotacao.slice(0, 10).split('-').reverse().join('/')}</small>

@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, ShieldCheck, Star } from 'lucide-react';
+import { ExternalLink, Star } from 'lucide-react';
+
+import googleLogo from './google.png';
+import googleIcon from './google-g.png';
+import reclameIcon from './ra.ico';
 
 const googleReviews = 'https://www.google.com/maps?cid=8051583289156768178&hl=pt-BR';
 const googleKey = import.meta.env.VITE_GOOGLE_MAPS_KEY;
@@ -70,6 +74,7 @@ function loadPlaces() {
 }
 
 export function GoogleReviews() {
+  const [expanded, setExpanded] = useState<string[]>([]);
   const configured = Boolean(googleKey && placeId);
   const [place, setPlace] = useState<PlaceDetails>();
 
@@ -87,29 +92,41 @@ export function GoogleReviews() {
   const rating = place?.rating ?? verifiedRating.value;
 
   return (
-    <section className="container reviews-section" id="avaliacoes">
-      <h2 className="section-title">Depoimentos, avaliações e cases de sucesso</h2>
-      <p>A confiança dos nossos clientes é a nossa maior conquista.</p>
-      <div className="review-summary">
-        <RatingStars rating={rating} />
-        <strong>{rating.toLocaleString('pt-BR', { minimumFractionDigits: 1 })}</strong>
-        <span>Google Maps
-          {place?.userRatingCount != null && ` · ${place.userRatingCount.toLocaleString('pt-BR')} avaliações`}
-          {place?.rating == null && ` · consultado em ${verifiedRating.date}`}
-        </span>
+    <section id="avaliacoes" className="reviews-section">
+      <div className="reviews-dark">
+        <div className="container">
+          <p className="reviews-label">Depoimentos</p>
+          <h2>A experiência de quem<br />confia na Quero Segurança</h2>
+          <div className="review-grid">
+            <a className="review-summary" href={place?.googleMapsLinks?.reviewsUri || googleReviews} target="_blank" rel="noreferrer">
+              <strong>{rating >= 4.5 && 'Excelente · '}{rating.toLocaleString('pt-BR', { minimumFractionDigits: 1 })}</strong>
+              <RatingStars rating={rating} />
+              {place?.userRatingCount != null && <small>Com base em {place.userRatingCount.toLocaleString('pt-BR')} avaliações</small>}
+              {place?.rating == null && <small>Consultado em {verifiedRating.date}</small>}
+              <img src={googleLogo} alt="Google" width="100" />
+              <span>Ver avaliações <ExternalLink size={13} /></span>
+            </a>
+            {testimonials.map(({ name, rating: stars, paragraphs }, index) => {
+              const open = expanded.includes(name);
+              return (
+                <article className="review-card" key={name}>
+                  <h3><span aria-hidden="true">{name[0]}</span>{name}<img src={googleIcon} alt="Google" width="20" /></h3>
+                  <RatingStars rating={stars} />
+                  <div id={'review-' + index} className={open ? '' : 'review-preview'}>
+                    {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                  </div>
+                  <button type="button" aria-expanded={open} aria-controls={'review-' + index}
+                    onClick={() => setExpanded(current => open ? current.filter(item => item !== name) : [...current, name])}>
+                    {open ? 'Mostrar menos' : 'Leia mais'}
+                  </button>
+                </article>
+              );
+            })}
+          </div>
+        </div>
       </div>
-      <div className="proposal-grid review-grid">
-        {testimonials.map(({ name, rating: stars, paragraphs }) => (
-          <article className="review-card" key={name}>
-            <h3>{name}</h3>
-            <RatingStars rating={stars} />
-            {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-          </article>
-        ))}
-      </div>
-      <a className="button" href={place?.googleMapsLinks?.reviewsUri || googleReviews} target="_blank" rel="noreferrer">Venha conferir <ExternalLink size={16} /></a>
-      <aside className="reputation-note">
-        <ShieldCheck aria-hidden="true" />
+      <aside className="container reputation-note">
+        <img src={reclameIcon} alt="" width="32" height="32" />
         <div><strong>Transparência no Reclame Aqui</strong><p>Consulte a reputação da Quero Segurança e eventuais registros públicos.</p></div>
         <a href="https://www.reclameaqui.com.br/busca/?q=Quero%20Seguran%C3%A7a" target="_blank" rel="noreferrer">Consultar Reclame Aqui</a>
       </aside>
