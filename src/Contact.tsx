@@ -30,9 +30,23 @@ export function Contact(){
     <div className="contact-panel-heading"><h3>Canais de relacionamento</h3><p>Escolha o canal de sua preferência.</p></div>
     <a className="contact-card" href={budgetWhatsapp} target="_blank" rel="noreferrer"><span className="contact-icon"><WhatsAppIcon/></span><span><small>ORÇAMENTOS NO WHATSAPP</small><strong>{budgetPhone}</strong><em>Converse com nossa equipe</em></span><ArrowRight/></a>
     <a className="contact-card" href={company.instagram} target="_blank" rel="noreferrer"><span className="contact-icon"><InstagramIcon/></span><span><small>INSTAGRAM</small><strong>@queroseguranca</strong><em>Acompanhe nossas novidades</em></span><ArrowRight/></a>
-    <div className="social-icons">
-      <svg role="img" aria-label="LinkedIn" viewBox="0 0 24 24"><title>LinkedIn</title><rect width="24" height="24" fill="#0a66c2" rx="4"/><circle cx="6" cy="6" r="2" fill="white"/><path fill="white" d="M4.3 9h3.4v11H4.3zm5.5 0H13v1.5C15 7.3 20 8 20 13.4V20h-3.4v-6c0-3.3-3.4-3-3.4 0v6H9.8z"/></svg>
-      <svg role="img" aria-label="YouTube" viewBox="0 0 32 24"><title>YouTube</title><rect y="1" width="32" height="22" rx="6" fill="#f00"/><path fill="white" d="M13 7v10l9-5z"/></svg>
+    <div className="contact-card contact-pending">
+      <span className="contact-icon">
+        <svg role="img" aria-label="LinkedIn" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="5" r="2"/>
+          <path d="M3.3 9h3.4v12H3.3zm5.5 0H12v1.5C14 7 21 8 21 14v7h-3.5v-6.4c0-4-5.2-3.8-5.2 0V21H8.8z"/>
+        </svg>
+      </span>
+      <span></span><ArrowRight aria-hidden="true"/>
+    </div>
+    <div className="contact-card contact-pending">
+      <span className="contact-icon">
+        <svg role="img" aria-label="YouTube" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <rect x="2" y="5" width="20" height="14" rx="4"/>
+          <path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span></span><ArrowRight aria-hidden="true"/>
     </div>
     <button className="contact-card" type="button" onClick={()=>navigator.clipboard.writeText(company.email).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),3000)}).catch(()=>window.prompt('Copie o e-mail:',company.email))}><span className="contact-icon"><Mail/></span><span><small>E-MAIL</small><strong>{company.email}</strong><em>{copied?'E-mail copiado!':'Clique para copiar o e-mail'}</em></span><ArrowRight/></button>
     <a className="contact-card" href={'tel:+55' + company.phone.replace(/\D/g, '')}><span className="contact-icon"><Phone/></span><span><small>TELEFONE</small><strong>{company.phone}</strong></span><ArrowRight/></a>

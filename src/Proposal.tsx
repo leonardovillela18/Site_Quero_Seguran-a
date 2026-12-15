@@ -89,9 +89,9 @@ export function ProtectionCarousel() {
   const [active, setActive] = useState<number | null>(null);
   return (
     <section className="section" aria-labelledby="protecao">
-      <div className="container"><h2 className="section-title" id="protecao">Os 3 pilares da proteção do campo ao armazém</h2></div>
       <SectionWave />
       <div className="pillar-band">
+        <h2 className="container pillar-title" id="protecao">Os <span>3 pilares</span> da proteção do campo ao armazém</h2>
         <div className="container pillars">
           {pillars.map((image, i) => (
             <button key={image} type="button" aria-pressed={active === i}
@@ -177,7 +177,7 @@ export function Timeline() {
       <div className="timeline-track" id="linha-do-tempo" role="group" aria-label="Linha do tempo da Quero Segurança" onMouseLeave={() => setPreview(null)}>
         {milestones.map(({ year, title }, index) => (
           <button key={year} type="button" aria-pressed={index === selected} aria-controls="timeline-detail"
-            className={entry.year === year ? 'active' : ''} onMouseEnter={() => setPreview(index)} onClick={() => setSelected(index)}>
+            className={entry.year === year ? 'active' : ''} onMouseEnter={() => setPreview(index)} onClick={() => { setPreview(null); setSelected(index); }}>
             <span>{year}</span><small>{title}</small>
           </button>
         ))}
