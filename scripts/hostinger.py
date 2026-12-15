@@ -1,6 +1,7 @@
 """Read-only FTPS backup and static release publishing."""
 
 import argparse
+import errno
 import ftplib
 import getpass
 import hashlib
@@ -11,6 +12,7 @@ from pathlib import Path
 import re
 import secrets
 import shutil
+import socket
 import ssl
 import sys
 import tempfile
@@ -73,16 +75,41 @@ def artifact(directory, base):
     return entry, files
 
 
-def connect(host, port, username, password, root):
+def connect(host, port, username, password, root, *, attempts=1):
     if not re.fullmatch(r"(?:[a-zA-Z0-9-]+\.)+[a-zA-Z0-9-]+", host):
         raise ValueError("Use o hostname FTPS confirmado pelo fornecedor")
     if not re.fullmatch(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]*", root) or any(
         part in {".", ".."} for part in root.split("/")
     ):
         raise ValueError("Raiz FTPS inválida")
-    ftp = ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=45)
+    context = ssl.create_default_context()
+    for attempt in range(attempts):
+        ftp = ftplib.FTP_TLS(context=context, timeout=45)
+        try:
+            # After a routing failure, retry over IPv4 while keeping the TLS hostname.
+            address = host
+            if attempt:
+                addresses = socket.getaddrinfo(host, port, socket.AF_INET, socket.SOCK_STREAM)
+                address = addresses[(attempt - 1) % len(addresses)][4][0]
+            ftp.connect(address, port)
+            ftp.host = host
+            break
+        except OSError as error:
+            ftp.close()
+            family = "IPv4" if attempt else "DNS/TCP"
+            print(f"Conexão FTPS ({family}), tentativa {attempt + 1}/{attempts}: {error}", flush=True)
+            if attempt + 1 == attempts or not (
+                isinstance(error, TimeoutError) or error.errno in {
+                    errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ETIMEDOUT,
+                    errno.ECONNRESET, errno.ECONNREFUSED, socket.EAI_AGAIN,
+                }
+            ):
+                raise
+            time.sleep(5 * (attempt + 1))
+        except Exception:
+            ftp.close()
+            raise
     try:
-        ftp.connect(host, port)
         ftp.auth()
         ftp.login(username, password)
         ftp.prot_p()
@@ -646,6 +673,7 @@ def main():
             return connect(
                 PUBLISH_HOST, int(settings["FTP_PORT"]), settings["FTP_USERNAME"],
                 settings["FTP_PASSWORD"], settings["FTP_REMOTE_DIR"],
+                attempts=3,
             )
 
         publish(open_connection, args.directory, args.release, entry, files)
