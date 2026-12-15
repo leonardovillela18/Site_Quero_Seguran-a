@@ -1,12 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { budgetWhatsapp, company, services } from './data';
 import { Photo } from './Photo';
 export { GoogleReviews as SocialAndReviews } from './GoogleReviews';
 
 export function SiteInteractions() {
   const [modal, setModal] = useState<'diagnostic' | number | null>(null);
-  const [photo, setPhoto] = useState(0);
   const [copied, setCopied] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -18,7 +17,6 @@ export function SiteInteractions() {
       const trigger = target.closest<HTMLButtonElement>('button[data-service]');
       if (trigger) {
         openerRef.current = trigger;
-        setPhoto(0);
         setModal(Number(trigger.dataset.service));
         return;
       }
@@ -73,11 +71,6 @@ export function SiteInteractions() {
     setModal(null);
   }
 
-  function movePhoto(direction: number) {
-    if (!service) return;
-    setPhoto(current => (current + direction + service.gallery.length) % service.gallery.length);
-  }
-
   return (
     <>
       {copied && <div className="copy-toast" role="status">E-mail copiado!</div>}
@@ -90,12 +83,7 @@ export function SiteInteractions() {
               <>
                 <span className="modal-eyebrow">NOSSAS SOLUÇÕES</span>
                 <h2 id="modal-title">{service.title}</h2>
-                <div className="solution-gallery">
-                  <Photo key={photo} {...service.gallery[photo]} alt="Imagem ilustrativa da solução" />
-                  <button type="button" className="slide-arrow previous" aria-label="Imagem anterior" onClick={() => movePhoto(-1)}><ChevronLeft /></button>
-                  <button type="button" className="slide-arrow next" aria-label="Próxima imagem" onClick={() => movePhoto(1)}><ChevronRight /></button>
-                </div>
-                <p className="gallery-caption" aria-live="polite">Imagem ilustrativa {photo + 1} de {service.gallery.length}</p>
+                <Photo className="solution-image" {...service.image} alt={service.title} />
                 <h3>Como funciona</h3>
                 <p>{service.details}</p>
                 <a className="button" href={`${budgetWhatsapp}?text=${encodeURIComponent(`Olá! Gostaria de solicitar um orçamento para esta solução: ${service.title}.`)}`} target="_blank" rel="noreferrer">Solicitar orçamento</a>

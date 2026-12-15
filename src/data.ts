@@ -13,36 +13,30 @@ const servicePhoto = (id: string, local: string) => ({
 const servicePhotos = {
   camera: { src: cameraImage },
   alarm: { src: alarmImage },
-  sensor: servicePhoto('1558618666-fcd25c85cd64', 'parceiro-indicador'),
   fog: { src: fogImage },
   farm: servicePhoto('1500382017468-9049fed747ef', 'carrossel-fazenda'),
-  warehouse: servicePhoto('1586528116311-ad8dd3c8310d', 'projeto-campo-armazem'),
 };
 
 export const services = [
   {
-    title: 'Câmeras inteligentes, alarmes e sensores', image: servicePhotos.alarm, icon: Camera, siren: true,
+    title: 'Câmeras inteligentes, alarmes e sensores', footerTitle: 'Alarmes e sensores', image: servicePhotos.alarm, icon: Camera, siren: true,
     description: 'Sirene de alerta, câmeras e cabo sensor microfônico para proteger acessos e perímetros.',
     details: 'O cabo sensor microfônico detecta vibrações no perímetro. Câmeras e alarmes complementam essa cobertura. Quando há uma detecção, o sistema pode enviar um alerta para avaliação e acionar a sirene de acordo com o projeto.',
-    gallery: [servicePhotos.alarm, servicePhotos.camera, servicePhotos.sensor],
   },
   {
-    title: 'Inteligência artificial aplicada à prevenção', image: servicePhotos.camera, icon: ShieldCheck,
+    title: 'Inteligência artificial aplicada à prevenção', footerTitle: 'Inteligência artificial', image: servicePhotos.camera, icon: ShieldCheck,
     description: 'Monitoramento 24h com inteligência artificial para detectar situações suspeitas.',
     details: 'As câmeras são integradas à central de monitoramento. A análise de vídeo ajuda a identificar movimentações que merecem atenção e fornece contexto para a equipe avaliar a ocorrência e acionar o protocolo combinado com o cliente.',
-    gallery: [servicePhotos.camera, servicePhotos.sensor],
   },
   {
-    title: 'Gerador de neblina e recursos de proteção', image: servicePhotos.fog, icon: CloudFog,
+    title: 'Gerador de neblina e recursos de proteção', footerTitle: 'Gerador de neblina', image: servicePhotos.fog, icon: CloudFog,
     description: 'O gerador libera neblina para reduzir a visibilidade durante uma ocorrência.',
     details: 'Em ambientes selecionados, o gerador de neblina pode ser integrado ao sistema de segurança. A equipe avalia as características do espaço, instala os equipamentos e configura o acionamento conforme as necessidades do local.',
-    gallery: [servicePhotos.fog, servicePhotos.warehouse],
   },
   {
-    title: 'Proteção de propriedades rurais, galpões e armazéns', image: servicePhotos.farm, icon: Fence,
+    title: 'Proteção de propriedades rurais, galpões e armazéns', footerTitle: 'Proteção rural', image: servicePhotos.farm, icon: Fence,
     description: 'Projetos sob medida para proteger entradas, perímetros e áreas de armazenamento.',
     details: 'O projeto começa com o levantamento das áreas que precisam de proteção. A equipe considera acessos, estruturas e rotinas de operação para combinar monitoramento, sensores, câmeras e controle de acesso.',
-    gallery: [servicePhotos.farm, servicePhotos.warehouse, servicePhotos.sensor],
   },
 ];
 export const segments = [

@@ -12,23 +12,19 @@ const verifiedRating = { value: 5, date: '03/12/2026' };
 
 const testimonials = [
   {
-    name: 'Elisa Campos Ribeiro',
+    name: 'Matheus Rodrigues',
     rating: 5,
-    paragraphs: ['Excelente experiência com a Quero Segurança! Empresa comprometida, com atendimento atencioso, profissionalismo e seriedade. Transmite confiança e demonstra dedicação em oferecer um serviço de qualidade. Recomendo a todos que procuram segurança, responsabilidade e excelência no atendimento. Parabéns pelo trabalho!'],
+    text: <>Recomendo a Quero Mais Segurança! Uma empresa comprometida com a proteção e a tranquilidade dos seus clientes. Excelente trabalho, <strong>confiança</strong> e profissionalismo. Segurança de verdade para você e sua família!</>,
   },
   {
-    name: 'Ana Santarosa',
+    name: 'Stefany Del Rosso',
     rating: 5,
-    paragraphs: [
-      'Tive uma experiência extremamente positiva com a empresa. Desde o primeiro contato, fui muito bem atendida, com uma equipe atenciosa, profissional e comprometida em oferecer o melhor serviço. A qualidade do atendimento e a agilidade na resolução das demandas realmente fazem a diferença.',
-      'Além disso, a empresa transmite confiança e segurança em todos os detalhes, mostrando seriedade e responsabilidade no que faz.',
-      'Sem dúvidas, considero a Quero Segurança a melhor empresa do ramo e recomendo para quem busca um serviço de qualidade e confiança.',
-    ],
+    text: 'Desconheço alguma empresa de segurança que preste serviço, sequer, parecido com o da Quero Segurança. Se você QUER SEGURANÇA DE VERDADE, aqui é o seu lugar. Inovação, tecnologia de ponta, suporte na venda e no pós venda e o melhor: um sono tranquilo para você e sua família. Sou fã, recomendo e não troco!',
   },
   {
-    name: 'Lucas M',
+    name: 'Marcos Luchesi',
     rating: 5,
-    paragraphs: ['Quando o assunto é segurança, contar com uma empresa séria e com qualidade faz toda a diferença. A Quero Segurança se destaca por sua equipe comprometida e excelência em cada serviço.'],
+    text: <>Empresa de extrema <strong>confiança</strong>, que entrega o prometido. Indicamos a todos e inclusive evitou um furto na empresa ajudando a não termos prejuízos maiores.</>,
   },
 ];
 
@@ -106,14 +102,14 @@ export function GoogleReviews() {
               <img src={googleLogo} alt="Google" width="100" />
               <span>Ver avaliações <ExternalLink size={13} /></span>
             </a>
-            {testimonials.map(({ name, rating: stars, paragraphs }, index) => {
+            {testimonials.map(({ name, rating: stars, text }, index) => {
               const open = expanded.includes(name);
               return (
                 <article className="review-card" key={name}>
                   <h3><span aria-hidden="true">{name[0]}</span>{name}<img src={googleIcon} alt="Google" width="20" /></h3>
                   <RatingStars rating={stars} />
                   <div id={'review-' + index} className={open ? '' : 'review-preview'}>
-                    {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                    <p>{text}</p>
                   </div>
                   <button type="button" aria-expanded={open} aria-controls={'review-' + index}
                     onClick={() => setExpanded(current => open ? current.filter(item => item !== name) : [...current, name])}>
