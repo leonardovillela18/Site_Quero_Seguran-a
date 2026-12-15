@@ -821,47 +821,14 @@ main section[id], #protecao, #cotacoes, #linha-do-tempo { scroll-margin-top: 88p
   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-grid h3 { overflow-wrap: anywhere; }
   .service-grid article img { height: auto; aspect-ratio: auto; object-fit: contain; }
-  .pillars {
-    height: auto;
-    max-width: 540px;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
+  .pillars { height: clamp(260px, 80vw, 520px); }
+  .pillars button { min-width: 44px; border-radius: 14px; }
+  .pillars span {
+    padding: 60px 3px 16px;
+    font-size: clamp(12px, 3.2vw, 18px);
+    overflow-wrap: anywhere;
   }
-  .pillars button {
-    flex: none;
-    width: 90%;
-    border-radius: 14px;
-    background: #1c3246;
-    transition: width .35s ease;
-  }
-  .pillars button[aria-pressed=true] { flex: none; width: 100%; }
-  .pillars img, .pillars button[aria-pressed=true] img {
-    position: static;
-    display: block;
-    height: auto;
-    object-fit: contain;
-  }
-  .pillars span, .pillars button[aria-pressed=true] span {
-    display: block;
-    position: static;
-    padding: 12px 8px;
-    background: none;
-    font-size: clamp(16px, 4vw, 20px);
-  }
-  .pillars:has([aria-pressed=true]) button[aria-pressed=false] {
-    display: flex;
-    align-items: center;
-    width: 90%;
-  }
-  .pillars:has([aria-pressed=true]) button[aria-pressed=false] img { width: 34%; }
-  .pillars:has([aria-pressed=true]) button[aria-pressed=false] span {
-    flex: 1;
-    writing-mode: horizontal-tb;
-    padding: 8px;
-    background: none;
-    font-size: 15px;
-  }
+  .pillars button[aria-pressed=true] span { font-size: clamp(14px, 3.8vw, 20px); }
 }
 @media (max-width: 560px) {
   .service-grid { grid-template-columns: minmax(0, 1fr); }
