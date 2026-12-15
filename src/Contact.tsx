@@ -39,15 +39,15 @@ export function Contact(){
       </span>
       <span></span><ArrowRight aria-hidden="true"/>
     </div>
-    <div className="contact-card contact-pending">
+    <a className="contact-card" href="https://youtube.com/@queroseguranca?si=At5fnGmqyxvEsGSp" target="_blank" rel="noreferrer">
       <span className="contact-icon">
-        <svg role="img" aria-label="YouTube" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
           <rect x="2" y="5" width="20" height="14" rx="4"/>
           <path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/>
         </svg>
       </span>
-      <span></span><ArrowRight aria-hidden="true"/>
-    </div>
+      <span><small>YOUTUBE</small><strong>@queroseguranca</strong><em>Assista aos nossos vídeos</em></span><ArrowRight aria-hidden="true"/>
+    </a>
     <button className="contact-card" type="button" onClick={()=>navigator.clipboard.writeText(company.email).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),3000)}).catch(()=>window.prompt('Copie o e-mail:',company.email))}><span className="contact-icon"><Mail/></span><span><small>E-MAIL</small><strong>{company.email}</strong><em>{copied?'E-mail copiado!':'Clique para copiar o e-mail'}</em></span><ArrowRight/></button>
     <a className="contact-card" href={'tel:+55' + company.phone.replace(/\D/g, '')}><span className="contact-icon"><Phone/></span><span><small>TELEFONE</small><strong>{company.phone}</strong></span><ArrowRight/></a>
     <div className="contact-card contact-hours"><span className="contact-icon"><Clock3/></span><span><small>HORÁRIO DE ATENDIMENTO</small><strong>Das 8h às 18h</strong><em>Monitoramento 24h</em></span></div>

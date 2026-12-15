@@ -316,7 +316,8 @@ function FairCalendar() {
             <ul className="fair-list" role="list" aria-label={`Eventos de ${month} de 2027`}>
               {items.map(({ name, image, days, width, height }) => (
                 <li key={name}>
-                  <img src={image} alt={name} width={width} height={height} loading="lazy" />
+                  <img className={image === altaCafeLogo ? 'fair-alta-cafe' : undefined}
+                    src={image} alt={name} width={width} height={height} loading="lazy" />
                   <strong>{days} de {month.toLowerCase()}</strong>
                 </li>
               ))}

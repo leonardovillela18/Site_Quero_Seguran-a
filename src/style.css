@@ -60,14 +60,28 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
   .client-logos { --client-columns: 6; }
 }
 @media (max-width: 1000px) {
-  .client-logos { --client-columns: 3; max-width: 640px; margin-inline: auto; }
+  .client-logos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --client-column-gap: clamp(8px, 3vw, 20px);
+    max-width: 640px;
+    margin-inline: auto;
+  }
 }
 @media (max-width: 767px) {
-  .client-logos { --client-logo-height: 76px; --client-column-gap: 16px; row-gap: 12px; }
+  .client-logos { --client-logo-height: 76px; row-gap: 12px; }
 }
-@media (max-width: 420px) {
-  .client-logos { --client-columns: 2; }
+.service-open {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
+.service-open::after { content: ""; position: absolute; inset: 0; }
+.service-card .siren { position: relative; z-index: 1; }
 
 .logo-placeholder{display:block;border:1px dashed #a8afb7;border-radius:6px;padding:8px 12px;font-style:normal;letter-spacing:.6px;font-size:10px;color:#667085;line-height:1.3}.logo-placeholder small{font-size:9px}footer .logo-placeholder{color:#c3cbd1;border-color:#67737c}
 
@@ -220,6 +234,13 @@ footer .logo img{background:#fff;border-radius:6px;padding:4px}
   list-style: none;
 }
 .fair-list img { width: 100%; height: auto; object-fit: contain; }
+.fair-list .fair-alta-cafe {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  object-fit: cover;
+  padding-block: 6%;
+  background: #002b19;
+}
 .number-panel {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -750,7 +771,6 @@ main section[id], #protecao, #cotacoes, #linha-do-tempo { scroll-margin-top: 88p
 }
 
 .service-grid article { position: relative; }
-.service-grid h3 a::after { content: ''; position: absolute; inset: 0; }
 .service-grid article img { object-fit: cover; }
 .siren, .secure-site {
   display: flex; align-items: center; justify-content: center; gap: 8px;

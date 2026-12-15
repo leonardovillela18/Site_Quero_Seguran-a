@@ -43,7 +43,7 @@ export function ClientLogos() {
         const alt = clientNames[id] ?? 'Logotipo de cliente';
         const crop = crops[id];
         if (!crop) {
-          return <div className="client-logo" key={path}><img src={url} alt={alt} loading="lazy" /></div>;
+          return <div className="client-logo" key={path}><img src={url} alt={alt} /></div>;
         }
 
         const [sourceWidth, left, top, width, height] = crop;
@@ -53,7 +53,6 @@ export function ClientLogos() {
               <img
                 src={url}
                 alt={alt}
-                loading="lazy"
                 style={{ width: `${sourceWidth / width * 100}%`, left: `${-left / width * 100}%`, top: `${-top / height * 100}%` }}
               />
             </div>

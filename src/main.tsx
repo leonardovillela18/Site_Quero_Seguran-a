@@ -142,10 +142,10 @@ function App() {
         <h3>Proteções que antecipam e ajudam a evitar invasões.</h3>
         <p>Usamos inteligência artificial para identificar situações suspeitas nas entradas, nos galpões, nos terreirões e na sede da propriedade. Desenvolvemos soluções para empresas, indústrias, propriedades rurais e armazéns.</p>
         <div className="service-grid">
-          {services.map(service => (
+          {services.map((service, index) => (
             <article className="service-card" key={service.title}>
               <Photo {...service.image} alt="" loading="lazy" />
-              <div><h3><a href="#contato">{service.title}</a></h3><span className="circle"><ArrowRight size={19}/></span></div>
+              <div><h3><button type="button" className="service-open" data-service={index} aria-haspopup="dialog">{service.title}</button></h3><span className="circle"><ArrowRight size={19}/></span></div>
               <p>{service.description}</p>
               {service.siren && <SirenButton/>}
             </article>

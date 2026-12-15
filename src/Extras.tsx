@@ -9,22 +9,22 @@ export function SiteInteractions() {
   const [photo, setPhoto] = useState(0);
   const [copied, setCopied] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const openerRef = useRef<HTMLAnchorElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const service = typeof modal === 'number' ? services[modal] : null;
 
   useEffect(() => {
     function click(event: MouseEvent) {
-      const link = (event.target as Element).closest('a');
-      if (!link) return;
-
-      if (link.matches('#solucoes a.service-card')) {
-        event.preventDefault();
-        openerRef.current = link;
-        const cards = Array.from(document.querySelectorAll('#solucoes a.service-card'));
+      const target = event.target as Element;
+      const trigger = target.closest<HTMLButtonElement>('button[data-service]');
+      if (trigger) {
+        openerRef.current = trigger;
         setPhoto(0);
-        setModal(cards.indexOf(link));
+        setModal(Number(trigger.dataset.service));
         return;
       }
+
+      const link = target.closest('a');
+      if (!link) return;
 
       if (link.hasAttribute('data-diagnostic') || link.textContent?.toLocaleLowerCase('pt-BR').includes('solicitar diagnóstico')) {
         event.preventDefault();
