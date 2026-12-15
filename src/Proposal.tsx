@@ -212,7 +212,7 @@ export function ProjectLaunch() {
       <div className="project-hero-stage">
         <div className="container project-hero-layout">
           <div className="project-hero-copy">
-            <p>A partir de <time dateTime="2027-01-04">4 de janeiro de 2027</time>, entra em operação o maior sistema de proteção eletrônica.</p>
+            <p>A partir de <time dateTime="2027-01-04">4 de janeiro de 2027</time>,<br />entra em operação o maior sistema de proteção eletrônica.</p>
             <h1>Projeto Seguro <strong>do Campo ao Armazém</strong></h1>
           </div>
         </div>
