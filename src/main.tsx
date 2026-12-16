@@ -26,22 +26,11 @@ const sectionLinks = new Map([
   ['linha-do-tempo', '#sobre'], ['solucoes', '#protecao'],
 ]);
 const siteImage = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
-function Logo({ anniversary = false }: { anniversary?: boolean }) {
+function Logo() {
   return (
-    <a className="logo" href="#inicio" aria-label={anniversary ? 'Quero Segurança, 27 anos, início' : 'Quero Segurança, início'}>
-      {!anniversary && (
-        <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
-          <filter id="footer-logo" colorInterpolationFilters="sRGB">
-            {/* Fundo claro transparente, texto branco e escudo amarelo. */}
-            <feColorMatrix values="0 0 0 0 1
-                                  -1 1 0 0 1
-                                  -1 0 1 0 1
-                                   0 0 -1.05 1.05 0" />
-          </filter>
-        </svg>
-      )}
+    <a className="logo" href="#inicio" aria-label="Quero Segurança, 27 anos, início">
       <img src={siteImage('logo.png')} alt="Barão Quero Segurança" />
-      {anniversary && <img className="logo-anniversary" src={anniversaryImage} alt="27 anos" />}
+      <img className="logo-anniversary" src={anniversaryImage} alt="27 anos" />
     </a>
   );
 }
@@ -87,7 +76,7 @@ function Header() {
   return (
     <header className="header">
       <div className="container header-inner">
-        <Logo anniversary />
+        <Logo />
         <button type="button" className="menu-toggle" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{open ? <X size={32} strokeWidth={2.75} /> : <Menu size={32} strokeWidth={2.75} />}</button>
         <nav id="main-nav" className={open ? 'nav open' : 'nav'} aria-label="Navegação principal">
           {nav.map(([label, href]) => (
@@ -176,7 +165,7 @@ function App() {
     </main>
     <FloatingWhatsApp />
     <SectionWave footer />
-    <footer><div className="container footer-grid"><div><Logo/><p>27 anos de história.</p></div><div><h4>Navegação</h4>{nav.map(([n,u])=><a key={u} href={u}>{n}</a>)}</div><div><h4>Soluções</h4>{services.map(s=><a key={s.title} href="#solucoes" aria-label={s.title}>{s.footerTitle}</a>)}</div><div><h4>Contato</h4><a href={company.whatsapp}>{company.phone}</a><a href={'mailto:'+company.email}>{company.email}</a><a className="footer-contact" href={budgetWhatsapp}>Pedir orçamento no WhatsApp</a></div></div><div className="container copyright">© 2026 Quero Segurança (Barão). <span className="footer-rights">Todos os direitos reservados.</span>
+    <footer><div className="container footer-grid"><div><h4>Navegação</h4>{nav.map(([n,u])=><a key={u} href={u}>{n}</a>)}</div><div><h4>Soluções</h4>{services.map(s=><a key={s.title} href="#solucoes" aria-label={s.title}>{s.footerTitle}</a>)}</div><div><h4>Contato</h4><a href={company.whatsapp}>{company.phone}</a><a href={'mailto:'+company.email}>{company.email}</a><a className="footer-contact" href={budgetWhatsapp}>Pedir orçamento no WhatsApp</a></div></div><div className="container copyright">© 2026 Quero Segurança (Barão). <span className="footer-rights">Todos os direitos reservados.</span>
       {window.location.protocol === 'https:' && <span className="secure-site"><ShieldCheck size={18}/>Site seguro · Conexão HTTPS</span>}
     </div></footer><SiteInteractions/></>}
 
