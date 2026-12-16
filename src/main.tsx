@@ -29,6 +29,17 @@ const siteImage = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
 function Logo({ anniversary = false }: { anniversary?: boolean }) {
   return (
     <a className="logo" href="#inicio" aria-label={anniversary ? 'Quero Segurança, 27 anos, início' : 'Quero Segurança, início'}>
+      {!anniversary && (
+        <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+          <filter id="footer-logo" colorInterpolationFilters="sRGB">
+            {/* Fundo claro transparente, texto branco e escudo amarelo. */}
+            <feColorMatrix values="0 0 0 0 1
+                                  -1 1 0 0 1
+                                  -1 0 1 0 1
+                                   0 0 -1.05 1.05 0" />
+          </filter>
+        </svg>
+      )}
       <img src={siteImage('logo.png')} alt="Barão Quero Segurança" />
       {anniversary && <img className="logo-anniversary" src={anniversaryImage} alt="27 anos" />}
     </a>

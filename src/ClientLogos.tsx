@@ -32,9 +32,11 @@ const crops: Record<number, LogoCrop> = {
   22: [300, 26, 29, 254, 249],
 };
 
+const positions: Record<number, number> = { 6: 8, 8: 6, 7: 9, 9: 7 };
+
 const logos = Object.entries(images)
   .map(([path, url]) => ({ path, url, id: Number(path.match(/cliente_(\d+)/)?.[1]) || 0 }))
-  .sort((a, b) => a.id - b.id);
+  .sort((a, b) => (positions[a.id] ?? a.id) - (positions[b.id] ?? b.id));
 
 export function ClientLogos() {
   return (

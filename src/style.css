@@ -7,7 +7,7 @@
 .header{position:sticky;top:0;z-index:100;box-shadow:0 2px 12px #1018270d}
 section[id]{scroll-margin-top:100px}
 .logo{min-width:0}.logo img{width:175px;height:65px;object-fit:contain;object-position:left center}
-footer .logo img{background:#fff;border-radius:6px;padding:4px}
+footer .logo img{filter:url(#footer-logo)}
 .footer-grid a, .footer-grid p, .copyright { white-space: nowrap; }
 @media (max-width: 520px) {
   .footer-rights { display: block; }
