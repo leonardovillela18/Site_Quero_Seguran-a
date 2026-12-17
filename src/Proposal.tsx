@@ -65,7 +65,7 @@ const facilities = [
     alt: 'Equipe na central com painel de câmeras e estações de trabalho',
     description: '15 monitores, cinco baias, porta blindada e reconhecimento facial.',
   },
-  { title: 'Câmeras inteligentes', image: cameraRoom, alt: 'Câmeras inteligentes da Quero Segurança' },
+  { title: 'Nosso showroom', image: cameraRoom, alt: 'Showroom com painéis de câmeras, alarmes e controle de acesso' },
 ];
 const events = [
   { month: 'Março', number: '03', items: [
