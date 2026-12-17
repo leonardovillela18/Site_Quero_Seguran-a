@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { budgetWhatsapp, company, services } from './data';
-import { Photo } from './Photo';
+import { ServiceGallery } from './ServiceGallery';
 export { GoogleReviews as SocialAndReviews } from './GoogleReviews';
 
 export function SiteInteractions() {
@@ -83,7 +83,7 @@ export function SiteInteractions() {
               <>
                 <span className="modal-eyebrow">NOSSAS SOLUÇÕES</span>
                 <h2 id="modal-title">{service.title}</h2>
-                <Photo className="solution-image" {...service.image} alt={service.title} />
+                <ServiceGallery service={service} />
                 <h3>Como funciona</h3>
                 <p>{service.details}</p>
                 <a className="button" href={`${budgetWhatsapp}?text=${encodeURIComponent(`Olá! Gostaria de solicitar um orçamento para esta solução: ${service.title}.`)}`} target="_blank" rel="noreferrer">Solicitar orçamento</a>

@@ -41,26 +41,47 @@ const logos = Object.entries(images)
 export function ClientLogos() {
   return (
     <div className="client-logos">
-      {logos.map(({ path, url, id }) => {
-        const alt = clientNames[id] ?? 'Logotipo de cliente';
-        const crop = crops[id];
-        if (!crop) {
-          return <div className="client-logo" key={path}><img src={url} alt={alt} /></div>;
-        }
+      {logos.map(logo => <ClientLogo key={logo.id} {...logo} />)}
+    </div>
+  );
+}
 
-        const [sourceWidth, left, top, width, height] = crop;
-        return (
-          <div className="client-logo" key={path}>
-            <div className="client-logo-crop" style={{ aspectRatio: width / height, width: `calc(var(--client-logo-height) * ${width / height})` }}>
-              <img
-                src={url}
-                alt={alt}
-                style={{ width: `${sourceWidth / width * 100}%`, left: `${-left / width * 100}%`, top: `${-top / height * 100}%` }}
-              />
-            </div>
-          </div>
-        );
-      })}
+function ClientLogo({ path, url, id }: typeof logos[number]) {
+  const alt = clientNames[id] ?? 'Logotipo de cliente';
+  const crop = crops[id];
+  if (!crop) {
+    return <div className="client-logo" key={path}><img src={url} alt={alt} /></div>;
+  }
+
+  const [sourceWidth, left, top, width, height] = crop;
+  return (
+    <div className="client-logo" key={path}>
+      <div className="client-logo-crop" style={{ aspectRatio: width / height, width: `calc(var(--client-logo-height) * ${width / height})` }}>
+        <img
+          src={url}
+          alt={alt}
+          style={{ width: `${sourceWidth / width * 100}%`, left: `${-left / width * 100}%`, top: `${-top / height * 100}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+export function PartnerLogos() {
+  const partner = (id: number) => {
+    const logo = logos.find(item => item.id === id);
+    return logo && <ClientLogo {...logo} />;
+  };
+  return (
+    <div className="partner-logos">
+      <b className="alta">◎<small>alta<br />mogiana</small></b>
+      {partner(3)}
+      {partner(4)}
+      {partner(6)}
+      {partner(2)}
+      <b className="redivo">REDIVO</b>
+      <b className="shopping">SHOPPING<small>DO AGRICULTOR</small></b>
+      <b className="agropec">AGROPEC CP<small>Produtos Agrícolas e Veterinários</small></b>
     </div>
   );
 }

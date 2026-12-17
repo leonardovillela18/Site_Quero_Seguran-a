@@ -32,6 +32,14 @@ export function Contact(){
     <a className="contact-card" href={company.instagram} target="_blank" rel="noreferrer"><span className="contact-icon"><InstagramIcon/></span><span><small>INSTAGRAM</small><strong>@queroseguranca</strong><em>Acompanhe nossas novidades</em></span><ArrowRight/></a>
     <div className="contact-card contact-pending">
       <span className="contact-icon">
+        <svg role="img" aria-label="Facebook" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.77-3.89 1.1 0 2.24.19 2.24.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/>
+        </svg>
+      </span>
+      <span></span><ArrowRight aria-hidden="true"/>
+    </div>
+    <div className="contact-card contact-pending">
+      <span className="contact-icon">
         <svg role="img" aria-label="LinkedIn" viewBox="0 0 24 24" fill="currentColor">
           <circle cx="5" cy="5" r="2"/>
           <path d="M3.3 9h3.4v12H3.3zm5.5 0H12v1.5C14 7 21 8 21 14v7h-3.5v-6.4c0-4-5.2-3.8-5.2 0V21H8.8z"/>

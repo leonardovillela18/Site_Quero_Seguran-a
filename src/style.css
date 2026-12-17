@@ -371,20 +371,19 @@ section[id]{scroll-margin-top:100px}
 .site-dialog::backdrop { background: #08111cbd; }
 .dialog-content { position: relative; padding: clamp(20px, 5vw, 34px); }
 .dialog-content .modal-eyebrow { display: block; padding-right: 28px; }
-.solution-image { display: block; width: 100%; object-fit: contain; margin-bottom: 15px; height: clamp(145px, 38vw, 260px); background: #e7ebee; overflow: hidden; border-radius: 12px; }
 
 
-.reviews-google { background: #fff; color: #101827; padding: 54px 0 64px; }
-.reviews-label { margin: 0; color: #806000; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-align: center; }
+.reviews-google { background: #191b1e; color: white; padding: 54px 0 64px; }
+.reviews-label { margin: 0; color: #ffcf33; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-align: center; }
 .reviews-google h2 { text-align: center; margin: 18px 0 40px; font-size: clamp(24px, 3vw, 38px); font-weight: 600; letter-spacing: -.03em; }
 .review-grid { display: grid; grid-template-columns: .8fr repeat(3, 1fr); gap: 16px; align-items: start; }
 .review-summary { display: grid; justify-items: center; gap: 9px; text-align: center; margin-top: 42px; }
 .review-summary strong { text-transform: uppercase; font-size: 18px; }
-.review-summary span:last-child { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #475569; }
-.review-summary:hover span:last-child, .review-card button:hover { text-decoration: underline; color: #101827; }
+.review-summary span:last-child { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #dce1e6; }
+.review-summary:hover span:last-child, .review-card button:hover { text-decoration: underline; color: #fff; }
 .rating-stars { display: flex; gap: 2px; color: #e9a300; }
 .review-summary .rating-stars svg { width: 26px; height: 26px; }
-.review-card { background: #fff; border: 1px solid #e2e7ec; padding: 20px; border-radius: 12px; font-size: 15px; line-height: 1.5; }
+.review-card { background: #282b30; border: 1px solid #393d43; padding: 20px; border-radius: 12px; font-size: 15px; line-height: 1.5; }
 .review-card h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; margin: 0 0 14px; }
 .review-card h3 img { margin-left: auto; }
 .review-card h3 span { display: grid; place-items: center; color: white; background: #5865b6; border-radius: 50%; flex: 0 0 38px; height: 38px; font-size: 19px; font-weight: 500; }
@@ -394,7 +393,7 @@ section[id]{scroll-margin-top:100px}
 .review-card p + p { margin-top: 10px; }
 .review-card div { margin-top: 12px; }
 .review-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-.review-card button { border: none; background: none; padding: 12px 0 0; color: #475569; cursor: pointer; font-size: 14px; }
+.review-card button { border: none; background: none; padding: 12px 0 0; color: #dce1e6; cursor: pointer; font-size: 14px; }
 @media (max-width: 1050px) {
   .review-grid { grid-template-columns: repeat(3, 1fr); }
   .review-summary { grid-column: 1/-1; margin: 0 0 16px; }
@@ -613,9 +612,9 @@ main section[id], #protecao, #cotacoes, #linha-do-tempo { scroll-margin-top: 88p
 }
 .project-hero-layout {
   display: grid;
-  align-items: center;
+  align-items: start;
   min-height: clamp(430px, 45vw, 730px);
-  padding-block: clamp(34px, 6vw, 94px);
+  padding-block: clamp(24px, 3vw, 48px);
 }
 .project-hero-photo {
   position: absolute;
@@ -632,16 +631,14 @@ main section[id], #protecao, #cotacoes, #linha-do-tempo { scroll-margin-top: 88p
     linear-gradient(90deg, #101d2a 2%, #101d2aeb 16%, #101d2a95 28%, transparent 58%);
 }
 .project-hero-copy { max-width: min(52%, 670px); container-type: inline-size; width:100%; }
-.project-hero-copy::after {
-  display: block;
-  width: min(90%, 440px);
-  height: 14px;
-  margin-top: 16px;
-  border-bottom: 2px solid #ffcf43;
-  border-radius: 0 0 55% 45%;
-  filter: drop-shadow(0 3px 6px #ffb917b0);
-  transform: rotate(-4deg);
-  content: '';
+.project-hero-copy blockquote {
+  margin: 20px 0 0;
+  padding: 16px 0;
+  width: 90%;
+  border-block: 2px solid #ffcc00;
+  font: 500 clamp(15px, 3cqi, 19px)/1.5 Inter, sans-serif;
+  text-wrap: pretty;
+  text-shadow: 0 1px 4px #07121e;
 }
 .partner-layout {
   display: grid;
@@ -806,7 +803,7 @@ main section[id], #protecao, #cotacoes, #linha-do-tempo { scroll-margin-top: 88p
   padding: 0; border: 0; border-radius: 18px; cursor: pointer;
   background: #081420; color: white; transition: flex-grow .55s ease;
 }
-.pillars img { width: 100%; height: 100%; object-fit: cover; }
+.pillars button > img { width: 100%; height: 100%; object-fit: cover; }
 .pillars span {
   position: absolute; inset: auto 0 0; padding: 90px 8px 26px;
   background: linear-gradient(transparent, #06121ff5 75%);
@@ -815,7 +812,7 @@ main section[id], #protecao, #cotacoes, #linha-do-tempo { scroll-margin-top: 88p
 .pillars button:hover, .pillars button[aria-pressed=true] { color: #ffda33; }
 .pillars button:focus-visible { outline: 3px solid #ffcc00; outline-offset: 3px; }
 .pillars button[aria-pressed=true] { flex-grow: 6; }
-.pillars button[aria-pressed=true] img { object-fit: contain; height: 85%; position: absolute; inset: 0; }
+.pillars button[aria-pressed=true] > img { object-fit: contain; height: 85%; position: absolute; inset: 0; }
 .pillars button[aria-pressed=true] span { padding: 0 4px 12px; background: none; }
 .pillars:has([aria-pressed=true]) button[aria-pressed=false] span {
   writing-mode: vertical-rl; inset: 0; display: grid; place-items: center; padding: 0;
@@ -859,3 +856,55 @@ main section[id], #protecao, #cotacoes, #linha-do-tempo { scroll-margin-top: 88p
   .number-panel > div > span { font-size: 12px; }
 }
 @media(prefers-reduced-motion: reduce) { .pillars button { transition: none; } }
+
+.facility-grid figure:nth-child(3) { margin-top: clamp(-82px, -6vw, -28px); }
+.facility-grid figure:nth-child(3) img { aspect-ratio: auto; }
+@media (max-width: 950px) {
+  .facility-grid figure:nth-child(3) { margin-top: 0; }
+  .project-hero-copy blockquote { width: 100%; }
+}
+
+.service-gallery { position: relative; overflow: hidden; }
+.service-grid article .service-gallery img {
+  width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+}
+.dialog-content .service-gallery { margin-bottom: 16px; border-radius: 12px; }
+.dialog-content .service-gallery img { width: 100%; height: auto; }
+.service-gallery button, .service-gallery small {
+  position: absolute; z-index: 1; color: white; background: #101d2acc;
+  display: grid; place-items: center; border-radius: 20px;
+}
+.service-gallery button {
+  top: 50%; transform: translateY(-50%); left: 6px; width: 38px; height: 38px;
+  cursor: pointer; border: 1px solid #ffffff70;
+}
+.service-gallery button + button { left: auto; right: 6px; }
+.service-gallery button:hover { background: #ffcc00; color: #101d2a; }
+.service-gallery small { bottom: 7px; left: 50%; transform: translateX(-50%); padding: 3px 10px; pointer-events: none; }
+
+.pillars button:last-child { container-type: inline-size; }
+.partner-logos {
+  position: absolute; inset: 0 0 14%; display: grid; align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 5%; gap: 3%;
+  background: white; font-size: 8cqi; line-height: 1;
+  --client-logo-width: 100%; --client-logo-height: min(22cqi, 8vw, 100px);
+}
+.partner-logos b { justify-self: center; white-space: nowrap; }
+.partner-logos small { display: block; }
+.alta { background: #93a446; color: white; padding: .25em .6em; font-size: 1.45em; }
+.alta small { font-size: .45em; font-weight: 500; }
+.redivo { color: #de382a; -webkit-text-stroke: .04em white; font-weight: 1000; background: #134384; padding: .15em; }
+.shopping { color: #48aa91; font-size: .85em; }
+.shopping small { font-size: .62em; }
+.agropec { color: white; background: #378b40; font-size: .72em; padding: .2em; }
+.agropec small { font-size: .37em; }
+@container (min-width: 420px) {
+  .partner-logos { grid-template-columns: repeat(6, 1fr); font-size: 5cqi; }
+  .partner-logos > * { grid-column: span 2; }
+  .partner-logos > :nth-child(7) { grid-column: 2 / span 2; }
+}
+@media (max-width: 720px) {
+  .pillars:not(:has([aria-pressed=true])) { display: grid; grid-template-columns: 1fr 1fr; height: 112vw; }
+  .pillars:not(:has([aria-pressed=true])) button { min-height: 0; }
+  .pillars:not(:has([aria-pressed=true])) span { writing-mode: horizontal-tb; inset: auto 0 0; padding: 32px 3px 8px; font-size: 14px; }
+}

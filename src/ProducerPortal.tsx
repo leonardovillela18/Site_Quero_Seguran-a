@@ -133,10 +133,10 @@ function WeatherPanel() {
 type PhysicalQuote = { icon: string; name: string; market: string; unit: string; price: string; date: string; source: string };
 
 const physicalReference: PhysicalQuote[] = [
-  { icon: '☕', name: 'Café arábica', market: 'Franca/SP · Tipo 6 duro', unit: 'saca de 60 kg', price: '1.730,00', date: '09/12/2026', source: 'https://www.agrolink.com.br/cotacoes/sp/franca' },
+  { icon: 'coffee', name: 'Café arábica', market: 'Franca/SP · Tipo 6 duro', unit: 'saca de 60 kg', price: '1.730,00', date: '09/12/2026', source: 'https://www.agrolink.com.br/cotacoes/sp/franca' },
   { icon: '🫛', name: 'Soja', market: 'Paraná', unit: 'saca de 60 kg', price: '161,07', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/soja.aspx' },
   { icon: '🌽', name: 'Milho', market: 'Campinas/SP', unit: 'saca de 60 kg', price: '66,42', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/milho.aspx' },
-  { icon: '🐮', name: 'Boi gordo', market: 'Indicador CEPEA/ESALQ', unit: 'arroba de 15 kg', price: '396,35', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/boi-gordo.aspx' },
+  { icon: '🐄', name: 'Boi gordo', market: 'Indicador CEPEA/ESALQ', unit: 'arroba de 15 kg', price: '396,35', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/boi-gordo.aspx' },
 ];
 
 function FarmQuotes() {
@@ -179,7 +179,12 @@ function FarmQuotes() {
 
   return physical.map(({ icon, name, market, unit, price, date, source }) => (
     <article className="producer-quote" key={name}>
-      <h3><span aria-hidden="true">{icon}</span>{name}</h3>
+      <h3><span aria-hidden="true">{icon === 'coffee' ? (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#79462d">
+          <ellipse cx="12" cy="12" rx="8" ry="11.5" transform="rotate(40 12 12)" />
+          <path d="M19 3C17 12 7 11 5 21" fill="none" stroke="#efc59a" strokeWidth="1.8" />
+        </svg>
+      ) : icon}</span>{name}</h3>
       <span>{market}</span>
       <strong>R$ {price}</strong>
       <small>{unit} · <a href={source} target="_blank" rel="noreferrer" aria-label={`Fonte da cotação de ${name}, ${date}`}>{date}</a></small>

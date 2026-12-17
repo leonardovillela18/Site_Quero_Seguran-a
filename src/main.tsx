@@ -10,7 +10,7 @@ import { ClientLogos } from './ClientLogos';
 import { CompanyNumbers, EventsAndNews, Facilities, PartnerProgram, Project, ProjectLaunch, ProtectionCarousel, Timeline } from './Proposal';
 import { ProducerPortal } from './ProducerPortal';
 import { SectionWave } from './SectionWave';
-import { Photo } from './Photo';
+import { ServiceGallery } from './ServiceGallery';
 import anniversaryImage from '../img/27-anos-dourado.png';
 
 const nav = [
@@ -144,7 +144,7 @@ function App() {
         <div className="service-grid">
           {services.map((service, index) => (
             <article className="service-card" key={service.title}>
-              <Photo {...service.image} alt="" loading="lazy" />
+              <ServiceGallery service={service} />
               <div><h3><button type="button" className="service-open" data-service={index} aria-haspopup="dialog">{service.title}</button></h3><span className="circle"><ArrowRight size={19}/></span></div>
               <p>{service.description}</p>
               {service.siren && <SirenButton/>}
@@ -165,7 +165,7 @@ function App() {
     </main>
     <FloatingWhatsApp />
     <SectionWave footer />
-    <footer><div className="container footer-grid"><div><h4>Navegação</h4>{nav.map(([n,u])=><a key={u} href={u}>{n}</a>)}</div><div><h4>Soluções</h4>{services.map(s=><a key={s.title} href="#solucoes" aria-label={s.title}>{s.footerTitle}</a>)}</div><div><h4>Contato</h4><a href={company.whatsapp}>{company.phone}</a><a href={'mailto:'+company.email}>{company.email}</a><a className="footer-contact" href={budgetWhatsapp}>Pedir orçamento no WhatsApp</a></div></div><div className="container copyright">© 2026 Quero Segurança (Barão). <span className="footer-rights">Todos os direitos reservados.</span>
+    <footer><div className="container footer-grid"><div><h4>Navegação</h4>{nav.map(([n,u])=><a key={u} href={u}>{n}</a>)}</div><div><h4>Soluções</h4>{services.map(s=><a key={s.title} href="#solucoes" aria-label={s.title}>{s.footerTitle}</a>)}</div><div><h4>Contato</h4><a href={company.whatsapp}>{company.phone}</a><a href={'mailto:'+company.email}>{company.email}</a><small>CNPJ 03.505.329/0001-00</small><a className="footer-contact" href={budgetWhatsapp}>Pedir orçamento no WhatsApp</a></div></div><div className="container copyright">© 2026 Quero Segurança (Barão). <span className="footer-rights">Todos os direitos reservados.</span>
       {window.location.protocol === 'https:' && <span className="secure-site"><ShieldCheck size={18}/>Site seguro · Conexão HTTPS</span>}
     </div></footer><SiteInteractions/></>}
 

@@ -1,3 +1,5 @@
+import cameraRoom from '../img/servicos/cameras_intligentes.jpg';
+import { PartnerLogos } from './ClientLogos';
 import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, MapPin, Tractor, UsersRound, Warehouse } from 'lucide-react';
 import { company, segments } from './data';
@@ -63,6 +65,7 @@ const facilities = [
     alt: 'Equipe na central com painel de câmeras e estações de trabalho',
     description: '15 monitores, cinco baias, porta blindada e reconhecimento facial.',
   },
+  { title: 'Câmeras inteligentes', image: cameraRoom, alt: 'Câmeras inteligentes da Quero Segurança' },
 ];
 const events = [
   { month: 'Março', number: '03', items: [
@@ -83,7 +86,7 @@ const news = [
   { source: 'Banco do Brasil', date: '30/11/2026', title: 'Mercado de milho acompanha o câmbio e as vendas dos Estados Unidos', text: 'O BBCast Agro analisa os fatores externos e como um real mais fraco pode influenciar as exportações brasileiras.', url: 'https://www.youtube.com/watch?v=m-8I2kZbAX4&t=77s', image: truckPhoto, fallback: facilityPhoto('milho-cotacao') },
 ];
 
-const pillars = [pillar1, pillar2, pillar3];
+const pillars = [pillar1, pillar2, pillar3, null];
 
 export function ProtectionCarousel() {
   const [active, setActive] = useState<number | null>(null);
@@ -91,13 +94,13 @@ export function ProtectionCarousel() {
     <section className="section" aria-labelledby="protecao">
       <SectionWave />
       <div className="pillar-band">
-        <h2 className="container pillar-title" id="protecao">Os <span>3 pilares</span> da proteção do campo ao armazém</h2>
+        <h2 className="container pillar-title" id="protecao">Os <span>4 pilares</span> da proteção do campo ao armazém</h2>
         <div className="container pillars">
           {pillars.map((image, i) => (
-            <button key={image} type="button" aria-pressed={active === i}
+            <button key={image ?? "partners"} type="button" aria-pressed={active === i}
               onClick={() => setActive(active === i ? null : i)}>
-              <img src={image} alt="" loading="lazy" />
-              <span>{projectStages[i].title}</span>
+              {image ? <img src={image} alt="" loading="lazy" /> : <PartnerLogos />}
+              <span>{image ? projectStages[i].title : 'Parceiros'}</span>
             </button>
           ))}
         </div>
@@ -212,8 +215,9 @@ export function ProjectLaunch() {
       <div className="project-hero-stage">
         <div className="container project-hero-layout">
           <div className="project-hero-copy">
-            <p>A partir de <time dateTime="2027-01-04">4 de janeiro de 2027</time>,<br />entra em operação o maior sistema de proteção eletrônica.</p>
+            <p><time dateTime="2027-01-04">4 de janeiro de 2027</time><br />Entra em operação o maior sistema de proteção eletrônica.</p>
             <h1>Projeto Seguro <strong>do Campo ao Armazém</strong></h1>
+            <blockquote>“O ‘Projeto Seguro do Campo ao Armazém’ tem como objetivo principal proteger produtores rurais e parceiros comerciais contra prejuízos causados por furtos e roubos, garantindo a segurança financeira desde a colheita até o destino final.”</blockquote>
           </div>
         </div>
         <div className="project-hero-photo">
