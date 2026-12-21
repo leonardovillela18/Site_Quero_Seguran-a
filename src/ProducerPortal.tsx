@@ -1,4 +1,5 @@
-import { memo, useEffect, useState } from 'react';
+import initialQuotes from './quotes.json';
+import { memo, useCallback, useEffect, useState } from 'react';
 import { CloudSun, Droplets, MapPin, Wind } from 'lucide-react';
 import cityData from './sp-municipios.json';
 
@@ -130,53 +131,71 @@ function WeatherPanel() {
   );
 }
 
-type PhysicalQuote = { icon: string; name: string; market: string; unit: string; price: string; date: string; source: string };
-
-const physicalReference: PhysicalQuote[] = [
-  { icon: 'coffee', name: 'Café arábica', market: 'Franca/SP · Tipo 6 duro', unit: 'saca de 60 kg', price: '1.730,00', date: '09/12/2026', source: 'https://www.agrolink.com.br/cotacoes/sp/franca' },
-  { icon: '🫛', name: 'Soja', market: 'Paraná', unit: 'saca de 60 kg', price: '161,07', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/soja.aspx' },
-  { icon: '🌽', name: 'Milho', market: 'Campinas/SP', unit: 'saca de 60 kg', price: '66,42', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/milho.aspx' },
-  { icon: '🐄', name: 'Boi gordo', market: 'Indicador CEPEA/ESALQ', unit: 'arroba de 15 kg', price: '396,35', date: '10/12/2026', source: 'https://www.cepea.org.br/br/indicador/boi-gordo.aspx' },
-];
-
-function FarmQuotes() {
-  const [physical, setPhysical] = useState(physicalReference);
-
+function useRefresh(load: (signal: AbortSignal) => Promise<void>) {
   useEffect(() => {
-    if (!import.meta.env.DEV) return;
     const controller = new AbortController();
-
+    let busy = false;
     async function refresh() {
+      if (busy || document.hidden) return;
+      busy = true;
       try {
-        const response = await fetch('/api/cotacoes-agro', { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]) });
-        if (!response.ok) return;
-        const table = (await response.text()).match(/<table\b[\s\S]*?<\/table>/i)?.[0];
-        if (!table) return;
-        const document = new DOMParser().parseFromString(table, 'text/html');
-        const rows = Array.from(document.querySelectorAll('table tbody tr'));
-        const date = document.querySelector('table tfoot')?.textContent?.match(/\d{2}\/\d{2}\/\d{4}/)?.[0];
-        if (!date || controller.signal.aborted) return;
-        const current = new Map<string, Pick<PhysicalQuote, 'price' | 'date'>>();
-        for (const row of rows) {
-          const name = row.children[0]?.textContent?.trim();
-          const price = row.children[2]?.textContent?.trim();
-          if ((name === 'Soja' || name === 'Milho') && price && /^\d+(?:\.\d{3})*,\d{2}$/.test(price)) current.set(name, { price, date });
-        }
-        const orderedDate = (value: string) => value.split('/').reverse().join('');
-        setPhysical(previous => previous.map(quote => {
-          const next = current.get(quote.name);
-          return next && orderedDate(next.date) >= orderedDate(quote.date) ? { ...quote, ...next } : quote;
-        }));
-      } catch {
-        // Keep the published reference with its original date.
+        await load(AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]));
+      } finally {
+        busy = false;
       }
     }
-
     void refresh();
-    const timer = window.setInterval(refresh, 15 * 60 * 1000);
-    return () => { controller.abort(); window.clearInterval(timer); };
-  }, []);
+    const timer = window.setInterval(refresh, 60000);
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('online', refresh);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('online', refresh);
+    };
+  }, [load]);
+}
 
+const farmUrl = 'https://raw.githubusercontent.com/leonardovillela18/Site_Quero_Seguran-a/quotes/quotes.json';
+const reais = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const physicalReference = [
+  { icon: 'coffee', name: 'Café arábica', market: 'Franca/SP · Tipo 6 duro', unit: 'saca de 60 kg', key: 'coffee', source: 'https://www.agrolink.com.br/cotacoes/sp/franca' },
+  { icon: '🫛', name: 'Soja', market: 'Paraná', unit: 'saca de 60 kg', key: 'soja', source: 'https://www.cepea.org.br/br/indicador/soja.aspx' },
+  { icon: '🌽', name: 'Milho', market: 'Campinas/SP', unit: 'saca de 60 kg', key: 'milho', source: 'https://www.cepea.org.br/br/indicador/milho.aspx' },
+  { icon: '🐄', name: 'Boi gordo', market: 'Indicador CEPEA/ESALQ', unit: 'arroba de 15 kg', key: 'boi-gordo', source: 'https://www.cepea.org.br/br/indicador/boi-gordo.aspx' },
+] as const;
+
+function FarmQuotes() {
+  const [values, setValues] = useState(initialQuotes);
+  const [failed, setFailed] = useState(false);
+  useRefresh(useCallback(async signal => {
+    try {
+      const response = await fetch(farmUrl, { signal, cache: 'no-store' });
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      const valid = physicalReference.filter(({ key }) => {
+        const q = data?.[key];
+        return Number.isFinite(q?.price) && q.price > 0 && /^\d{4}-\d{2}-\d{2}$/.test(q.date)
+          && Number.isFinite(Date.parse(q.date)) && new Date(q.date).toISOString().startsWith(q.date);
+      });
+      if (signal.aborted) return;
+      setFailed(valid.length !== physicalReference.length);
+      setValues(previous => {
+        const next = { ...previous };
+        for (const { key } of valid) {
+          if (data[key].date >= previous[key].date) next[key] = data[key];
+        }
+        return next;
+      });
+    } catch {
+      setFailed(true);
+    }
+  }, []));
+  const physical = physicalReference.map(item => ({
+    ...item, price: reais.format(values[item.key].price),
+    date: values[item.key].date.split('-').reverse().join('/'),
+  }));
   return physical.map(({ icon, name, market, unit, price, date, source }) => (
     <article className="producer-quote" key={name}>
       <h3><span aria-hidden="true">{icon === 'coffee' ? (
@@ -188,6 +207,7 @@ function FarmQuotes() {
       <span>{market}</span>
       <strong>R$ {price}</strong>
       <small>{unit} · <a href={source} target="_blank" rel="noreferrer" aria-label={`Fonte da cotação de ${name}, ${date}`}>{date}</a></small>
+      {failed && <small>Último valor salvo</small>}
     </article>
   ));
 }
@@ -226,15 +246,9 @@ function CurrencyFlags({ code }: { code: keyof QuoteState }) {
 }
 
 function CurrencyQuotes() {
-  const [quotes, setQuotes] = useState<QuoteState>({
-    USD: { cotacaoVenda: 5.7344, dataHoraCotacao: '2026-12-10' },
-    EUR: { cotacaoVenda: 6.1834, dataHoraCotacao: '2026-12-10' },
-  });
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function refresh() {
+  const [quotes, setQuotes] = useState<Partial<QuoteState>>({});
+  const [failed, setFailed] = useState<Partial<Record<keyof QuoteState, boolean>>>({});
+  useRefresh(useCallback(async signal => {
       const end = new Date();
       const start = new Date(end.getTime() - 10 * 86400000);
       await Promise.all(currencies.map(async ({ code }) => {
@@ -246,28 +260,22 @@ function CurrencyQuotes() {
           });
           const query = params.toString().replace(/\+/g, '%20');
           const response = await fetch(`${exchangeUrl}/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?${query}`, {
-            signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
+            signal, cache: 'no-store',
           });
-          if (response.ok) {
-            const data: { value: Exchange[] } = await response.json();
-            quote = data.value[0] ?? null;
-          }
-        } catch {
-          // Keep the last successful quote with its original date.
-        }
-        if (!controller.signal.aborted && quote) {
+          if (!response.ok) throw new Error();
+          quote = (await response.json()).value[0];
+          if (!quote || !Number.isFinite(quote.cotacaoVenda) || quote.cotacaoVenda <= 0 ||
+              !/^\d{4}-\d{2}-\d{2}/.test(quote.dataHoraCotacao)) throw new Error();
+          if (signal.aborted) return;
           const received = quote;
-          setQuotes(previous => received.dataHoraCotacao >= previous[code].dataHoraCotacao
-            ? { ...previous, [code]: received }
-            : previous);
+          setQuotes(previous => received.dataHoraCotacao >= (previous[code]?.dataHoraCotacao ?? '')
+            ? { ...previous, [code]: received } : previous);
+          setFailed(previous => ({ ...previous, [code]: false }));
+        } catch {
+          setFailed(previous => ({ ...previous, [code]: true }));
         }
       }));
-    }
-
-    void refresh();
-    const timer = window.setInterval(refresh, 15 * 60 * 1000);
-    return () => { controller.abort(); window.clearInterval(timer); };
-  }, []);
+  }, []));
 
   return currencies.map(({ code, name }) => {
     const quote = quotes[code];
@@ -275,8 +283,9 @@ function CurrencyQuotes() {
       <article className="producer-quote" key={code}>
         <h3><CurrencyFlags code={code} />{name}</h3>
         <span>PTAX · Venda</span>
-        <strong>{currencyFormat.format(quote.cotacaoVenda)}</strong>
-        <small>{quote.dataHoraCotacao.slice(0, 10).split('-').reverse().join('/')}</small>
+        <strong>{quote ? currencyFormat.format(quote.cotacaoVenda) : failed[code] ? 'Indisponível' : 'Consultando…'}</strong>
+        {quote && <small>{quote.dataHoraCotacao.slice(0, 10).split('-').reverse().join('/')}</small>}
+        {quote && failed[code] && <small>Último valor salvo</small>}
       </article>
     );
   });
@@ -290,7 +299,7 @@ export function ProducerPortal() {
         <FarmQuotes />
         <CurrencyQuotes />
       </div>
-      <p className="producer-quote-note">Cotações agrícolas de referência, com a data de cada valor. <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">Câmbio · Banco Central</a></p>
+      <p className="producer-quote-note">Datas dos últimos boletins disponíveis. Fontes agrícolas · Agrolink e Cepea/Esalq. <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">Câmbio · Banco Central</a></p>
       <WeatherPanel />
     </section>
   );

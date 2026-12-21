@@ -1,0 +1,36 @@
+﻿name: Cotações agrícolas
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/quotes.py', '.github/workflows/quotes.yml']
+permissions:
+  contents: write
+concurrency: quotes
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+      - name: Consultar fontes e publicar apenas os dados
+        run: |
+          cp src/quotes.json quotes.json
+          if git ls-remote --exit-code origin refs/heads/quotes; then
+            git fetch origin refs/heads/quotes
+            git show FETCH_HEAD:quotes.json > quotes.json
+            parent="-p $(git rev-parse FETCH_HEAD)"
+          fi
+          python3 scripts/quotes.py quotes.json || failed=1
+          if [[ -z "$parent" ]] || ! git show FETCH_HEAD:quotes.json | cmp -s - quotes.json; then
+            git config user.name github-actions
+            git config user.email github-actions[bot]@users.noreply.github.com
+            blob=$(git hash-object -w quotes.json)
+            tree=$(printf '100644 blob %s\tquotes.json\n' "$blob" | git mktree)
+            commit=$(git commit-tree "$tree" $parent -m "Atualizar cotações")
+            git push origin "$commit:refs/heads/quotes"
+          fi
+          exit ${failed:-0}

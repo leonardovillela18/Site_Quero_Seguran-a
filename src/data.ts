@@ -14,8 +14,8 @@ export const company = { phone: budgetPhone, whatsapp: budgetWhatsapp, instagram
 export const services = [
   {
     title: 'Câmeras inteligentes, alarmes e sensores', footerTitle: 'Alarmes e sensores', photos: [alarmImage, meeting], icon: Camera, siren: true,
-    description: 'Sirene de alerta, câmeras e cabo sensor microfônico para proteger acessos e perímetros.',
-    details: 'O cabo sensor microfônico detecta vibrações no perímetro. Câmeras e alarmes complementam essa cobertura. Quando há uma detecção, o sistema pode enviar um alerta para avaliação e acionar a sirene de acordo com o projeto.',
+    description: 'Câmeras inteligentes e sensores monitoram acessos e áreas protegidas e podem acionar o alarme.',
+    details: 'As câmeras analisam as imagens para identificar eventos, como a entrada de uma pessoa em uma área restrita. Os sensores podem detectar movimento ou a abertura de portas e janelas. Conforme a configuração, o sistema envia um alerta ou aciona a sirene. Você pode conferir as imagens para entender o que aconteceu.',
   },
   {
     title: 'Inteligência artificial aplicada à prevenção', footerTitle: 'Inteligência artificial', photos: [cameraImage], icon: ShieldCheck,
