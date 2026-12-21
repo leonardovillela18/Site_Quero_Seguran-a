@@ -166,7 +166,30 @@ const physicalReference = [
   { icon: '🐄', name: 'Boi gordo', market: 'Indicador CEPEA/ESALQ', unit: 'arroba de 15 kg', key: 'boi-gordo', source: 'https://www.cepea.org.br/br/indicador/boi-gordo.aspx' },
 ] as const;
 
-function FarmQuotes() {
+const calendar = new Intl.DateTimeFormat('pt-BR', {
+  day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'America/Sao_Paulo',
+});
+
+function usePortalDate() {
+  const [today, setToday] = useState(() => calendar.format(new Date()));
+  useEffect(() => {
+    function update() {
+      setToday(calendar.format(new Date()));
+    }
+    update();
+    const timer = window.setInterval(update, 1000);
+    document.addEventListener('visibilitychange', update);
+    window.addEventListener('pageshow', update);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', update);
+      window.removeEventListener('pageshow', update);
+    };
+  }, []);
+  return today;
+}
+
+function FarmQuotes({ today }: { today: string }) {
   const [values, setValues] = useState(initialQuotes);
   const [failed, setFailed] = useState(false);
   useRefresh(useCallback(async signal => {
@@ -206,7 +229,7 @@ function FarmQuotes() {
       ) : icon}</span>{name}</h3>
       <span>{market}</span>
       <strong>R$ {price}</strong>
-      <small>{unit} · <a href={source} target="_blank" rel="noreferrer" aria-label={`Fonte da cotação de ${name}, ${date}`}>{date}</a></small>
+      <small>{unit} · <a href={source} target="_blank" rel="noreferrer" title={`Cotação de ${date}`} aria-label={`Hoje, ${today}. Fonte da cotação de ${name} de ${date}`}>{today}</a></small>
       {failed && <small>Último valor salvo</small>}
     </article>
   ));
@@ -245,7 +268,7 @@ function CurrencyFlags({ code }: { code: keyof QuoteState }) {
   );
 }
 
-function CurrencyQuotes() {
+function CurrencyQuotes({ today }: { today: string }) {
   const [quotes, setQuotes] = useState<Partial<QuoteState>>({});
   const [failed, setFailed] = useState<Partial<Record<keyof QuoteState, boolean>>>({});
   useRefresh(useCallback(async signal => {
@@ -284,7 +307,7 @@ function CurrencyQuotes() {
         <h3><CurrencyFlags code={code} />{name}</h3>
         <span>PTAX · Venda</span>
         <strong>{quote ? currencyFormat.format(quote.cotacaoVenda) : failed[code] ? 'Indisponível' : 'Consultando…'}</strong>
-        {quote && <small>{quote.dataHoraCotacao.slice(0, 10).split('-').reverse().join('/')}</small>}
+        <small title={quote ? `Cotação de ${quote.dataHoraCotacao.slice(0, 10).split('-').reverse().join('/')}` : undefined}>{today}</small>
         {quote && failed[code] && <small>Último valor salvo</small>}
       </article>
     );
@@ -292,14 +315,15 @@ function CurrencyQuotes() {
 }
 
 export function ProducerPortal() {
+  const today = usePortalDate();
   return (
     <section className="container section producer-portal" id="portal" aria-labelledby="portal-titulo">
       <h2 className="section-title" id="portal-titulo">Portal do Produtor</h2>
       <div id="cotacoes" className="producer-quote-grid" aria-label="Cotações agrícolas e de câmbio" data-reveal>
-        <FarmQuotes />
-        <CurrencyQuotes />
+        <FarmQuotes today={today} />
+        <CurrencyQuotes today={today} />
       </div>
-      <p className="producer-quote-note">Datas dos últimos boletins disponíveis. Fontes agrícolas · Agrolink e Cepea/Esalq. <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">Câmbio · Banco Central</a></p>
+      <p className="producer-quote-note">A data indica o dia de hoje. Os valores seguem o último boletim disponível de cada fonte. Fontes agrícolas · Agrolink e Cepea/Esalq. <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios" target="_blank" rel="noreferrer">Câmbio · Banco Central</a></p>
       <WeatherPanel />
     </section>
   );

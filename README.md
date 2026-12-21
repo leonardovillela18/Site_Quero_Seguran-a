@@ -26,4 +26,4 @@ Sem essa configuração, a seção exibe a nota verificada com a data de consult
 
 O workflow quotes.yml consulta Agrolink e Cepea a cada 15 minutos e publica quotes.json na branch pública quotes com o GITHUB_TOKEN (contents: write). Confira a primeira execução após integrar na main. Se necessário, execute manualmente em Actions. A agenda pode sofrer atrasos. Para renovar a referência incorporada antes da build, execute `python scripts/quotes.py src/quotes.json`.
 
-O portal consulta o arquivo e a PTAX a cada minuto com a aba visível. As datas são as dos boletins. Verifique as permissões de uso dos indicadores antes da publicação comercial.
+O portal consulta o arquivo e a PTAX a cada minuto com a aba visível. Os cards exibem a data atual de Brasília. A data do boletim aparece ao passar o cursor sobre a data do card. Verifique as permissões de uso dos indicadores antes da publicação comercial.
